@@ -1,477 +1,1893 @@
-<!DOCTYPE HTML>
-<!--
-	Paradigm Shift by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Clayton Hickey - Mechanical Engineer</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="" />
-		<meta name="keywords" content="" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
 
-				<!-- Intro -->
-					<section class="intro">
-						<header>
-							<h1>Clayton Hickey</h1>
-							<p>Mechanical Engineer</p>
-							<ul class="actions">
-								<li><a href="#first" class="arrow scrolly"><span class="label">Next</span></a></li>
-							</ul>
-						</header>
-						<div class="content">
-							<span class="image fill" data-position="center"><img src="images/me_2.png" alt="" /></span>
-						</div>
-					</section>
+    <style>
+        /* =====================================
+           01. GLOBAL STYLING
+        ===================================== */
 
-				<!-- Section -->
-					<section id="first">
-						<header>
-							<h2>About me</h2>
-						</header>
-						<div class="content">
-							<p><strong>Hello</strong>, I am a mechanical engineer working at Oak Ridge National Laboratory. I have a passion
-								for designing and building mechanical systems and am always looking for new
-								challenges and opportunities to learn and grow as an engineer.</p>
-							<span class="image main"><img src="images/Campus-and-River.jpg" alt="" /></span>
-						</div>
-					</section>
+        :root {
+            --background: #f6f5f1;
+            --text: #1e1f20;
+            --muted: #696a69;
+            --border: #d6d5d0;
+            --panel: #edede8;
+            --mono: Menlo, Monaco, Consolas, monospace;
+        }
 
-				<!-- Section -->
-					<section>
-						<header>
-							<h2>Skills</h2>
-						</header>
-						<div class="content">
-							<!-- <p><strong>Here</strong> is a list of my skills.</p> -->
-							<ul class="feature-icons">
-								<li class="icon solid fa-bezier-curve">Mechanical Systems</li>
-								<li class="icon solid fa-bolt">Electrical</li>
-								<li class="icon solid fa-drafting-compass">CAD</li>
-								<li class="icon solid fa-code">Programming</li>
-								<li class="icon solid fa-vector-square">FEA</li>
-								<li class="icon solid fa-microchip">PCB Design</li>
-							</ul>
-							<p>For a more detailed view of my skills and experience, check out my resume near the bottom of the page.</p>
-						</div>
-					</section>
+        * {
+            box-sizing: border-box;
+        }
 
-				<!-- Section -->
-					<section>
-						<header>
-							<h2>Projects</h2>
-						</header>
-						<div class="content">
-							<!-- <p>Here is some information on some of my past, present, and future projects.</p> -->
+        html {
+            scroll-behavior: smooth;
+        }
 
-							<!-- Section -->
-								<section>
-									<header>
-										<h3>Formula SAE</h3>
-										<p>I was the lead suspension designer for Pellissippi State College's FSAE motorsports program. I had a major role in
-											desgning, building, and testing two cars from 2019-2023.
-										</p>
-									</header>
-									<div class="content">
-										<div class="gallery">
-											<a href="images/racecar_pic_01.jpeg" class="landscape"><img src="images/racecar_pic_01.jpeg" alt="" /></a>
-											<a href="images/frame.jpg"><img src="images/frame.jpg" alt="" /></a>
-											<a href="images/engine.jpg"><img src="images/engine.jpg" alt="" /></a>
-											<a href="images/teams.jpg" class="landscape"><img src="images/teams.jpg" alt="" /></a>
-										</div>
-									</div>
-								</section>
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-							<!-- Section -->
-								<section>
-									<header>
-										<h3>3D Printed RC Plane</h3>
-										<p>My goal was to make a cheap and quality RC plane using a 3D printed fuselage. 
-											Glider fuselage printed using eSUN lightweight PLA paired with custom selected electronics and motor. 
-										</p>
-									</header>
-									<div class="content">
-										<div class="gallery">
-											<a href="images/planeprint_rise.png" class="landscape"><img src="images/planeprint_rise.png" alt="" /></a>
-											<a href="images/gallery/fulls/06.jpg"><img src="images/gallery/thumbs/06.jpg" alt="" /></a>
-											<a href="images/gallery/fulls/07.jpg"><img src="images/gallery/thumbs/07.jpg" alt="" /></a>
-										</div>
-									</div>
-								</section>
+        h1, h2, h3, p {
+            margin: 0;
+        }
 
-							<!-- Section -->
-								<section>
-									<header>
-										<h3>Metal 3D Printer Depowder</h3>
-										<p>For my Senior design project, our team's task was to clear the powder from two reseviors located inside an EOS M400-1 metal 3D printer.</p>
-									</header>
-									<div class="content">
-										<div class="gallery">
-											<a href="images/cutaway.jpeg" class="portrait"><img src="images/cutaway.jpeg" alt="" /></a>
-											<a href="images/gallery/fulls/09.jpg" class="portrait"><img src="images/gallery/thumbs/09.jpg" alt="" /></a>
-											<a href="images/cutaway.jpeg" class="landscape"><img src="images/cutaway.jpeg" alt="" /></a>
-										</div>
-									</div>
-								</section>
+        button, a {
+            font: inherit;
+            color: inherit;
+        }
 
-						</div>
-					</section>
+        button {
+            cursor: pointer;
+        }
 
-				<!-- Section -->
-					<section>
-						<header>
-							<h2>Donate</h2>
-						</header>
-						<div class="content">
-							<p><strong>Donate</strong> to help make the projects in my head become a reality. Any contributions are welcome.</p>
-							<ul class="actions">
-								<li><a href="#" class="button primary large">Bitcoin Wallet</a></li>
-								<li><a href="#" class="button large">Learn More</a></li>
-							</ul>
-						</div>
-					</section>
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #777;
+            outline-offset: 4px;
+        }
 
-				<!-- Elements -->
-				<!--
-					<section>
-						<header>
-							<h2>Elements</h2>
-						</header>
-						<div class="content">
+        svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
 
-							<section>
-								<header>
-									<h3>Text</h3>
-								</header>
-								<div class="content">
-									<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-									This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-									This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-									<hr />
-									<h2>Heading Level 2</h2>
-									<h3>Heading Level 3</h3>
-									<h4>Heading Level 4</h4>
-									<h5>Heading Level 5</h5>
-									<hr />
-									<h5>Blockquote</h5>
-									<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-									<h5>Preformatted</h5>
-									<pre><code>i = 0;
+        .mono,
+        .eyebrow,
+        .tag,
+        .label {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
 
-while (!deck.isInOrder()) {
-  print 'Iteration ' + i;
-  deck.shuffle();
-  i++;
-}
+        .eyebrow {
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-print 'Sorted in ' + i + ' iterations.';</code></pre>
-								</div>
-							</section>
+        .eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border: 1px solid currentColor;
+            transform: rotate(45deg);
+        }
 
-							<section>
-								<header>
-									<h3>Lists</h3>
-								</header>
-								<div class="content">
+        .container {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 48px;
+        }
 
-									<h4>Unordered</h4>
-									<ul>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+        /* =====================================
+           02. HEADER & NAVIGATION
+        ===================================== */
 
-									<h4>Alternate</h4>
-									<ul class="alt">
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+        header {
+            border-bottom: 1px solid var(--border);
+        }
 
-									<h4>Ordered</h4>
-									<ol>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis viverra.</li>
-										<li>Felis enim feugiat.</li>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis lorem.</li>
-										<li>Felis enim et feugiat.</li>
-									</ol>
-									<h4>Icons</h4>
-									<ul class="icons">
-										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-										<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-										<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-									</ul>
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-top: 25px;
+            padding-bottom: 25px;
+        }
 
-									<h4>Actions</h4>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-								</div>
-							</section>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
 
-							<section>
-								<header>
-									<h3>Table</h3>
-								</header>
-								<div class="content">
-									<h4>Default</h4>
-									<div class="table-wrapper">
-										<table>
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--text);
+            width: 38px;
+            height: 38px;
+            font: bold 13px var(--mono);
+        }
 
-									<h4>Alternate</h4>
-									<div class="table-wrapper">
-										<table class="alt">
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
-								</div>
-							</section>
+        .brand-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
 
-							<section>
-								<header>
-									<h3>Buttons</h3>
-								</header>
-								<div class="content">
-									<ul class="actions">
-										<li><a href="#" class="button primary">Primary</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button large">Large</a></li>
-										<li><a href="#" class="button">Default</a></li>
-										<li><a href="#" class="button small">Small</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-										<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-									</ul>
-									<ul class="actions">
-										<li><span class="button primary disabled">Disabled</span></li>
-										<li><span class="button disabled">Disabled</span></li>
-									</ul>
-								</div>
-							</section>
+        .brand-name small {
+            display: block;
+            font: 10px var(--mono);
+            color: var(--muted);
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
 
-							<section>
-								<header>
-									<h3>Form</h3>
-								</header>
-								<div class="content">
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="demo-name">Name</label>
-												<input type="text" name="demo-name" id="demo-name" value="" placeholder="Jane Doe" />
-											</div>
-											<div class="field half">
-												<label for="demo-email">Email</label>
-												<input type="email" name="demo-email" id="demo-email" value="" placeholder="jane@untitled.tld" />
-											</div>
-											<div class="field">
-												<label for="demo-category">Category</label>
-												<select name="demo-category" id="demo-category">
-													<option value="">-</option>
-													<option value="1">Manufacturing</option>
-													<option value="1">Shipping</option>
-													<option value="1">Administration</option>
-													<option value="1">Human Resources</option>
-												</select>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-												<label for="demo-priority-low">Low</label>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-high" name="demo-priority">
-												<label for="demo-priority-high">High</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-copy" name="demo-copy">
-												<label for="demo-copy">Email me a copy</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-human" name="demo-human" checked>
-												<label for="demo-human">Not a robot</label>
-											</div>
-											<div class="field">
-												<label for="demo-message">Message</label>
-												<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" class="primary" /></li>
-											<li><input type="reset" value="Reset" /></li>
-										</ul>
-									</form>
-								</div>
-							</section>
+        nav {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
 
-						</div>
-					</section>
-				-->
+        nav a {
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 9px 0;
+            border-bottom: 1px solid transparent;
+        }
 
-				<!-- Section -->
-					<section>
-						<header>
-							<h2>Contact Information</h2>
-						</header>
-						<div class="content">
-							<p> To reach out to me, you can use any of the methods provided below.</p>
-							<form>
-								<div class="fields">
-									<div class="field half">
-										<input type="text" name="name" id="name" placeholder="Name" />
-									</div>
-									<div class="field half">
-										<input type="email" name="email" id="email" placeholder="Email" />
-									</div>
-									<div class="field">
-										<textarea name="message" id="message" placeholder="Message" rows="7"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" class="button primary" /></li>
-								</ul>
-							</form>
-						</div>
-						<footer>
-							<ul class="items">
-								<li>
-									<h3>Email</h3>
-									<a href="#">hickeyct@ornl.gov</a>
-								</li>
-								<li>
-									<h3>Phone</h3>
-									<a href="#">(865) 386-6242</a>
-								</li>
-								<li>
-									<h3>Location</h3>
-									<span>Knoxville, TN</span>
-								</li>
-								<li>
-									<h3>Elsewhere</h3>
-									<ul class="icons">
-										<li><a href="https://twitter.com/ClaytonHickey1" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<li><a href="https://www.facebook.com/clayton.hickey" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-										<li><a href="https://www.instagram.com/clayton_hickey/" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-										<li><a href="https://www.linkedin.com/in/clayton-hickey-0861a7230/" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-										<li><a href="https://github.com/claytonHickey" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-										<li><a href="#" class="icon brands fa-codepen"><span class="label">Codepen</span></a></li>
-									</ul>
-								</li>
-							</ul>
-						</footer>
-					</section>
+        nav a:hover,
+        nav a.active {
+            color: var(--text);
+            border-bottom-color: var(--text);
+        }
 
-				<!-- Copyright -->
-					<div class="copyright">&copy; Untitled. All rights reserved. Design: <a href="https://html5up.net">HTML5 UP</a>.</div>
+        /* =====================================
+           03. PAGES & BUTTONS
+        ===================================== */
 
-			</div>
+        .page {
+            display: none;
+            animation: appear 0.3s ease;
+        }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+        .page.active {
+            display: block;
+        }
 
-	</body>
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 17px;
+            border: 1px solid var(--text);
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .btn.primary {
+            background: var(--text);
+            color: var(--background);
+        }
+
+        .btn:hover {
+            opacity: 0.7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        /* =====================================
+           04. HOMEPAGE
+        ===================================== */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 30px;
+            align-items: center;
+            padding: 70px 0 56px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 8vw, 110px);
+            line-height: 0.92;
+            letter-spacing: -0.075em;
+            font-weight: 750;
+            margin: 24px 0 26px;
+        }
+
+        .hero h1 span {
+            display: block;
+        }
+
+        .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.3px var(--text);
+        }
+
+        .lede {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 480px;
+        }
+
+        .drawing {
+            position: relative;
+            border: 1px solid var(--border);
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 25px 25px;
+            overflow: hidden;
+        }
+
+        .drawing svg {
+            max-height: 390px;
+            transition: transform 0.4s;
+        }
+
+        .drawing:hover svg {
+            transform: scale(1.025);
+        }
+
+        .drawing-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px;
+            background: var(--background);
+            color: var(--muted);
+        }
+
+        .drawing-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            background: var(--background);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            padding: 34px 0 20px;
+        }
+
+        .section-head h2 {
+            font-size: 29px;
+            letter-spacing: -0.05em;
+            margin-top: 8px;
+        }
+
+        /* =====================================
+           05. PROJECT CARDS
+        ===================================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            background: var(--background);
+            border: 1px solid var(--border);
+            text-align: left;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+            border-color: var(--text);
+        }
+
+        .project-art {
+            height: 160px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .project-art svg {
+            max-height: 155px;
+        }
+
+        .project-copy {
+            display: grid;
+            gap: 12px;
+            padding: 18px;
+            flex: 1;
+        }
+
+        .project-copy h3 {
+            font-size: 20px;
+            letter-spacing: -0.04em;
+        }
+
+        .project-copy p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            color: var(--muted);
+        }
+
+        .status::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            margin-right: 6px;
+        }
+
+        .status.completed::before {
+            background: transparent;
+            border: 1px solid currentColor;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 5px 8px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* =====================================
+           06. SECONDARY PAGE HEADINGS
+        ===================================== */
+
+        .page-heading {
+            padding: 57px 0 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-heading h1 {
+            font-size: clamp(45px, 6vw, 76px);
+            letter-spacing: -0.07em;
+            margin: 13px 0 15px;
+        }
+
+        .page-heading p {
+            max-width: 650px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 24px 0;
+        }
+
+        .filters button {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            font-size: 12px;
+        }
+
+        .filters button:hover {
+            border-color: var(--text);
+        }
+
+        .filters button.active {
+            background: var(--text);
+            color: var(--background);
+            border-color: var(--text);
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 16px 0;
+        }
+
+        /* =====================================
+           07. INTERACTIVE RESUME
+        ===================================== */
+
+        .resume-layout {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 40px;
+        }
+
+        .timeline {
+            border-left: 1px solid var(--border);
+            margin-left: 8px;
+            padding-left: 24px;
+        }
+
+        .entry {
+            position: relative;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .entry::before {
+            content: "";
+            position: absolute;
+            top: 27px;
+            left: -29px;
+            width: 8px;
+            height: 8px;
+            border: 1px solid var(--text);
+            background: var(--background);
+            transform: rotate(45deg);
+        }
+
+        .entry summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .entry summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .entry summary::after {
+            content: "+";
+            font-family: var(--mono);
+            font-size: 22px;
+        }
+
+        .entry[open] summary::after {
+            content: "−";
+        }
+
+        .entry h3 {
+            font-size: 21px;
+            margin: 8px 0;
+            letter-spacing: -0.04em;
+        }
+
+        .entry p,
+        .entry li {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .entry ul {
+            padding-left: 18px;
+        }
+
+        .entry-description {
+            margin-top: 15px;
+        }
+
+        .skill-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 24px;
+            align-self: start;
+        }
+
+        .skill-panel h3 {
+            font-size: 25px;
+            margin: 15px 0;
+            letter-spacing: -0.04em;
+        }
+
+        .skill-panel .label {
+            margin: 22px 0 10px;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           08. PHOTOGRAPHY GALLERY
+        ===================================== */
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .photo {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 0;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .photo-art {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #444;
+        }
+
+        .photo-art svg,
+        .photo-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .photo:hover .photo-art svg,
+        .photo:hover .photo-art img {
+            transform: scale(1.05);
+        }
+
+        .photo .meta {
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        /* =====================================
+           09. PROJECT & PHOTOGRAPHY VIEWER
+        ===================================== */
+
+        dialog {
+            position: relative;
+            padding: 30px;
+            width: min(720px, calc(100% - 32px));
+            max-height: 90vh;
+            overflow: auto;
+            background: var(--background);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(4px);
+        }
+
+        .close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            width: 36px;
+            height: 36px;
+            font-size: 24px;
+        }
+
+        dialog h2 {
+            font-size: 34px;
+            letter-spacing: -0.05em;
+            margin: 15px 30px 15px 0;
+        }
+
+        dialog h3 {
+            margin: 24px 0 8px;
+        }
+
+        dialog p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 12px 0;
+        }
+
+        dialog .project-art {
+            margin-top: 20px;
+            height: 220px;
+        }
+
+        dialog .project-art svg {
+            max-height: 215px;
+        }
+
+        .photo-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* =====================================
+           10. FOOTER
+        ===================================== */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            margin-top: 55px;
+            padding: 25px 0 35px;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           11. MOBILE RESPONSIVENESS
+        ===================================== */
+
+        @media (max-width: 850px) {
+            .container {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .grid,
+            .photo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                padding: 45px 0 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .header-inner {
+                display: block;
+                padding-top: 18px;
+                padding-bottom: 12px;
+            }
+
+            nav {
+                gap: 16px;
+                margin-top: 18px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 65px;
+            }
+
+            .drawing svg {
+                max-height: 300px;
+            }
+
+            .grid,
+            .resume-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-grid {
+                gap: 10px;
+            }
+
+            .section-head h2 {
+                font-size: 24px;
+            }
+
+            .page-heading {
+                padding-top: 35px;
+            }
+
+            dialog {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        @media print {
+            header, footer, .filters, .btn, dialog {
+                display: none !important;
+            }
+
+            .page {
+                display: none !important;
+            }
+
+            #resume {
+                display: block !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .container {
+                padding: 0;
+            }
+
+            .resume-layout {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header>
+        <div class="container header-inner">
+
+            <a class="brand" href="#home">
+                <div class="brand-mark">YN</div>
+
+                <div class="brand-name">
+                    YOUR NAME
+                    <small>PERSONAL SITE</small>
+                </div>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#resume">Résumé</a>
+                <a href="#projects">Projects</a>
+                <a href="#photography">Photography</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================
+             HOMEPAGE
+        ====================================== -->
+
+        <section id="home" class="page active">
+
+            <div class="hero">
+
+                <div>
+                    <div class="eyebrow">
+                        Personal portfolio / 001
+                    </div>
+
+                    <h1>
+                        <span>Your</span>
+                        <span class="outline">Name.</span>
+                    </h1>
+
+                    <p class="lede">
+                        A collection of my projects,
+                        experiments, and photography.
+                    </p>
+
+                    <div class="actions">
+                        <a class="btn primary" href="#projects">
+                            Explore projects <span>↗</span>
+                        </a>
+
+                        <a class="btn" href="#resume">
+                            View résumé <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Technical illustration -->
+
+                <div class="drawing">
+
+                    <div class="drawing-label mono">
+                        FIG. 01 / Concept assembly
+                    </div>
+
+                    <svg viewBox="0 0 440 390"
+                         role="img"
+                         aria-label="Exploded mechanical assembly drawing">
+
+                        <g fill="none"
+                           stroke="currentColor"
+                           stroke-width="1"
+                           opacity=".35">
+
+                            <path d="M220 44V337 M40 212H396"
+                                  stroke-dasharray="5 6"/>
+
+                            <circle cx="220" cy="195" r="132"
+                                    stroke-dasharray="3 6"/>
+
+                            <path d="M57 55H150 M57 49V61 M150 49V61
+                                     M350 70V315 M344 70H356
+                                     M344 315H356"/>
+
+                            <path d="M80 108L134 134
+                                     M332 117L290 140
+                                     M333 270L291 245"/>
+                        </g>
+
+                        <g fill="none"
+                           stroke="currentColor"
+                           stroke-width="1.5"
+                           stroke-linejoin="round">
+
+                            <path d="M124 244L220 190L316 244L220 299Z
+                                     M124 244V260L220 315L316 260V244
+                                     M220 299V315"/>
+
+                            <path d="M146 244L220 202L294 244L220 286Z"
+                                  opacity=".55"/>
+
+                            <ellipse cx="220" cy="244" rx="43" ry="24"/>
+                            <ellipse cx="220" cy="244" rx="25" ry="14"/>
+
+                            <ellipse cx="153" cy="244" rx="8" ry="4"/>
+                            <ellipse cx="287" cy="244" rx="8" ry="4"/>
+                            <ellipse cx="220" cy="207" rx="8" ry="4"/>
+                            <ellipse cx="220" cy="281" rx="8" ry="4"/>
+
+                            <path d="M170 167L220 139L270 167V203
+                                     L220 231L170 203Z
+                                     M170 167L220 195L270 167
+                                     M220 195V231"/>
+
+                            <ellipse cx="220" cy="167" rx="34" ry="19"/>
+                            <ellipse cx="220" cy="167" rx="21" ry="12"/>
+
+                            <path d="M204 165V106 M236 165V106"/>
+
+                            <ellipse cx="220" cy="106" rx="16" ry="9"/>
+
+                            <path d="M164 88L220 56L276 88L220 120Z
+                                     M164 88V98L220 130L276 98V88
+                                     M220 120V130"/>
+
+                            <ellipse cx="220" cy="88" rx="33" ry="18"/>
+                            <ellipse cx="220" cy="88" rx="17" ry="9"/>
+
+                            <path d="M145 124V211 M295 124V211"
+                                  stroke-dasharray="4 5"
+                                  opacity=".5"/>
+                        </g>
+
+                        <g font-size="10"
+                           font-family="monospace"
+                           fill="currentColor"
+                           opacity=".7">
+
+                            <text x="60" y="46">AXIS / Z</text>
+                            <text x="57" y="103">01</text>
+                            <text x="329" y="112">02</text>
+                            <text x="333" y="265">03</text>
+                            <text x="65" y="342">ISOMETRIC VIEW</text>
+                            <text x="288" y="342">SCALE NTS</text>
+                        </g>
+
+                        <g stroke="currentColor" opacity=".6">
+                            <path d="M66 310V280
+                                     M66 310L92 325
+                                     M66 310L43 324"/>
+                        </g>
+
+                        <g font-family="monospace"
+                           font-size="9"
+                           fill="currentColor">
+
+                            <text x="63" y="276">Z</text>
+                            <text x="94" y="330">X</text>
+                            <text x="34" y="330">Y</text>
+                        </g>
+
+                    </svg>
+
+                    <div class="drawing-caption mono">
+                        <span>Exploded assembly</span>
+                        <span>REV A · NTS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">Selected work</div>
+                    <h2>On the workbench.</h2>
+                </div>
+
+                <a href="#projects" class="btn">
+                    All projects →
+                </a>
+
+            </div>
+
+            <div class="grid" id="featured-projects"></div>
+
+        </section>
+
+        <!-- =====================================
+             RESUME PAGE
+        ====================================== -->
+
+        <section id="resume" class="page">
+
+            <div class="page-heading">
+                <div class="eyebrow">
+                    02 / Experience & capabilities
+                </div>
+
+                <h1>Résumé.</h1>
+
+                <p>
+                    Professional experience, education,
+                    and technical capabilities.
+                </p>
+            </div>
+
+            <div class="filters" id="resume-filters">
+                <button class="active" data-filter="all">All entries</button>
+                <button data-filter="experience">Experience</button>
+                <button data-filter="education">Education</button>
+                <button data-filter="certification">Certifications</button>
+            </div>
+
+            <div class="resume-layout">
+
+                <div class="timeline" id="timeline"></div>
+
+                <aside class="skill-panel">
+
+                    <div class="eyebrow">
+                        Technical profile / sample
+                    </div>
+
+                    <h3>Toolbox.</h3>
+
+                    <div class="label">Design & Analysis</div>
+
+                    <div class="tags">
+                        <span class="tag">CAD</span>
+                        <span class="tag">FEA</span>
+                        <span class="tag">GD&T</span>
+                    </div>
+
+                    <div class="label">Development</div>
+
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">Automation</span>
+                    </div>
+
+                    <div class="label">Fabrication</div>
+
+                    <div class="tags">
+                        <span class="tag">3D Printing</span>
+                        <span class="tag">Prototyping</span>
+                        <span class="tag">Machining</span>
+                    </div>
+
+                    <div class="label">Printable version</div>
+
+                    <button class="btn" id="print-resume">
+                        Print résumé ↗
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PROJECTS PAGE
+        ====================================== -->
+
+        <section id="projects" class="page">
+
+            <div class="page-heading">
+
+                <div class="eyebrow">03 / Build log</div>
+
+                <h1>Projects.</h1>
+
+                <p>
+                    A collection of ongoing projects,
+                    experiments, prototypes, and completed builds.
+                </p>
+
+            </div>
+
+            <div class="filters" id="project-filters">
+                <button class="active" data-filter="all">All projects</button>
+                <button data-filter="active">In progress</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+
+            <div class="grid" id="all-projects"></div>
+
+            <p class="note">
+                Sample projects for website development.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             PHOTOGRAPHY PAGE
+        ====================================== -->
+
+        <section id="photography" class="page">
+
+            <div class="page-heading">
+
+                <div class="eyebrow">
+                    04 / Visual observations
+                </div>
+
+                <h1>Photography.</h1>
+
+                <p>
+                    A collection of observations,
+                    places, details, and moments.
+                </p>
+
+            </div>
+
+            <div class="filters" id="photo-filters">
+                <button class="active" data-filter="all">All frames</button>
+                <button data-filter="architecture">Architecture</button>
+                <button data-filter="nature">Nature</button>
+                <button data-filter="details">Details</button>
+            </div>
+
+            <p class="note">
+                Illustrated placeholders.
+                Personal photographs will be added here.
+            </p>
+
+            <div class="photo-grid" id="photo-gallery"></div>
+
+        </section>
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="mono">
+            <span>YOUR NAME / PERSONAL PORTFOLIO</span>
+            <span>© <span id="year"></span></span>
+        </footer>
+
+    </main>
+
+    <!-- Detail viewer -->
+
+    <dialog id="viewer" aria-label="Portfolio detail viewer">
+        <button class="close"
+                id="close-viewer"
+                aria-label="Close viewer">×</button>
+
+        <div id="viewer-content"></div>
+    </dialog>
+
+    <script>
+
+        /* =====================================
+           01. PROJECT DATA
+
+           Add and edit your projects here.
+        ===================================== */
+
+        const projects = [
+            {
+                title: "Modular mechanical assembly",
+                category: "Mechanical design",
+                status: "active",
+                description:
+                    "Exploring a modular assembly with manufacturability and serviceability in mind.",
+                tags: ["CAD", "Prototyping", "DFM"],
+                objective:
+                    "Develop a compact assembly that can be manufactured, serviced, and modified.",
+                log: [
+                    "Define mechanical interfaces and constraints.",
+                    "Develop the initial CAD model.",
+                    "Review tolerances and manufacturing methods."
+                ],
+                next: "Prototype fabrication and fit testing."
+            },
+            {
+                title: "Automated data workflow",
+                category: "Software & systems",
+                status: "active",
+                description:
+                    "Developing a Python-based workflow for collecting, processing, and visualizing data.",
+                tags: ["Python", "Automation", "Data"],
+                objective:
+                    "Build a reproducible system that reduces repetitive manual work.",
+                log: [
+                    "Define system requirements.",
+                    "Develop modular processing functions.",
+                    "Implement logging and visualization."
+                ],
+                next: "System testing and documentation."
+            },
+            {
+                title: "Embedded sensor prototype",
+                category: "Electronics",
+                status: "completed",
+                description:
+                    "An exploratory hardware prototype for environmental measurement and data logging.",
+                tags: ["Electronics", "Sensors", "Testing"],
+                objective:
+                    "Investigate sensor performance and embedded data acquisition.",
+                log: [
+                    "Select hardware and sensors.",
+                    "Assemble the prototype.",
+                    "Evaluate measurements and limitations."
+                ],
+                next: "Document findings for future revisions."
+            }
+        ];
+
+        /* =====================================
+           02. RESUME DATA
+
+           Replace these with your actual
+           experience and education.
+        ===================================== */
+
+        const resumeEntries = [
+            {
+                type: "experience",
+                date: "YYYY — Present",
+                title: "Current engineering position",
+                organization: "Company name",
+                details: [
+                    "Describe your current responsibilities.",
+                    "Include relevant engineering projects.",
+                    "Highlight technical contributions and results."
+                ]
+            },
+            {
+                type: "experience",
+                date: "YYYY — YYYY",
+                title: "Previous position",
+                organization: "Company name",
+                details: [
+                    "Describe previous professional experience.",
+                    "Include relevant technical accomplishments."
+                ]
+            },
+            {
+                type: "education",
+                date: "YYYY — YYYY",
+                title: "Engineering degree",
+                organization: "University name",
+                details: [
+                    "Degree and concentration.",
+                    "Relevant coursework and academic projects."
+                ]
+            },
+            {
+                type: "certification",
+                date: "YYYY",
+                title: "Professional certification",
+                organization: "Issuing organization",
+                details: [
+                    "Certification or professional training details."
+                ]
+            }
+        ];
+
+        /* =====================================
+           03. PHOTOGRAPHY DATA
+
+           Later we will add actual image
+           file paths to the image property.
+        ===================================== */
+
+        const photos = [
+            {
+                title: "Structure & shadow",
+                category: "architecture",
+                image: ""
+            },
+            {
+                title: "Ridgelines",
+                category: "nature",
+                image: ""
+            },
+            {
+                title: "Machined surfaces",
+                category: "details",
+                image: ""
+            },
+            {
+                title: "Urban geometry",
+                category: "architecture",
+                image: ""
+            },
+            {
+                title: "Quiet horizon",
+                category: "nature",
+                image: ""
+            },
+            {
+                title: "Material study",
+                category: "details",
+                image: ""
+            }
+        ];
+
+        /* =====================================
+           04. TECHNICAL PROJECT ILLUSTRATIONS
+        ===================================== */
+
+        const projectArt = [
+
+            `<svg viewBox="0 0 320 150">
+                <g stroke="currentColor"
+                   fill="none"
+                   stroke-width="1.2"
+                   stroke-linejoin="round">
+
+                    <path d="M75 104L164 55L252 103L163 145Z
+                             M75 104V111L163 149L252 111V103
+                             M113 83V55L164 28L212 54V83
+                             M113 55L164 82L212 54
+                             M164 82V109"/>
+
+                    <ellipse cx="164" cy="55" rx="27" ry="15"/>
+                    <ellipse cx="164" cy="55" rx="15" ry="8"/>
+
+                    <path d="M42 104H282 M164 12V145"
+                          stroke-dasharray="3 4"
+                          opacity=".4"/>
+                </g>
+
+                <g font-family="monospace"
+                   font-size="9"
+                   fill="currentColor">
+                    <text x="12" y="17">MECH / 01</text>
+                    <text x="247" y="137">REV A</text>
+                </g>
+            </svg>`,
+
+            `<svg viewBox="0 0 320 150">
+
+                <g stroke="currentColor"
+                   fill="none"
+                   opacity=".2">
+
+                    ${Array.from({length: 6}, (_, i) =>
+                        `<path d="M42 ${30+i*20}H278"/>`
+                    ).join("")}
+
+                    ${Array.from({length: 9}, (_, i) =>
+                        `<path d="M${42+i*29.5} 30V130"/>`
+                    ).join("")}
+
+                </g>
+
+                <path d="M42 110L63 103L81 111L102 69L119 81
+                         L141 55L156 90L178 65L192 74L215 39
+                         L232 52L252 32L278 43"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"/>
+
+                <g font-family="monospace"
+                   font-size="9"
+                   fill="currentColor">
+                    <text x="12" y="17">SYS / 02</text>
+                    <text x="235" y="144">SIGNAL / T</text>
+                </g>
+
+            </svg>`,
+
+            `<svg viewBox="0 0 320 150">
+
+                <g stroke="currentColor"
+                   fill="none"
+                   stroke-width="1.2">
+
+                    <rect x="90" y="24" width="140" height="104" rx="3"/>
+
+                    <rect x="123" y="52" width="72" height="48"/>
+
+                    <path d="M133 52V36H104
+                             M145 52V32
+                             M157 52V39H185V28
+                             M169 52V43H211
+                             M195 64H217V37
+                             M195 77H220
+                             M195 88H210V112H227
+                             M133 100V116H102
+                             M146 100V121
+                             M170 100V113H187V126
+                             M123 65H105V43
+                             M123 78H100
+                             M123 90H109V107"/>
+
+                    <circle cx="100" cy="34" r="4"/>
+                    <circle cx="220" cy="34" r="4"/>
+                    <circle cx="100" cy="118" r="4"/>
+                    <circle cx="220" cy="118" r="4"/>
+                </g>
+
+                <g font-family="monospace"
+                   font-size="9"
+                   fill="currentColor">
+                    <text x="12" y="17">ELEC / 03</text>
+                    <text x="242" y="137">PCB / A</text>
+                </g>
+
+            </svg>`
+        ];
+
+        /* =====================================
+           05. PHOTOGRAPHY PLACEHOLDERS
+        ===================================== */
+
+        const photoShapes = [
+
+            `<path d="M0 240L110 0H165L64 240Z" fill="#333"/>
+             <path d="M80 240L200 0H236L128 240Z" fill="#222"/>
+             <path d="M170 240L280 0H320V240Z" fill="#555"/>`,
+
+            `<path d="M0 124L55 61L101 115L160 36L238 111
+                     L277 70L320 105V240H0Z" fill="#aaa"/>
+             <path d="M0 158L65 102L115 140L185 81
+                     L240 151L320 109V240H0Z" fill="#777"/>
+             <path d="M0 186L92 145L135 171L218 129
+                     L320 176V240H0Z" fill="#393939"/>`,
+
+            `<g stroke="#aaa" fill="none">
+                ${Array.from({length: 12}, (_, i) =>
+                    `<ellipse cx="165" cy="120"
+                              rx="${18+i*12}"
+                              ry="${12+i*8}"
+                              stroke-width="${i%2 ? 1 : 4}"/>`
+                ).join("")}
+             </g>
+             <circle cx="165" cy="120" r="15" fill="#111"/>`,
+
+            `<path d="M10 0H116V240H10Z
+                     M137 25H222V240H137Z
+                     M245 0H320V240H245Z" fill="#444"/>
+
+             ${Array.from({length: 6}, (_, i) =>
+                `<path d="M10 ${15+i*38}H116
+                          M137 ${35+i*31}H222
+                          M245 ${15+i*38}H320"
+                       stroke="#bbb" stroke-width="3"/>`
+             ).join("")}`,
+
+            `<circle cx="232" cy="64" r="28" fill="#ddd"/>
+             <path d="M0 142Q90 120 150 150T320 139V240H0Z"
+                   fill="#777"/>
+             <path d="M0 170Q90 159 150 175T320 166V240H0Z"
+                   fill="#444"/>`,
+
+            `<g transform="rotate(-24 160 120)">
+                ${Array.from({length: 15}, (_, i) =>
+                    `<rect x="${-45+i*29}" y="-35"
+                           width="13" height="310"
+                           fill="${i%2 ? "#bbb" : "#333"}"/>`
+                ).join("")}
+             </g>`
+        ];
+
+        function photoArt(index) {
+
+            const photo = photos[index];
+
+            if (photo.image) {
+                return `<img src="${photo.image}"
+                             alt="${photo.title}"
+                             loading="lazy">`;
+            }
+
+            return `
+                <svg viewBox="0 0 320 240"
+                     role="img"
+                     aria-label="Illustrated photography placeholder">
+
+                    <rect width="320" height="240" fill="#999"/>
+
+                    ${photoShapes[index % photoShapes.length]}
+
+                    <rect x="8" y="8" width="304" height="224"
+                          fill="none" stroke="white" opacity=".25"/>
+                </svg>
+            `;
+        }
+
+        /* =====================================
+           06. NAVIGATION
+        ===================================== */
+
+        function navigate() {
+
+            const validPages = [
+                "home",
+                "resume",
+                "projects",
+                "photography"
+            ];
+
+            let page = window.location.hash.slice(1) || "home";
+
+            if (!validPages.includes(page)) {
+                page = "home";
+            }
+
+            document.querySelectorAll(".page").forEach(section => {
+                section.classList.toggle(
+                    "active",
+                    section.id === page
+                );
+            });
+
+            document.querySelectorAll("nav a").forEach(link => {
+
+                const active = link.getAttribute("href") === "#" + page;
+
+                link.classList.toggle("active", active);
+
+                if (active) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener("hashchange", navigate);
+
+        /* =====================================
+           07. RENDER PROJECTS
+        ===================================== */
+
+        function projectCard(project, index) {
+
+            const status =
+                project.status === "active"
+                ? "In progress"
+                : "Completed";
+
+            return `
+                <button class="project" data-project="${index}">
+
+                    <div class="project-art">
+                        ${projectArt[index % projectArt.length]}
+                    </div>
+
+                    <div class="project-copy">
+
+                        <div class="meta mono">
+                            <span>${project.category}</span>
+
+                            <span class="status ${project.status}">
+                                ${status}
+                            </span>
+                        </div>
+
+                        <h3>${project.title}</h3>
+
+                        <p>${project.description}</p>
+
+                        <div class="tags">
+                            ${project.tags.map(tag =>
+                                `<span class="tag">${tag}</span>`
+                            ).join("")}
+                        </div>
+
+                        <div class="meta mono">
+                            <span>View build log</span>
+                            <span>↗</span>
+                        </div>
+
+                    </div>
+
+                </button>
+            `;
+        }
+
+        function renderProjects(filter = "all") {
+
+            document.getElementById("all-projects").innerHTML =
+                projects.map((project, index) => {
+
+                    if (filter !== "all" && project.status !== filter) {
+                        return "";
+                    }
+
+                    return projectCard(project, index);
+
+                }).join("");
+        }
+
+        document.getElementById("featured-projects").innerHTML =
+            projects.slice(0, 3).map(projectCard).join("");
+
+        /* =====================================
+           08. RENDER RESUME
+        ===================================== */
+
+        function renderResume(filter = "all") {
+
+            document.getElementById("timeline").innerHTML =
+                resumeEntries
+                    .filter(entry =>
+                        filter === "all" || entry.type === filter
+                    )
+                    .map((entry, index) => `
+
+                        <details class="entry" ${index === 0 ? "open" : ""}>
+
+                            <summary>
+                                <div>
+                                    <div class="mono">
+                                        ${entry.date} / ${entry.type}
+                                    </div>
+
+                                    <h3>${entry.title}</h3>
+
+                                    <p>${entry.organization}</p>
+                                </div>
+                            </summary>
+
+                            <div class="entry-description">
+                                <ul>
+                                    ${entry.details.map(detail =>
+                                        `<li>${detail}</li>`
+                                    ).join("")}
+                                </ul>
+                            </div>
+
+                        </details>
+
+                    `).join("");
+        }
+
+        /* =====================================
+           09. RENDER PHOTOGRAPHY
+        ===================================== */
+
+        let currentPhotoFilter = "all";
+        let currentPhoto = 0;
+
+        function renderPhotos(filter = "all") {
+
+            currentPhotoFilter = filter;
+
+            document.getElementById("photo-gallery").innerHTML =
+                photos.map((photo, index) => {
+
+                    if (filter !== "all" && photo.category !== filter) {
+                        return "";
+                    }
+
+                    return `
+                        <button class="photo" data-photo="${index}">
+
+                            <div class="photo-art">
+                                ${photoArt(index)}
+                            </div>
+
+                            <div class="meta">
+                                <span>${photo.title}</span>
+                                <span class="mono">
+                                    ${String(index + 1).padStart(2, "0")}
+                                </span>
+                            </div>
+
+                        </button>
+                    `;
+
+                }).join("");
+        }
+
+        /* =====================================
+           10. INTERACTIVE DETAIL VIEWER
+        ===================================== */
+
+        const viewer = document.getElementById("viewer");
+        const viewerContent = document.getElementById("viewer-content");
+
+        function openViewer(content) {
+
+            viewerContent.innerHTML = content;
+
+            if (!viewer.open) {
+                viewer.showModal();
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function showProject(index) {
+
+            const project = projects[index];
+
+            openViewer(`
+
+                <div class="eyebrow">
+                    Project ${String(index + 1).padStart(2, "0")}
+                    / ${project.category}
+                </div>
+
+                <h2>${project.title}</h2>
+
+                <div class="tags">
+                    ${project.tags.map(tag =>
+                        `<span class="tag">${tag}</span>`
+                    ).join("")}
+                </div>
+
+                <div class="project-art">
+                    ${projectArt[index % projectArt.length]}
+                </div>
+
+                <h3>Design objective</h3>
+                <p>${project.objective}</p>
+
+                <h3>Development log</h3>
+
+                ${project.log.map((entry, i) =>
+                    `<p><span class="mono">
+                        ${String(i + 1).padStart(2, "0")} /
+                    </span> ${entry}</p>`
+                ).join("")}
+
+                <h3>Next iteration</h3>
+                <p>${project.next}</p>
+
+                <p class="note">Sample project documentation.</p>
+
+            `);
+        }
+
+        function showPhoto(index) {
+
+            currentPhoto = index;
+
+            const photo = photos[index];
+
+            openViewer(`
+
+                <div class="eyebrow">
+                    Frame ${String(index + 1).padStart(2, "0")}
+                    / ${photo.category}
+                </div>
+
+                <h2>${photo.title}</h2>
+
+                <div class="photo-art">
+                    ${photoArt(index)}
+                </div>
+
+                ${photo.image ? "" :
+                    `<p class="note">Illustrated placeholder.</p>`}
+
+                <div class="photo-controls">
+                    <button class="btn" data-step="-1">
+                        ← Previous
+                    </button>
+
+                    <button class="btn" data-step="1">
+                        Next →
+                    </button>
+                </div>
+
+            `);
+        }
+
+        function stepPhoto(direction) {
+
+            const visible = photos
+                .map((photo, index) => ({photo, index}))
+                .filter(item =>
+                    currentPhotoFilter === "all" ||
+                    item.photo.category === currentPhotoFilter
+                )
+                .map(item => item.index);
+
+            const position = visible.indexOf(currentPhoto);
+
+            const next = (
+                position + direction + visible.length
+            ) % visible.length;
+
+            showPhoto(visible[next]);
+        }
+
+        document.getElementById("close-viewer")
+            .addEventListener("click", () => viewer.close());
+
+        viewer.addEventListener("close", () => {
+            document.body.style.overflow = "";
+        });
+
+        viewer.addEventListener("click", event => {
+
+            if (event.target !== viewer) return;
+
+            const rect = viewer.getBoundingClientRect();
+
+            if (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ) {
+                viewer.close();
+            }
+        });
+
+        /* =====================================
+           11. BUTTON INTERACTIONS
+        ===================================== */
+
+        document.addEventListener("click", event => {
+
+            const button = event.target.closest("button");
+
+            if (!button) return;
+
+            if (button.dataset.project !== undefined) {
+                showProject(Number(button.dataset.project));
+            }
+
+            if (button.dataset.photo !== undefined) {
+                showPhoto(Number(button.dataset.photo));
+            }
+
+            if (button.dataset.step !== undefined) {
+                stepPhoto(Number(button.dataset.step));
+            }
+
+            if (button.dataset.filter !== undefined) {
+
+                const group = button.parentElement;
+                const filter = button.dataset.filter;
+
+                group.querySelectorAll("button").forEach(item => {
+                    item.classList.toggle("active", item === button);
+                });
+
+                if (group.id === "resume-filters") {
+                    renderResume(filter);
+                }
+
+                if (group.id === "project-filters") {
+                    renderProjects(filter);
+                }
+
+                if (group.id === "photo-filters") {
+                    renderPhotos(filter);
+                }
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (!viewer.open) return;
+
+            if (!viewerContent.querySelector("[data-step]")) return;
+
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                stepPhoto(-1);
+            }
+
+            if (event.key === "ArrowRight") {
+                event.preventDefault();
+                stepPhoto(1);
+            }
+        });
+
+        document.getElementById("print-resume")
+            .addEventListener("click", () => {
+
+                const entries = document.querySelectorAll("#timeline details");
+                const previousStates = Array.from(entries, entry => entry.open);
+
+                entries.forEach(entry => entry.open = true);
+
+                window.addEventListener("afterprint", () => {
+                    entries.forEach((entry, index) => {
+                        entry.open = previousStates[index];
+                    });
+                }, {once: true});
+
+                window.print();
+            });
+
+        /* =====================================
+           12. INITIALIZE WEBSITE
+        ===================================== */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        renderProjects();
+        renderResume();
+        renderPhotos();
+        navigate();
+
+    </script>
+
+</body>
 </html>
