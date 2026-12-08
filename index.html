@@ -1,3042 +1,1865 @@
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-      content="Personal projects, engineering experience, photography and resources.">
-
-<title>Clayton Hickey</title>
+<!-- ==================================================
+     REVISION 02 — WRITING INSTRUMENTS & GARAGE
+================================================== -->
 
 <style>
 
-/* ==================================================
-   01 — DESIGN SYSTEM
-================================================== */
-
-:root {
-    --bg: #f6f5f1;
-    --text: #202120;
-    --muted: #73736e;
-    --border: #d3d2cc;
-    --panel: #eae9e3;
-    --surface: #faf9f6;
-    --mono: Menlo, Monaco, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont,
-            "Helvetica Neue", Arial, sans-serif;
-}
-
-html[data-theme="dark"] {
-    --bg: #171817;
-    --text: #e9e9e4;
-    --muted: #a3a39d;
-    --border: #3b3d39;
-    --panel: #222420;
-    --surface: #1c1e1b;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    transition: background .2s, color .2s;
-}
-
-h1, h2, h3, h4, p {
-    margin: 0;
-}
-
-p {
-    line-height: 1.7;
-}
-
-a, button, input, select {
-    font: inherit;
-    color: inherit;
-}
-
-a {
-    text-decoration: none;
-}
-
-button {
-    cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--muted);
-    outline-offset: 4px;
-}
-
-img, svg {
-    display: block;
-    max-width: 100%;
-}
-
-.container {
-    width: min(1280px, 100%);
-    padding: 0 48px;
-    margin: auto;
-}
-
-.mono {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .045em;
-    text-transform: uppercase;
-}
-
-.muted {
-    color: var(--muted);
-}
-
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.eyebrow::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border: 1px solid currentColor;
-    transform: rotate(45deg);
-    flex-shrink: 0;
-}
-
-.btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    padding: 12px 17px;
-    background: transparent;
-    border: 1px solid var(--border);
-    font-size: 12px;
-    transition: background .2s, border-color .2s;
-}
-
-.btn:hover {
-    background: var(--panel);
-    border-color: var(--text);
-}
-
-.btn.primary {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-}
-
-.btn.primary:hover {
-    opacity: .8;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 26px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.tag {
-    padding: 5px 8px;
-    font-family: var(--mono);
-    font-size: 10px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-}
-
-.meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.section-head {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 36px 0 20px;
-}
-
-.section-head h2 {
-    font-size: 30px;
-    letter-spacing: -.045em;
-    margin-top: 9px;
-}
-
-.note {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin: 16px 0;
-}
-
-.grid {
+.extra-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-
-/* ==================================================
-   02 — HEADER & NAVIGATION
-================================================== */
-
-header {
-    border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding-top: 25px;
-    padding-bottom: 25px;
-}
-
-.brand {
-    font-size: 15px;
-    font-weight: 650;
-    white-space: nowrap;
-    letter-spacing: -.025em;
-}
-
-.nav-wrap {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-nav a {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 8px 0;
-    border-bottom: 1px solid transparent;
-    transition: color .2s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--text);
-    border-bottom-color: var(--text);
-}
-
-.theme-toggle {
-    background: transparent;
-    border: 1px solid var(--border);
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-}
-
-
-/* ==================================================
-   03 — PAGE STRUCTURE
-================================================== */
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-    animation: appear .3s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.page-heading {
-    padding: 56px 0 30px;
-    border-bottom: 1px solid var(--border);
-}
-
-.page-heading h1 {
-    font-size: clamp(44px, 7vw, 82px);
-    font-weight: 650;
-    letter-spacing: -.065em;
-    line-height: 1;
-    margin: 20px 0;
-}
-
-.page-heading p {
-    color: var(--muted);
-    max-width: 630px;
-}
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 24px 0;
-}
-
-.filters button {
-    padding: 9px 14px;
-    background: transparent;
-    border: 1px solid var(--border);
-    font-size: 12px;
-}
-
-.filters button:hover {
-    border-color: var(--text);
-}
-
-.filters button.active {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
-}
-
-
-/* ==================================================
-   04 — HOMEPAGE
-================================================== */
-
-.hero {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 45px;
-    padding: 65px 0 55px;
-    border-bottom: 1px solid var(--border);
-}
-
-.hero h1 {
-    font-size: clamp(48px, 6.7vw, 96px);
-    font-weight: 650;
-    letter-spacing: -.075em;
-    line-height: .98;
-    margin: 24px 0;
-}
-
-.hero h1 span {
-    display: block;
-}
-
-.outline {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--text);
-}
-
-.lede {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--muted);
-    max-width: 450px;
-}
-
-.drawing {
-    border: 1px solid var(--border);
-    overflow: hidden;
-}
-
-.blueprint {
-    position: relative;
-    background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 24px 24px;
-}
-
-.drawing svg {
-    width: 100%;
-    height: auto;
-    transition: transform .4s ease;
-}
-
-.drawing:hover svg {
-    transform: scale(1.025);
-}
-
-.drawing-label {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 5px;
-    background: var(--bg);
-}
-
-.drawing-caption {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    border-top: 1px solid var(--border);
-    padding: 13px;
-    color: var(--muted);
-}
-
-.index-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 24px;
-    border: 1px solid var(--border);
-}
-
-.index-link {
-    padding: 24px;
-    border-right: 1px solid var(--border);
-    transition: background .2s;
-}
-
-.index-link:last-child {
-    border-right: 0;
-}
-
-.index-link:hover {
-    background: var(--panel);
-}
-
-.index-link h3 {
-    font-size: 23px;
-    letter-spacing: -.04em;
-    margin: 13px 0 9px;
-}
-
-.index-link p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-
-/* ==================================================
-   05 — PROJECT CARDS
-================================================== */
-
-.project-card {
-    padding: 0;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    transition: transform .2s, border-color .2s;
-    min-width: 0;
-}
-
-button.project-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--text);
-}
-
-.project-art {
-    position: relative;
-    height: 245px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    border-bottom: 1px solid var(--border);
-    background-color: var(--panel);
-    background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 25px 25px;
-}
-
-.project-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 27px;
-    transition: transform .4s;
-}
-
-.project-card:hover .project-art img {
-    transform: scale(1.035);
-}
-
-.figure-number {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 1;
-    background: var(--panel);
-    padding: 4px;
-}
-
-.project-copy {
-    padding: 20px;
-    display: grid;
-    gap: 13px;
-    flex: 1;
-}
-
-.project-copy h3 {
-    font-size: 22px;
-    letter-spacing: -.04em;
-}
-
-.project-copy p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.status {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-}
-
-.status::before {
-    content: "";
-    display: inline-block;
-    height: 6px;
-    width: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    margin-right: 6px;
-}
-
-.placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: 130px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    padding: 20px;
-    text-align: center;
-    color: var(--muted);
-}
-
-.placeholder svg {
-    width: 55px;
-    height: 55px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1;
-}
-
-.placeholder-card {
-    opacity: .72;
-}
-
-
-/* ==================================================
-   06 — RESUME
-================================================== */
-
-.resume-layout {
-    display: grid;
-    grid-template-columns: 1.8fr 1fr;
-    gap: 40px;
-    padding-top: 15px;
-}
-
-.timeline {
-    border-left: 1px solid var(--border);
-    margin-left: 7px;
-    padding-left: 25px;
-}
-
-.entry {
-    position: relative;
-    padding: 23px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.entry::before {
-    content: "";
-    position: absolute;
-    top: 29px;
-    left: -30px;
-    width: 8px;
-    height: 8px;
-    transform: rotate(45deg);
-    background: var(--bg);
-    border: 1px solid var(--text);
-}
-
-.entry summary {
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
-    gap: 20px;
-    cursor: pointer;
-}
-
-.entry summary::-webkit-details-marker {
-    display: none;
-}
-
-.entry summary::after {
-    content: "+";
-    font-family: var(--mono);
-    font-size: 23px;
-}
-
-.entry[open] summary::after {
-    content: "−";
-}
-
-.entry h3 {
-    font-size: 23px;
-    letter-spacing: -.035em;
-    margin: 10px 0 7px;
-}
-
-.organization {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.entry ul {
-    padding-left: 17px;
-    margin: 18px 0;
-}
-
-.entry li {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--muted);
-    padding: 3px 0;
-}
-
-.skill-panel {
-    padding: 24px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    align-self: start;
-}
-
-.skill-panel h3 {
-    font-size: 25px;
-    letter-spacing: -.04em;
-    margin: 15px 0;
-}
-
-.skill-group {
-    margin-top: 23px;
-}
-
-.skill-group h4 {
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: normal;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-
-/* ==================================================
-   07 — RESOURCES
-================================================== */
-
-.resource-toolbar {
-    margin-top: 28px;
-}
-
-.search {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    font-family: var(--mono);
-    font-size: 13px;
-}
-
-.resource-list {
-    border-top: 1px solid var(--border);
-}
-
-.resource-row {
-    display: grid;
-    grid-template-columns: 48px 1fr auto;
-    gap: 20px;
-    align-items: start;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.resource-icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    font-size: 22px;
-}
-
-.resource-row h3 {
-    font-size: 19px;
-    letter-spacing: -.025em;
-    margin: 7px 0;
-}
-
-.resource-row p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-
-/* ==================================================
-   08 — COLLECTIBLE CAMERA CARDS
-================================================== */
-
-.camera-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.camera-card {
-    position: relative;
-    min-height: 550px;
-    perspective: 1400px;
-    min-width: 0;
-}
-
-.camera-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: inherit;
-    transform-style: preserve-3d;
-    transition: transform .65s cubic-bezier(.2,.75,.2,1);
-}
-
-.camera-card.flipped .camera-inner {
-    transform: rotateY(180deg);
-}
-
-.camera-face {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    border: 1px solid var(--muted);
-    border-radius: 13px;
-    padding: 15px;
-    background: var(--panel);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    box-shadow: 0 5px 12px rgba(0,0,0,.05);
-}
-
-.camera-back {
-    transform: rotateY(180deg);
-}
-
-.camera-front {
-    transition: box-shadow .3s;
-}
-
-.camera-card:hover .camera-front {
-    box-shadow: 0 8px 20px rgba(0,0,0,.1);
-}
-
-.camera-frame {
-    height: 185px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.camera-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 14px;
-    transition: transform .3s;
-}
-
-.camera-card:hover .camera-frame img {
-    transform: scale(1.04);
-}
-
-.camera-heading h3 {
-    font-size: clamp(23px, 2.6vw, 34px);
-    line-height: 1;
-    letter-spacing: -.055em;
-    margin: 8px 0;
-}
-
-.camera-heading p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.camera-type {
-    border: 1px solid var(--border);
-    padding: 5px 7px;
-    font-size: 9px;
-}
-
-.camera-specs {
-    border-top: 1px solid var(--border);
-}
-
-.spec {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-}
-
-.spec span:first-child {
-    color: var(--muted);
-}
-
-.spec strong {
-    text-align: right;
-    font-weight: 600;
-}
-
-.camera-feature {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    line-height: 1.5;
-}
-
-.card-bottom {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.card-bottom .btn {
-    width: 100%;
-    font-family: var(--mono);
-    font-size: 10px;
-}
-
-.card-year {
-    min-height: 150px;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-}
-
-.card-year strong {
-    font-size: 54px;
-    font-weight: 500;
-    letter-spacing: -.06em;
-}
-
-.camera-back h3 {
-    font-size: 27px;
-    letter-spacing: -.04em;
-}
-
-.camera-back p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.back-note {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-}
-
-.back-note h4 {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: normal;
-    text-transform: uppercase;
-    margin-bottom: 7px;
-}
-
-
-/* ==================================================
-   09 — PHOTOGRAPHY GALLERY
-================================================== */
-
-.gallery-section {
-    border-top: 1px solid var(--border);
-    margin-top: 45px;
-}
-
-.photo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
-.photo {
-    padding: 0;
+.extra-panel {
     border: 1px solid var(--border);
     background: var(--surface);
-    text-align: left;
+    padding: 20px;
+    min-width: 0;
 }
 
-.photo-frame {
-    aspect-ratio: 4 / 3;
-    background: var(--panel);
-    overflow: hidden;
+.extra-panel h3 {
+    font-size: 21px;
+    letter-spacing: -.035em;
+    margin: 9px 0;
 }
 
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .3s;
-}
-
-.photo:hover .photo-frame img {
-    transform: scale(1.04);
-}
-
-.photo-frame .placeholder {
-    outline: 1px dashed var(--muted);
-    outline-offset: -10px;
-}
-
-.photo-caption {
-    padding: 13px;
-    font-size: 12px;
-}
-
-
-/* ==================================================
-   10 — DETAIL VIEWER
-================================================== */
-
-dialog {
-    position: relative;
-    background: var(--bg);
-    color: var(--text);
-    width: min(800px, calc(100% - 30px));
-    max-height: 90vh;
-    padding: 35px;
-    border: 1px solid var(--border);
-    overflow: auto;
-}
-
-dialog::backdrop {
-    background: rgba(0,0,0,.73);
-    backdrop-filter: blur(5px);
-}
-
-.close-dialog {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 36px;
-    height: 36px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    font-size: 25px;
-}
-
-dialog h2 {
-    font-size: 36px;
-    letter-spacing: -.05em;
-    margin: 18px 35px 15px 0;
-}
-
-dialog h3 {
-    margin: 26px 0 10px;
-    font-size: 19px;
-}
-
-dialog p {
-    margin: 10px 0;
+.extra-panel p {
     font-size: 14px;
     color: var(--muted);
 }
 
-.detail-image {
+.extra-list {
+    display: grid;
+    gap: 12px;
+}
+
+.extra-row {
+    display: grid;
+    grid-template-columns: 42px 132px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    text-align: left;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color .2s, transform .2s;
+}
+
+.extra-row:hover {
+    border-color: var(--text);
+    transform: translateY(-2px);
+}
+
+.extra-rank {
+    font: 24px var(--mono);
+    color: var(--muted);
+}
+
+.extra-row h3 {
+    font-size: 20px;
+    letter-spacing: -.035em;
+    margin: 7px 0;
+}
+
+.extra-row .extra-score {
+    font: 24px var(--mono);
+    text-align: right;
+}
+
+.extra-row .extra-score small {
+    display: block;
+    font: 10px var(--mono);
+    color: var(--muted);
+}
+
+.extra-frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--panel);
     display: grid;
     place-items: center;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 22px;
-    margin: 22px 0;
+    min-width: 0;
 }
 
-.detail-image img {
-    max-height: 340px;
+.detail-image > .extra-frame {
+    width: 100%;
+    max-width: 620px;
+}
+
+.extra-frame img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    padding: 10px;
 }
 
-.flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin: 20px 0;
+.extra-frame .placeholder {
+    min-height: 0;
+    padding: 10px;
+    gap: 5px;
 }
 
-.flow-box {
-    flex: 1 1 110px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    text-align: center;
-    padding: 18px 10px;
-    font-family: var(--mono);
-    font-size: 10px;
+.extra-frame .placeholder svg {
+    width: 26px;
+    height: 26px;
 }
 
-.flow-arrow {
-    color: var(--muted);
+.extra-frame .placeholder span {
+    font-size: 9px;
 }
 
-.log-entry {
+
+/* ==================================================
+   VEHICLE TIMELINE
+================================================== */
+
+.extra-timeline {
     border-left: 1px solid var(--border);
-    padding: 0 0 14px 16px;
+    margin-left: 9px;
+    padding-left: 24px;
+    display: grid;
+    gap: 24px;
 }
 
-.photo-controls {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 18px;
-    gap: 10px;
+.extra-event {
+    position: relative;
+    min-width: 0;
+}
+
+.extra-event::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--text);
+    background: var(--bg);
+    transform: rotate(45deg);
+}
+
+.extra-date {
+    margin: 0 0 10px;
+}
+
+.extra-event .extra-row {
+    grid-template-columns: 150px minmax(0, 1fr) auto;
 }
 
 
 /* ==================================================
-   11 — FOOTER
+   RATING BARS & COMPARISONS
 ================================================== */
 
-footer {
-    border-top: 1px solid var(--border);
-    margin-top: 60px;
-    padding: 24px 0 36px;
+.extra-bar {
+    height: 6px;
+    background: var(--border);
+    margin: 7px 0 16px;
+}
+
+.extra-bar span {
+    display: block;
+    height: 100%;
+    background: var(--text);
+}
+
+.extra-compare {
     display: flex;
-    justify-content: space-between;
+    gap: 8px;
     flex-wrap: wrap;
-    gap: 20px;
+    margin: 16px 0;
+    align-items: center;
+}
+
+.extra-compare label {
+    font-size: 13px;
     color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.extra-compare select {
+    padding: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    max-width: 100%;
+}
+
+.extra-photo {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: zoom-in;
 }
 
 
 /* ==================================================
-   12 — RESPONSIVE DESIGN
+   OWNERSHIP CHART
 ================================================== */
 
-@media (max-width: 1000px) {
-
-    .container {
-        padding-left: 26px;
-        padding-right: 26px;
-    }
-
-    nav {
-        gap: 15px;
-    }
-
-    .hero {
-        gap: 25px;
-    }
-
-    .camera-grid {
-        gap: 12px;
-    }
-
-    .camera-face {
-        padding: 12px;
-    }
-
-    .camera-card {
-        min-height: 575px;
-    }
-
+.extra-chart {
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    padding: 16px;
 }
+
+.extra-chart-row {
+    display: grid;
+    grid-template-columns: minmax(85px, 1fr) 2fr;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.extra-track {
+    height: 14px;
+    background: var(--panel);
+    position: relative;
+}
+
+.extra-track span {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background: var(--text);
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+================================================== */
 
 @media (max-width: 760px) {
 
-    .header-inner {
-        flex-wrap: wrap;
-        gap: 18px;
+    .extra-row {
+        grid-template-columns: 28px 90px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px;
     }
 
-    .nav-wrap {
-        width: 100%;
-        justify-content: space-between;
+    .extra-row h3 {
+        font-size: 17px;
     }
 
-    nav {
-        gap: 12px;
+    .extra-row .extra-score,
+    .extra-rank {
+        font-size: 18px;
     }
 
-    nav a {
-        font-size: 10px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 40px 0;
-    }
-
-    .hero h1 {
-        font-size: clamp(48px, 12vw, 80px);
-    }
-
-    .drawing svg {
-        max-height: 330px;
-    }
-
-    .grid,
-    .photo-grid,
-    .camera-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .resume-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .index-links {
-        grid-template-columns: 1fr;
-    }
-
-    .index-link {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .index-link:last-child {
-        border-bottom: 0;
-    }
-
-    .section-head h2 {
-        font-size: 25px;
+    .extra-event .extra-row {
+        grid-template-columns: 95px minmax(0, 1fr) auto;
     }
 
 }
 
 @media (max-width: 500px) {
 
-    .container {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    .grid {
+    .extra-grid {
         grid-template-columns: 1fr;
     }
 
-    .camera-grid {
-        grid-template-columns: 1fr;
+    .extra-row {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
     }
 
-    .camera-card {
-        min-height: 550px;
+    .extra-row > .extra-frame {
+        grid-column: 2 / 4;
+        grid-row: 2;
+        max-width: 180px;
         width: 100%;
-        max-width: 360px;
-        margin: auto;
     }
 
-    .camera-frame {
-        height: 200px;
+    .extra-event .extra-row {
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .camera-heading h3 {
-        font-size: 32px;
+    .extra-event .extra-row > .extra-frame {
+        grid-column: 1 / 3;
+        grid-row: 2;
     }
 
-    .resource-row {
-        grid-template-columns: 36px 1fr;
-        gap: 12px;
+    .extra-event .extra-row > .extra-frame + div {
+        grid-column: 1;
+        grid-row: 1;
     }
 
-    .resource-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    .resource-row > .btn {
+    .extra-event .extra-row > span:last-child {
         grid-column: 2;
-        justify-self: start;
+        grid-row: 1;
     }
 
-    .photo-grid {
-        gap: 10px;
+    .extra-timeline {
+        padding-left: 17px;
     }
 
-    dialog {
-        padding: 23px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-
-}
-
-@media print {
-
-    header, footer, .filters, .btn, dialog {
-        display: none !important;
-    }
-
-    .page {
-        display: none !important;
-    }
-
-    #resume {
-        display: block !important;
-    }
-
-    body {
-        background: white;
-        color: black;
-    }
-
-    .resume-layout {
-        display: block;
-    }
-
-    .skill-panel {
-        margin-top: 25px;
-        background: white;
-    }
-
-    .entry {
-        break-inside: avoid;
+    .extra-event::before {
+        left: -22px;
     }
 
 }
 
 </style>
-</head>
-
-<body>
-
-<!-- ==================================================
-     HEADER
-================================================== -->
-
-<header>
-
-    <div class="container header-inner">
-
-        <a href="#home" class="brand">Clayton Hickey</a>
-
-        <div class="nav-wrap">
-
-            <nav aria-label="Main navigation">
-
-                <a href="#home" class="active">Index</a>
-                <a href="#resume">Résumé</a>
-                <a href="#projects">Projects</a>
-                <a href="#resources">Resources</a>
-                <a href="#photography">Photography</a>
-
-            </nav>
-
-            <button class="theme-toggle"
-                    id="theme-toggle"
-                    aria-label="Toggle color theme"
-                    title="Toggle light / dark mode">
-
-                ◐
-
-            </button>
-
-        </div>
-
-    </div>
-
-</header>
 
 
-<main class="container">
+<script>
 
-<!-- ==================================================
-     01 — HOMEPAGE
-================================================== -->
+(() => {
 
-<section class="page active" id="home">
+    "use strict";
 
-    <div class="hero">
+    const $ = id => document.getElementById(id);
 
-        <div>
+    const esc = value => String(value ?? "").replace(
+        /[&<>"']/g,
+        ch => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[ch])
+    );
+
+
+    /* ==================================================
+       01 — WRITING INSTRUMENT DATA
+
+       Add your pens and pencils here.
+
+       Scores are entered in this order:
+
+       1. Writing experience
+       2. Ergonomics
+       3. Build quality
+       4. Industrial design
+       5. Value
+
+       Each score is between 0 and 10.
+
+       Example:
+       scores: [9, 8.5, 9.5, 10, 8]
+
+       Leave scores as null until reviewed.
+    ================================================== */
+
+    const instruments = [
+
+        {
+            id: "pencil-01",
+
+            name: "Mechanical pencil",
+            type: "Pencil",
+
+            detail: "Model to be added",
+
+            example: true,
+
+            scores: null,
+
+            image: "",
+
+            photos: [],
+
+            specs: {},
+
+            review: "",
+
+            pros: [],
+
+            cons: [],
+
+            sample: "",
+
+            updated: ""
+        },
+
+        {
+            id: "pen-01",
+
+            name: "Pen",
+            type: "Pen",
+
+            detail: "Model to be added",
+
+            example: true,
+
+            scores: null,
+
+            image: "",
+
+            photos: [],
+
+            specs: {},
+
+            review: "",
+
+            pros: [],
+
+            cons: [],
+
+            sample: "",
+
+            updated: ""
+        }
+
+    ];
+
+
+    /* ==================================================
+       02 — RANKING METHODOLOGY
+    ================================================== */
+
+    const criteria = [
+
+        ["Writing experience", 0.30],
+        ["Ergonomics", 0.25],
+        ["Build quality", 0.20],
+        ["Industrial design", 0.15],
+        ["Value", 0.10]
+
+    ];
+
+
+    function score(item) {
+
+        const s = item.scores;
+
+        return Array.isArray(s) &&
+               s.length === criteria.length &&
+               s.every(n =>
+                   typeof n === "number" &&
+                   Number.isFinite(n) &&
+                   n >= 0 &&
+                   n <= 10
+               )
+
+            ? s.reduce(
+                (total, n, i) => total + n * criteria[i][1],
+                0
+            )
+
+            : null;
+
+    }
+
+
+    /* ==================================================
+       03 — GARAGE DATA
+
+       Add your vehicles here.
+
+       Ownership dates use YYYY-MM.
+
+       Example:
+       start: "2022-06"
+       end: "2025-08"
+
+       current: true
+       means you still own the vehicle.
+
+       Leave dates blank if unknown.
+    ================================================== */
+
+    const vehicles = [
+
+        {
+            id: "dr650",
+
+            name: "Suzuki DR650",
+
+            type: "Motorcycle",
+
+            year: "",
+
+            trim: "",
+
+            start: "",
+            end: "",
+
+            current: null,
+
+            image: "",
+
+            photos: [],
+
+            specs: {},
+
+            story: "",
+
+            modifications: [],
+
+            maintenance: [],
+
+            verdict: "",
+
+            example: false
+        },
+
+        {
+            id: "car-01",
+
+            name: "Previous car",
+
+            type: "Car",
+
+            year: "",
+
+            trim: "",
+
+            start: "",
+            end: "",
+
+            current: null,
+
+            image: "",
+
+            photos: [],
+
+            specs: {},
+
+            story: "",
+
+            modifications: [],
+
+            maintenance: [],
+
+            verdict: "",
+
+            example: true
+        },
+
+        {
+            id: "bike-01",
+
+            name: "Previous motorcycle",
+
+            type: "Motorcycle",
+
+            year: "",
+
+            trim: "",
+
+            start: "",
+            end: "",
+
+            current: null,
+
+            image: "",
+
+            photos: [],
+
+            specs: {},
+
+            story: "",
+
+            modifications: [],
+
+            maintenance: [],
+
+            verdict: "",
+
+            example: true
+        }
+
+    ];
+
+
+    /* ==================================================
+       04 — ADD NAVIGATION
+    ================================================== */
+
+    const nav = document.querySelector("header nav");
+
+    const main = document.querySelector("main.container");
+
+    if (
+        !nav ||
+        !main ||
+        typeof navigate !== "function" ||
+        typeof openViewer !== "function"
+    ) {
+
+        console.error(
+            "Revision 02 requires the previous portfolio index.html."
+        );
+
+        return;
+
+    }
+
+    // Prevent duplicate pages.
+
+    if ($("instruments") || $("garage")) {
+        return;
+    }
+
+    nav.insertAdjacentHTML(
+
+        "beforeend",
+
+        `
+        <a href="#instruments">Writing Instruments</a>
+        <a href="#garage">Garage</a>
+        `
+
+    );
+
+
+    /* ==================================================
+       05 — NEW WEBSITE PAGES
+    ================================================== */
+
+    const sections = `
+
+    <!-- WRITING INSTRUMENTS -->
+
+    <section class="page" id="instruments">
+
+        <div class="page-heading">
 
             <div class="eyebrow">
-                01 / Introduction
+                06 / Writing instruments
             </div>
 
-            <h1>
-
-                <span>Design.</span>
-                <span>Build.</span>
-                <span class="outline">Understand.</span>
-
-            </h1>
-
-            <p class="lede">
-
-                An evolving collection of personal projects,
-                technical interests, photography, and
-                useful references.
-
-            </p>
-
-            <div class="actions">
-
-                <a class="btn primary" href="#projects">
-                    Explore projects ↗
-                </a>
-
-                <a class="btn" href="#resume">
-                    View résumé →
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Technical illustration -->
-
-        <div class="drawing">
-
-            <div class="blueprint">
-
-                <div class="drawing-label mono muted">
-                    FIG. 01 / Concept assembly
-                </div>
-
-                <svg viewBox="0 0 440 375"
-                     role="img"
-                     aria-label="Illustrative exploded mechanical assembly">
-
-                    <g stroke="currentColor"
-                       fill="none"
-                       opacity=".3"
-                       stroke-width=".8">
-
-                        <path d="M220 35V340 M40 218H400"
-                              stroke-dasharray="4 5"/>
-
-                        <circle cx="220" cy="195" r="135"
-                                stroke-dasharray="3 6"/>
-
-                        <path d="M355 65V315
-                                 M349 65H361
-                                 M349 315H361"/>
-
-                        <path d="M60 60H150
-                                 M60 54V66
-                                 M150 54V66"/>
-
-                    </g>
-
-                    <g stroke="currentColor"
-                       fill="none"
-                       stroke-width="1.4"
-                       stroke-linejoin="round">
-
-                        <!-- Base plate -->
-
-                        <path d="M110 250L220 190L330 250L220 310Z
-                                 M110 250V264L220 324L330 264V250
-                                 M220 310V324"/>
-
-                        <path d="M132 250L220 202L308 250L220 298Z"
-                              opacity=".5"/>
-
-                        <ellipse cx="220" cy="250" rx="43" ry="24"/>
-                        <ellipse cx="220" cy="250" rx="26" ry="14"/>
-
-                        <ellipse cx="141" cy="250" rx="7" ry="4"/>
-                        <ellipse cx="299" cy="250" rx="7" ry="4"/>
-                        <ellipse cx="220" cy="207" rx="7" ry="4"/>
-                        <ellipse cx="220" cy="293" rx="7" ry="4"/>
-
-                        <!-- Central component -->
-
-                        <path d="M166 165L220 135L274 165V200
-                                 L220 230L166 200Z
-                                 M166 165L220 195L274 165
-                                 M220 195V230"/>
-
-                        <ellipse cx="220" cy="165" rx="35" ry="19"/>
-                        <ellipse cx="220" cy="165" rx="20" ry="11"/>
-
-                        <!-- Shaft -->
-
-                        <path d="M205 161V106 M235 161V106"/>
-                        <ellipse cx="220" cy="106" rx="15" ry="8"/>
-
-                        <!-- Top plate -->
-
-                        <path d="M157 84L220 49L283 84L220 119Z
-                                 M157 84V95L220 130L283 95V84
-                                 M220 119V130"/>
-
-                        <ellipse cx="220" cy="84" rx="34" ry="19"/>
-                        <ellipse cx="220" cy="84" rx="17" ry="9"/>
-
-                        <!-- Assembly guides -->
-
-                        <path d="M145 112V220 M295 112V220"
-                              stroke-dasharray="4 5"
-                              opacity=".4"/>
-
-                        <!-- Callouts -->
-
-                        <path d="M157 84L118 100H75
-                                 M274 165L310 144H365
-                                 M330 250L345 278H380"
-                              opacity=".6"/>
-
-                    </g>
-
-                    <g font-family="monospace"
-                       font-size="10"
-                       fill="currentColor"
-                       opacity=".65">
-
-                        <text x="62" y="95">01</text>
-                        <text x="365" y="139">02</text>
-                        <text x="380" y="273">03</text>
-                        <text x="60" y="350">ISOMETRIC</text>
-                        <text x="290" y="350">SCALE NTS</text>
-
-                    </g>
-
-                    <g stroke="currentColor"
-                       fill="none"
-                       opacity=".65">
-
-                        <path d="M62 310V282
-                                 M62 310L89 326
-                                 M62 310L39 324"/>
-
-                    </g>
-
-                    <g font-family="monospace"
-                       font-size="9"
-                       fill="currentColor">
-
-                        <text x="58" y="278">Z</text>
-                        <text x="92" y="330">X</text>
-                        <text x="29" y="330">Y</text>
-
-                    </g>
-
-                </svg>
-
-            </div>
-
-            <div class="drawing-caption mono">
-
-                <span>Exploded assembly</span>
-                <span>REV. A / NTS</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Featured personal projects -->
-
-    <div class="section-head">
-
-        <div>
-
-            <div class="eyebrow">
-                02 / Selected work
-            </div>
-
-            <h2>On the workbench.</h2>
-
-        </div>
-
-        <a class="btn" href="#projects">
-            All projects ↗
-        </a>
-
-    </div>
-
-    <div class="grid" id="featured-projects"></div>
-
-
-    <!-- Additional areas -->
-
-    <div class="section-head">
-
-        <div>
-
-            <div class="eyebrow">
-                03 / Elsewhere
-            </div>
-
-            <h2>Explore.</h2>
-
-        </div>
-
-    </div>
-
-    <div class="index-links">
-
-        <a class="index-link" href="#photography">
-
-            <div class="meta mono muted">
-
-                <span>01 / Visual</span>
-                <span>↗</span>
-
-            </div>
-
-            <h3>Photography.</h3>
+            <h1>Tools of thought.</h1>
 
             <p>
-                Analog and digital photography,
-                camera equipment, and image collections.
+                Personal observations on the design,
+                construction, and everyday use of
+                pens and pencils.
             </p>
 
-        </a>
-
-        <a class="index-link" href="#resources">
-
-            <div class="meta mono muted">
-
-                <span>02 / Reference</span>
-                <span>↗</span>
-
-            </div>
-
-            <h3>Resources.</h3>
-
-            <p>
-                Books, websites, tools,
-                and useful technical references.
-            </p>
-
-        </a>
-
-        <a class="index-link" href="#resume">
-
-            <div class="meta mono muted">
-
-                <span>03 / Background</span>
-                <span>↗</span>
-
-            </div>
-
-            <h3>Experience.</h3>
-
-            <p>
-                Engineering experience,
-                education, and technical capabilities.
-            </p>
-
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     02 — RESUME
-================================================== -->
-
-<section class="page" id="resume">
-
-    <div class="page-heading">
-
-        <div class="eyebrow">
-            02 / Professional background
         </div>
 
-        <h1>Experience.</h1>
-
-        <p>
-            Professional experience, collegiate engineering,
-            education, and technical capabilities.
-        </p>
-
-        <div class="actions">
-
-            <button class="btn" id="print-resume">
-                Print / Save as PDF ↗
-            </button>
-
-        </div>
-
-    </div>
-
-    <div class="filters" id="resume-filters">
-
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="professional">Professional</button>
-        <button data-filter="motorsport">Motorsport</button>
-        <button data-filter="education">Education</button>
-
-    </div>
-
-    <div class="resume-layout">
-
-        <div class="timeline" id="resume-timeline"></div>
-
-        <aside class="skill-panel">
-
-            <div class="eyebrow">
-                Technical capabilities
-            </div>
-
-            <h3>Toolbox.</h3>
-
-            <div class="skill-group">
-
-                <h4>Mechanical design</h4>
-
-                <div class="tags">
-
-                    <span class="tag">CAD</span>
-                    <span class="tag">DFM</span>
-                    <span class="tag">GD&T</span>
-                    <span class="tag">FEA</span>
-                    <span class="tag">Thermal Simulation</span>
-                    <span class="tag">Topology Optimization</span>
-
-                </div>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>Software</h4>
-
-                <div class="tags">
-
-                    <span class="tag">SOLIDWORKS</span>
-                    <span class="tag">MATLAB</span>
-                    <span class="tag">COMSOL</span>
-                    <span class="tag">LabVIEW</span>
-                    <span class="tag">Altium</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Arduino</span>
-
-                </div>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>Manufacturing & testing</h4>
-
-                <div class="tags">
-
-                    <span class="tag">3D Printing</span>
-                    <span class="tag">Fabrication</span>
-                    <span class="tag">Composites</span>
-                    <span class="tag">Prototyping</span>
-                    <span class="tag">Data Acquisition</span>
-                    <span class="tag">Experimental Testing</span>
-
-                </div>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>Certifications</h4>
-
-                <div class="tags">
-
-                    <span class="tag">CSWP</span>
-                    <span class="tag">Industrial Automation</span>
-
-                </div>
-
-            </div>
-
-        </aside>
-
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     03 — PROJECTS
-================================================== -->
-
-<section class="page" id="projects">
-
-    <div class="page-heading">
-
-        <div class="eyebrow">
-            03 / Development
-        </div>
-
-        <h1>Projects.</h1>
-
-        <p>
-            Personal builds, prototypes, experiments,
-            and ongoing development.
-        </p>
-
-    </div>
-
-    <div class="filters" id="project-filters">
-
-        <button class="active" data-filter="all">All projects</button>
-        <button data-filter="active">In progress</button>
-        <button data-filter="completed">Completed</button>
-
-    </div>
-
-    <div class="grid" id="project-grid"></div>
-
-</section>
-
-
-<!-- ==================================================
-     04 — RESOURCES
-================================================== -->
-
-<section class="page" id="resources">
-
-    <div class="page-heading">
-
-        <div class="eyebrow">
-            04 / Reference library
-        </div>
-
-        <h1>Resources.</h1>
-
-        <p>
-            A collection of books, websites,
-            software, and technical references.
-        </p>
-
-    </div>
-
-    <div class="resource-toolbar">
-
-        <input class="search"
-               id="resource-search"
-               type="search"
-               aria-label="Search resources"
-               placeholder="Search the library...">
-
-    </div>
-
-    <div class="filters" id="resource-filters">
-
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="books">Books</button>
-        <button data-filter="websites">Websites</button>
-        <button data-filter="tools">Tools</button>
-
-    </div>
-
-    <div class="mono muted" id="resource-count"></div>
-
-    <p class="note">
-        Example references. Personal selections
-        and reading notes will be added over time.
-    </p>
-
-    <div class="resource-list" id="resource-list"></div>
-
-</section>
-
-
-<!-- ==================================================
-     05 — PHOTOGRAPHY
-================================================== -->
-
-<section class="page" id="photography">
-
-    <div class="page-heading">
-
-        <div class="eyebrow">
-            05 / Photography
-        </div>
-
-        <h1>Photography.</h1>
-
-        <p>
-            Analog and digital photography.
-            A collection of cameras, places,
-            observations, and details.
-        </p>
-
-    </div>
-
-
-    <!-- Collectible camera cards -->
-
-    <div class="section-head">
-
-        <div>
-
-            <div class="eyebrow">
-                05.1 / Equipment
-            </div>
-
-            <h2>Camera collection.</h2>
-
-        </div>
-
-        <span class="mono muted">
-            003 entries
-        </span>
-
-    </div>
-
-    <div class="camera-grid" id="camera-grid"></div>
-
-    <p class="note">
-        Flip a card to explore additional information.
-        Specifications describe each camera model.
-    </p>
-
-
-    <!-- Photography gallery -->
-
-    <div class="gallery-section" id="gallery-section">
 
         <div class="section-head">
 
             <div>
 
                 <div class="eyebrow">
-                    05.2 / Image archive
+                    06.1 / Evaluation
                 </div>
 
-                <h2>Through the lens.</h2>
+                <h2>The rankings.</h2>
 
             </div>
 
+            <span class="mono muted"
+                  id="instrument-count"></span>
+
         </div>
 
-        <div class="filters" id="photo-filters">
 
-            <button class="active" data-filter="all">
-                All frames
+        <div class="filters" id="instrument-filters">
+
+            <button data-extra-instrument="All"
+                    class="active"
+                    aria-pressed="true">
+
+                All instruments
+
             </button>
 
-            <button data-filter="film">Film</button>
-            <button data-filter="digital">Digital</button>
+            <button data-extra-instrument="Pencil"
+                    aria-pressed="false">
+
+                Pencils
+
+            </button>
+
+            <button data-extra-instrument="Pen"
+                    aria-pressed="false">
+
+                Pens
+
+            </button>
 
         </div>
 
-        <label for="camera-filter" class="mono muted">
-            Filter by camera
-        </label>
 
-        <select id="camera-filter"
-                class="search"
-                style="margin:10px 0 22px">
+        <div id="instrument-list"
+             class="extra-list"></div>
 
-            <option value="all">All cameras</option>
-            <option value="nikon">Nikon D5100</option>
-            <option value="minolta">Minolta X-700</option>
-            <option value="pentax">Pentax K1000</option>
 
-        </select>
+        <!-- INSTRUMENT COMPARISON -->
 
-        <div class="photo-grid" id="photo-gallery"></div>
+        <div class="section-head">
 
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     FOOTER
-================================================== -->
-
-<footer class="mono">
-
-    <span>REV. 01 / IN DEVELOPMENT</span>
-
-    <span>
-        HTML · CSS · JS
-    </span>
-
-    <span>
-        © <span id="year"></span>
-    </span>
-
-</footer>
-
-</main>
-
-
-<!-- ==================================================
-     DETAIL VIEWER
-================================================== -->
-
-<dialog id="viewer" aria-label="Detail viewer">
-
-    <button class="close-dialog"
-            id="close-viewer"
-            aria-label="Close">
-
-        ×
-
-    </button>
-
-    <div id="viewer-content"></div>
-
-</dialog>
-
-
-<script>
-
-/* ==================================================
-   01 — PROJECT DATA
-
-   Add future projects in this section.
-================================================== */
-
-const projects = [
-
-    {
-        id: "001",
-        title: "Conversational C-3PO",
-        category: "Embedded systems / AI",
-        status: "active",
-
-        image: "images/c3po.png",
-
-        description:
-            "A 3D-printed conversational droid being developed around a Raspberry Pi 3B and a local language model.",
-
-        tags: [
-            "Raspberry Pi 3B",
-            "Local LLM",
-            "3D Printing",
-            "Embedded Systems"
-        ],
-
-        objective:
-            "Develop a physical conversational interface capable of receiving spoken input and generating spoken responses using local computing hardware.",
-
-        constraints: [
-            "Limited computational resources on the Raspberry Pi 3B.",
-            "Available memory and language model size.",
-            "Response latency and speech processing.",
-            "Packaging electronics within a printed enclosure."
-        ],
-
-        log: [
-            {
-                title: "Physical prototype",
-                text: "Initial 3D-printed C-3PO head."
-            },
-            {
-                title: "Proposed architecture",
-                text: "Raspberry Pi 3B with local language model inference and a speech interface."
-            }
-        ],
-
-        next:
-            "Evaluate compatible language models, memory requirements, inference performance, and audio integration."
-
-    },
-
-    {
-        id: "002",
-        title: "Future project",
-        category: "Unassigned",
-        status: "placeholder",
-        image: "",
-        description: "Project documentation to be added.",
-        tags: []
-    },
-
-    {
-        id: "003",
-        title: "Future project",
-        category: "Unassigned",
-        status: "placeholder",
-        image: "",
-        description: "Project documentation to be added.",
-        tags: []
-    }
-
-];
-
-
-/* ==================================================
-   02 — RESUME DATA
-
-   Based on the supplied resume.
-   Update dates and descriptions as needed.
-================================================== */
-
-const resume = [
-
-    {
-        type: "professional",
-        date: "JUL 2023 — PRESENT",
-        title: "Mechanical Engineer",
-        organization: "Oak Ridge National Laboratory (NTRC)",
-        location: "Knoxville, Tennessee",
-
-        details: [
-            "Collaborated with industry and academic partners to develop and test hardware for high-power wireless power transfer and electrification research.",
-            "Integrated secondary-side electronics and a custom WPT coil for the 270 kW Volkswagen project, which received R&D 100 and UT-Battelle recognition in 2024.",
-            "Designed custom rectifiers and thermal management solutions for 600 kW and 750 kW wireless power transfer projects.",
-            "Led mechanical design and system integration for a Daimler SuperTruck 3 motor-benchmarking setup, including custom fixturing, coupling hardware, and dynamometer testing.",
-            "Developed a compact cold plate for a wide-bandgap semiconductor power converter.",
-            "Developed and operated data acquisition systems for thermal, fluid, and vibration measurements."
-        ],
-
-        tags: [
-            "Mechanical Design",
-            "Thermal Management",
-            "Electrification",
-            "DAQ"
-        ]
-    },
-
-    {
-        type: "motorsport",
-        date: "MAY 2018 — AUG 2022",
-        title: "Suspension Team Lead",
-        organization: "Formula SAE — Pellissippi State Motorsports",
-        location: "Knoxville, Tennessee",
-
-        details: [
-            "Led a multidisciplinary team in the design and manufacture of racecar suspension systems.",
-            "Contributed to a sixth-place team finish in the 2022 competition.",
-            "Analyzed tire data and vehicle dynamics to inform suspension design.",
-            "Applied FEA simulation and topology optimization to improve component strength-to-weight ratios.",
-            "Led the design and simulation of the rear bulkhead suspension package, achieving a 50% weight reduction.",
-            "Manufactured composite body panels and wing sections.",
-            "Alumni mentor beginning in August 2022."
-        ],
-
-        tags: [
-            "Vehicle Dynamics",
-            "Suspension Design",
-            "FEA",
-            "Composites"
-        ]
-    },
-
-    {
-        type: "professional",
-        date: "DEC 2018 — AUG 2020",
-        title: "Laboratory Technician",
-        organization: "Oak Ridge National Laboratory (NTRC)",
-        location: "Knoxville, Tennessee",
-
-        details: [
-            "Designed a custom electronics enclosure for Local Motors' Oli autonomous transport vehicle.",
-            "Designed custom printed circuit boards from electrical circuit schematics."
-        ],
-
-        tags: [
-            "Electronics Packaging",
-            "PCB Design"
-        ]
-    },
-
-    {
-        type: "professional",
-        date: "MAY 2017 — DEC 2018",
-        title: "Maintenance Technician (Co-op)",
-        organization: "DENSO Manufacturing Tennessee",
-        location: "Maryville, Tennessee",
-
-        details: [
-            "Maintained and repaired manufacturing equipment and systems to minimize downtime."
-        ],
-
-        tags: [
-            "Industrial Systems",
-            "Manufacturing"
-        ]
-    },
-
-    {
-        type: "education",
-        date: "AUG 2020 — MAY 2023",
-        title: "B.S. Mechanical Engineering",
-        organization: "University of Tennessee, Knoxville",
-        location: "Knoxville, Tennessee",
-
-        details: [
-            "Senior design project with Beehive Industries.",
-            "Developed a prototype powder removal solution for an EOS M400 metal additive manufacturing system."
-        ],
-
-        tags: [
-            "Mechanical Engineering",
-            "Additive Manufacturing"
-        ]
-    },
-
-    {
-        type: "education",
-        date: "MAY 2015 — AUG 2020",
-        title: "A.A.S. Automated Industrial Systems",
-        organization: "Pellissippi State Community College",
-        location: "Knoxville, Tennessee",
-
-        details: [
-            "Associate of Applied Science in Automated Industrial Systems.",
-            "Certificate in Industrial Automation."
-        ],
-
-        tags: [
-            "Industrial Automation",
-            "Manufacturing Systems"
-        ]
-    }
-
-];
-
-
-/* ==================================================
-   03 — RESOURCE DATA
-
-   Add books, websites and tools here.
-================================================== */
-
-const resources = [
-
-    {
-        title: "Machinery's Handbook",
-        category: "books",
-        author: "Industrial Press",
-        subject: "Mechanical engineering",
-        description:
-            "Manufacturing methods, materials, tolerances, and mechanical design reference.",
-        url: "https://www.industrialpress.com/"
-    },
-
-    {
-        title: "Shigley's Mechanical Engineering Design",
-        category: "books",
-        author: "Budynas & Nisbett",
-        subject: "Machine design",
-        description:
-            "Mechanical component design, stress analysis, failure theories, and engineering fundamentals.",
-        url: ""
-    },
-
-    {
-        title: "MIT OpenCourseWare",
-        category: "websites",
-        author: "Massachusetts Institute of Technology",
-        subject: "Education",
-        description:
-            "Open educational material covering engineering, mathematics, and science.",
-        url: "https://ocw.mit.edu/"
-    },
-
-    {
-        title: "Engineering Toolbox",
-        category: "websites",
-        author: "Online reference",
-        subject: "Engineering reference",
-        description:
-            "Technical equations, material properties, and reference tables.",
-        url: "https://www.engineeringtoolbox.com/"
-    },
-
-    {
-        title: "FreeCAD",
-        category: "tools",
-        author: "Open-source software",
-        subject: "Mechanical design",
-        description:
-            "Parametric three-dimensional computer-aided design.",
-        url: "https://www.freecad.org/"
-    },
-
-    {
-        title: "Python",
-        category: "tools",
-        author: "Python Software Foundation",
-        subject: "Programming",
-        description:
-            "Programming, scientific computing, automation, and data analysis.",
-        url: "https://www.python.org/"
-    }
-
-];
-
-
-/* ==================================================
-   04 — CAMERA COLLECTION
-
-   Add camera image filenames here.
-================================================== */
-
-const cameras = [
-
-    {
-        id: "nikon",
-        number: "001",
-        brand: "Nikon",
-        model: "D5100",
-        year: "2011",
-        type: "Digital",
-        image: "",
-
-        specs: [
-            ["Sensor", "APS-C CMOS"],
-            ["Resolution", "16.2 MP"],
-            ["Shutter", "30 – 1/4000 s"],
-            ["Lens mount", "Nikon F"],
-            ["Focus", "Auto / Manual"]
-        ],
-
-        feature: "Vari-angle display",
-
-        fact:
-            "A Nikon DX-format digital DSLR featuring an articulating display, a 16.2-megapixel sensor, and Full HD video recording."
-
-    },
-
-    {
-        id: "minolta",
-        number: "002",
-        brand: "Minolta",
-        model: "X-700",
-        year: "1981",
-        type: "Analog",
-        image: "",
-
-        specs: [
-            ["Format", "35mm film"],
-            ["Exposure", "P / A / M"],
-            ["Shutter (auto)", "4 – 1/1000 s"],
-            ["Lens mount", "Minolta SR"],
-            ["Focus", "Manual"]
-        ],
-
-        feature: "Program autoexposure",
-
-        fact:
-            "An electronically controlled film SLR combining manual focusing with programmed, aperture-priority, and manual exposure modes."
-
-    },
-
-    {
-        id: "pentax",
-        number: "003",
-        brand: "Asahi Pentax",
-        model: "K1000",
-        year: "1976",
-        type: "Analog",
-
-        image: "images/pentax-k1000.png",
-
-        specs: [
-            ["Format", "35mm film"],
-            ["Exposure", "Manual"],
-            ["Shutter", "1 – 1/1000 s"],
-            ["Lens mount", "Pentax K"],
-            ["Focus", "Manual"]
-        ],
-
-        feature: "Mechanical shutter",
-
-        fact:
-            "A fully manual mechanical SLR. The shutter operates without batteries; a battery powers the built-in light meter."
-
-    }
-
-];
-
-
-/* ==================================================
-   05 — PHOTOGRAPHY DATA
-
-   Add photographs here in the future.
-
-   Example:
-
-   {
-       title: "Mountain landscape",
-       image: "images/mountains.jpg",
-       camera: "pentax",
-       format: "film",
-       lens: "50mm",
-       film: "Kodak Portra 400",
-       settings: "f/8 · 1/250 s",
-       location: "Tennessee"
-   }
-
-================================================== */
-
-const photos = [
-
-    // Your photographs will be added here.
-
-];
-
-
-/* ==================================================
-   06 — SHARED UTILITIES
-================================================== */
-
-function escapeHTML(value = "") {
-
-    return String(value).replace(/[&<>"']/g, character => ({
-
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-
-    })[character]);
-
-}
-
-function tagList(tags = []) {
-
-    return tags.map(tag =>
-
-        `<span class="tag">${escapeHTML(tag)}</span>`
-
-    ).join("");
-
-}
-
-function placeholder(label = "Image pending") {
-
-    return `
-
-        <div class="placeholder">
-
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-
-                <rect x="8" y="8"
-                      width="48" height="48"
-                      stroke-dasharray="4 4"/>
-
-                <path d="M32 21V43 M21 32H43"/>
-
-            </svg>
-
-            <span class="mono">
-                ${escapeHTML(label)}
-            </span>
+            <h2>Compare.</h2>
 
         </div>
 
-    `;
+        <div class="extra-compare">
 
-}
+            <label>
 
-function imageMarkup(path, alt) {
+                Instrument A
 
-    if (!path) {
-        return placeholder("Image pending");
-    }
+                <select id="compare-a"></select>
 
-    return `
+            </label>
 
-        <img src="${escapeHTML(path)}"
-             alt="${escapeHTML(alt)}"
-             loading="lazy">
+            <label>
 
-    `;
+                Instrument B
 
-}
+                <select id="compare-b"></select>
 
-document.addEventListener("error", event => {
+            </label>
 
-    if (event.target.tagName === "IMG") {
+            <button class="btn"
+                    id="compare-instruments">
 
-        event.target.outerHTML =
-            placeholder("Image unavailable");
+                Compare ↗
 
-    }
+            </button>
 
-}, true);
+        </div>
 
 
-/* ==================================================
-   07 — NAVIGATION
-================================================== */
+        <!-- RANKING METHODOLOGY -->
 
-function navigate() {
+        <details class="extra-panel">
 
-    const validPages = [
+            <summary>
 
-        "home",
-        "resume",
-        "projects",
-        "resources",
-        "photography"
+                Scoring methodology
 
-    ];
+            </summary>
 
-    let page = location.hash.slice(1) || "home";
+            <p style="margin:12px 0">
 
-    if (!validPages.includes(page)) {
-        page = "home";
-    }
+                Each instrument is evaluated on five
+                criteria, scored from 0 to 10.
 
-    document.querySelectorAll(".page").forEach(section => {
+                The overall rating is a weighted average.
 
-        section.classList.toggle(
-            "active",
-            section.id === page
-        );
+            </p>
 
-    });
+            <div id="instrument-weights"></div>
 
-    document.querySelectorAll("nav a").forEach(link => {
+            <p style="margin-top:12px">
 
-        const active = link.getAttribute("href") === "#" + page;
+                Unreviewed instruments remain unranked.
 
-        link.classList.toggle("active", active);
+                Scores are personal evaluations,
+                not laboratory measurements.
 
-        if (active) {
+            </p>
 
-            link.setAttribute("aria-current", "page");
+        </details>
 
-        } else {
+    </section>
 
-            link.removeAttribute("aria-current");
 
-        }
+    <!-- GARAGE -->
 
-    });
+    <section class="page" id="garage">
 
-    window.scrollTo(0, 0);
+        <div class="page-heading">
 
-}
+            <div class="eyebrow">
+                07 / Ownership history
+            </div>
 
-window.addEventListener("hashchange", navigate);
+            <h1>The garage.</h1>
 
+            <p>
 
-/* ==================================================
-   08 — LIGHT / DARK MODE
-================================================== */
+                A chronological collection of machines,
+                miles, modifications, and memories.
 
-let savedTheme = null;
+            </p>
 
-try {
+        </div>
 
-    savedTheme = localStorage.getItem("portfolio-theme");
+        <div class="section-head">
 
-} catch (error) {}
+            <div>
 
-const themeButton = document.getElementById("theme-toggle");
+                <div class="eyebrow">
+                    07.1 / Chronology
+                </div>
 
-function setTheme(theme) {
-
-    document.documentElement.dataset.theme = theme;
-
-    themeButton.textContent =
-        theme === "dark" ? "☀" : "◐";
-
-    themeButton.setAttribute(
-        "aria-pressed",
-        String(theme === "dark")
-    );
-
-    try {
-
-        localStorage.setItem("portfolio-theme", theme);
-
-    } catch (error) {}
-
-}
-
-setTheme(savedTheme === "dark" ? "dark" : "light");
-
-themeButton.addEventListener("click", () => {
-
-    const current = document.documentElement.dataset.theme;
-
-    setTheme(current === "dark" ? "light" : "dark");
-
-});
-
-
-/* ==================================================
-   09 — PROJECT RENDERING
-================================================== */
-
-function projectCard(project, index) {
-
-    const isPlaceholder = project.status === "placeholder";
-
-    const status = isPlaceholder
-        ? "Reserved"
-        : project.status === "active"
-            ? "In development"
-            : "Completed";
-
-    const tag = isPlaceholder ? "article" : "button";
-
-    return `
-
-        <${tag}
-            class="project-card ${isPlaceholder ? "placeholder-card" : ""}"
-            ${isPlaceholder ? "" : `data-project="${index}"`}>
-
-            <div class="project-art">
-
-                <span class="figure-number mono muted">
-
-                    FIG. ${escapeHTML(project.id)}
-
-                </span>
-
-                ${isPlaceholder
-                    ? placeholder("Unassigned")
-                    : imageMarkup(project.image, project.title)}
+                <h2>Ownership timeline.</h2>
 
             </div>
 
-            <div class="project-copy">
+            <span class="mono muted"
+                  id="vehicle-count"></span>
 
-                <div class="meta">
+        </div>
 
-                    <span class="mono muted">
-                        ${escapeHTML(project.id)}
-                    </span>
 
-                    <span class="status">
-                        ${status}
-                    </span>
+        <div class="filters" id="vehicle-filters">
 
-                </div>
+            <button data-extra-vehicle="All"
+                    class="active"
+                    aria-pressed="true">
 
-                <h3>${escapeHTML(project.title)}</h3>
+                All vehicles
 
-                <p>${escapeHTML(project.description)}</p>
+            </button>
 
-                <div class="tags">
-                    ${tagList(project.tags)}
-                </div>
+            <button data-extra-vehicle="Motorcycle"
+                    aria-pressed="false">
+
+                Motorcycles
+
+            </button>
+
+            <button data-extra-vehicle="Car"
+                    aria-pressed="false">
+
+                Cars
+
+            </button>
+
+        </div>
+
+
+        <!-- OVERLAPPING OWNERSHIP CHART -->
+
+        <div id="garage-chart"></div>
+
+
+        <!-- VEHICLE TIMELINE -->
+
+        <div id="vehicle-list"
+             class="extra-timeline"></div>
+
+    </section>
+
+    `;
+
+
+    main.querySelector("footer").insertAdjacentHTML(
+
+        "beforebegin",
+
+        sections
+
+    );
+
+
+    /* ==================================================
+       06 — UPDATE HOMEPAGE LINKS
+    ================================================== */
+
+    const homeLinks = document.querySelector(
+
+        "#home .index-links"
+
+    );
+
+    if (homeLinks) {
+
+        homeLinks.insertAdjacentHTML(
+
+            "beforeend",
+
+            `
+
+            <a class="index-link" href="#instruments">
 
                 <div class="meta mono muted">
 
-                    <span>
-                        ${isPlaceholder
-                            ? "Awaiting documentation"
-                            : "View development log"}
-                    </span>
+                    <span>04 / Evaluation</span>
 
-                    <span>
-                        ${isPlaceholder ? "—" : "↗"}
-                    </span>
+                    <span>↗</span>
 
                 </div>
 
-            </div>
+                <h3>Writing instruments.</h3>
 
-        </${tag}>
+                <p>
 
-    `;
+                    Pen and pencil rankings,
+                    reviews, and design observations.
 
-}
+                </p>
 
-function renderProjects(filter = "all") {
-
-    const visible = projects.map((project, index) => {
-
-        if (filter !== "all" && project.status !== filter) {
-            return "";
-        }
-
-        return projectCard(project, index);
-
-    }).join("");
-
-    document.getElementById("project-grid").innerHTML =
-
-        visible || `<p class="note">No projects in this category yet.</p>`;
-
-}
-
-document.getElementById("featured-projects").innerHTML =
-
-    projects.slice(0, 3).map(projectCard).join("");
+            </a>
 
 
-/* ==================================================
-   10 — RESUME RENDERING
-================================================== */
+            <a class="index-link" href="#garage">
 
-let resumeFilter = "all";
+                <div class="meta mono muted">
 
-function renderResume(filter = "all") {
+                    <span>05 / Machines</span>
 
-    resumeFilter = filter;
+                    <span>↗</span>
 
-    const entries = resume.filter(entry =>
+                </div>
 
-        filter === "all" || entry.type === filter
+                <h3>The garage.</h3>
+
+                <p>
+
+                    Cars, motorcycles,
+                    and ownership history.
+
+                </p>
+
+            </a>
+
+            `
+
+        );
+
+
+        homeLinks.style.gridTemplateColumns =
+
+            "repeat(auto-fit,minmax(min(220px,100%),1fr))";
+
+
+        homeLinks.style.gap = "1px";
+
+        homeLinks.style.background = "var(--border)";
+
+
+        homeLinks.querySelectorAll(".index-link")
+
+            .forEach(link => {
+
+                link.style.border = "0";
+
+                link.style.background = "var(--bg)";
+
+            });
+
+    }
+
+
+    // Update the website revision number.
+
+    const footer = main.querySelector("footer span");
+
+    if (footer) {
+
+        footer.textContent = "REV. 02 / IN DEVELOPMENT";
+
+    }
+
+
+    /* ==================================================
+       07 — EXTEND EXISTING NAVIGATION
+    ================================================== */
+
+    const originalNavigate = navigate;
+
+    window.removeEventListener(
+
+        "hashchange",
+
+        originalNavigate
 
     );
 
-    document.getElementById("resume-timeline").innerHTML =
 
-        entries.map((entry, index) => `
+    function route() {
 
-            <details class="entry" ${index === 0 ? "open" : ""}>
+        const page = location.hash.slice(1);
 
-                <summary>
+        if (!["instruments", "garage"].includes(page)) {
 
-                    <div>
+            originalNavigate();
 
-                        <div class="mono muted">
-                            ${escapeHTML(entry.date)}
+            return;
+
+        }
+
+
+        document.querySelectorAll(".page")
+
+            .forEach(section => {
+
+                section.classList.toggle(
+
+                    "active",
+
+                    section.id === page
+
+                );
+
+            });
+
+
+        nav.querySelectorAll("a")
+
+            .forEach(link => {
+
+                const active =
+
+                    link.getAttribute("href") === "#" + page;
+
+                link.classList.toggle("active", active);
+
+                if (active) {
+
+                    link.setAttribute(
+
+                        "aria-current",
+
+                        "page"
+
+                    );
+
+                } else {
+
+                    link.removeAttribute("aria-current");
+
+                }
+
+            });
+
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+    window.addEventListener("hashchange", route);
+
+
+    /* ==================================================
+       08 — SHARED DISPLAY UTILITIES
+    ================================================== */
+
+    const frame = (path, alt) => `
+
+        <div class="extra-frame">
+
+            ${path
+
+                ? `<img src="${esc(path)}"
+                        alt="${esc(alt)}"
+                        loading="lazy">`
+
+                : placeholder("Image pending")}
+
+        </div>
+
+    `;
+
+
+    const specs = values =>
+
+        Object.entries(values || {}).map(([key, value]) => `
+
+            <div class="spec">
+
+                <span>${esc(key)}</span>
+
+                <strong>${esc(value)}</strong>
+
+            </div>
+
+        `).join("") ||
+
+        `<p class="note">
+            Specifications to be documented.
+        </p>`;
+
+
+    const notes = (items, empty) =>
+
+        items?.length
+
+            ? items.map(item =>
+
+                `<p>— ${esc(item)}</p>`
+
+              ).join("")
+
+            : `<p>${esc(empty)}</p>`;
+
+
+    function gallery(item) {
+
+        const images = item.photos?.length
+
+            ? item.photos
+
+            : [null, null, null];
+
+
+        return `
+
+            <div class="extra-grid">
+
+                ${images.map((path, i) =>
+
+                    path
+
+                    ? `
+
+                        <button class="extra-photo"
+
+                                data-extra-image="${esc(path)}"
+
+                                data-extra-alt="${esc(item.name)}
+                                                — photo ${i + 1}"
+
+                                aria-label="Enlarge photograph ${i + 1}">
+
+                            ${frame(path, item.name)}
+
+                        </button>
+
+                    `
+
+                    : frame("", item.name)
+
+                ).join("")}
+
+            </div>
+
+        `;
+
+    }
+
+
+    let lastDetail = null;
+
+
+    function openDetail(html) {
+
+        lastDetail = html;
+
+        openViewer(html);
+
+    }
+
+
+    function markFilter(button) {
+
+        button.parentElement.querySelectorAll("button")
+
+            .forEach(item => {
+
+                item.classList.toggle(
+
+                    "active",
+
+                    item === button
+
+                );
+
+                item.setAttribute(
+
+                    "aria-pressed",
+
+                    String(item === button)
+
+                );
+
+            });
+
+    }
+
+
+    /* ==================================================
+       09 — AUTOMATIC INSTRUMENT RANKINGS
+    ================================================== */
+
+    let instrumentFilter = "All";
+
+
+    function renderInstruments() {
+
+        const list = instruments
+
+            .filter(item =>
+
+                instrumentFilter === "All" ||
+
+                item.type === instrumentFilter
+
+            )
+
+            .sort((a, b) =>
+
+                (score(b) ?? -1) - (score(a) ?? -1)
+
+            );
+
+
+        $("instrument-count").textContent =
+
+            list.filter(item => !item.example).length +
+
+            " instruments / " +
+
+            list.filter(item =>
+
+                score(item) !== null && !item.example
+
+            ).length +
+
+            " rated";
+
+
+        let rank = 0;
+
+        let previous = null;
+
+        let displayRank = 0;
+
+
+        $("instrument-list").innerHTML =
+
+            list.map(item => {
+
+                const s = item.example
+
+                    ? null
+
+                    : score(item);
+
+
+                if (s !== null) {
+
+                    rank++;
+
+                    if (s !== previous) {
+
+                        displayRank = rank;
+
+                    }
+
+                    previous = s;
+
+                }
+
+
+                return `
+
+                    <button class="extra-row"
+
+                            data-extra-review="${esc(item.id)}">
+
+
+                        <span class="extra-rank">
+
+                            ${s === null
+
+                                ? "—"
+
+                                : String(displayRank)
+                                    .padStart(2, "0")}
+
+                        </span>
+
+
+                        ${frame(item.image, item.name)}
+
+
+                        <div>
+
+                            <div class="mono muted">
+
+                                ${esc(item.type)}
+
+                                /
+
+                                ${item.example
+                                    ? "Placeholder"
+                                    : "Review"}
+
+                            </div>
+
+                            <h3>${esc(item.name)}</h3>
+
+                            <p class="note" style="margin:0">
+
+                                ${esc(item.detail)}
+
+                            </p>
+
                         </div>
 
-                        <h3>${escapeHTML(entry.title)}</h3>
 
-                        <div class="organization">
-                            ${escapeHTML(entry.organization)}
-                        </div>
+                        <span class="extra-score">
 
-                        <div class="note" style="margin:5px 0">
+                            ${s === null
 
-                            ${escapeHTML(entry.location)}
+                                ? "—"
 
-                        </div>
+                                : s.toFixed(2)}
 
-                    </div>
+                            <small>
 
-                </summary>
+                                ${s === null
 
-                <ul>
+                                    ? "UNRATED"
 
-                    ${entry.details.map(detail =>
+                                    : "/ 10"}
 
-                        `<li>${escapeHTML(detail)}</li>`
+                            </small>
 
-                    ).join("")}
+                        </span>
 
-                </ul>
 
-                <div class="tags">
-                    ${tagList(entry.tags)}
+                    </button>
+
+                `;
+
+            }).join("") ||
+
+            `<p class="note">
+                No instruments in this category yet.
+            </p>`;
+
+    }
+
+
+    /* ==================================================
+       10 — INDIVIDUAL INSTRUMENT REVIEW
+    ================================================== */
+
+    function showReview(item) {
+
+        const total = item.example
+
+            ? null
+
+            : score(item);
+
+
+        openDetail(`
+
+            <div class="eyebrow">
+
+                Instrument / ${esc(item.id)}
+
+                · ${esc(item.type)}
+
+            </div>
+
+
+            <h2>${esc(item.name)}.</h2>
+
+            <p>${esc(item.detail)}</p>
+
+
+            <div class="detail-image">
+
+                ${frame(item.image, item.name)}
+
+            </div>
+
+
+            <h3>
+
+                Overall rating /
+
+                ${total === null
+
+                    ? "Not yet rated"
+
+                    : total.toFixed(2) + " / 10"}
+
+            </h3>
+
+
+            ${criteria.map(([label, weight], i) => `
+
+                <div class="spec">
+
+                    <span>
+
+                        ${label}
+
+                        · ${Math.round(weight * 100)}%
+
+                    </span>
+
+                    <strong>
+
+                        ${total === null
+
+                            ? "—"
+
+                            : item.scores[i].toFixed(1) + " / 10"}
+
+                    </strong>
+
                 </div>
 
-            </details>
+                <div class="extra-bar">
 
-        `).join("");
+                    <span style="width:${total === null
 
-}
+                        ? 0
+
+                        : item.scores[i] * 10}%">
+
+                    </span>
+
+                </div>
+
+            `).join("")}
 
 
-/* ==================================================
-   11 — RESOURCE LIBRARY
-================================================== */
+            <h3>Technical specifications</h3>
 
-let resourceFilter = "all";
+            ${specs(item.specs)}
 
-function renderResources() {
 
-    const query = document.getElementById("resource-search")
-                          .value.toLowerCase().trim();
+            <h3>Personal observations</h3>
 
-    const visible = resources.filter(resource => {
+            <p>
 
-        const categoryMatch =
-            resourceFilter === "all" ||
-            resource.category === resourceFilter;
+                ${esc(item.review || "Review to be added.")}
 
-        const searchable = [
+            </p>
 
-            resource.title,
-            resource.author,
-            resource.description,
-            resource.subject
 
-        ].join(" ").toLowerCase();
+            <div class="extra-grid">
 
-        return categoryMatch && searchable.includes(query);
+                <div>
 
-    });
+                    <h3>What works</h3>
 
-    document.getElementById("resource-count").textContent =
+                    ${notes(
 
-        String(visible.length).padStart(2, "0") +
-        " references";
+                        item.pros,
 
-    document.getElementById("resource-list").innerHTML =
+                        "Observations pending."
 
-        visible.map(resource => `
-
-            <article class="resource-row">
-
-                <div class="resource-icon" aria-hidden="true">
-
-                    ${resource.category === "books"
-                        ? "▤"
-                        : resource.category === "tools"
-                            ? "⌘"
-                            : "↗"}
+                    )}
 
                 </div>
 
                 <div>
 
-                    <span class="mono muted">
+                    <h3>What could be better</h3>
 
-                        ${escapeHTML(resource.category)}
-                        /
-                        ${escapeHTML(resource.subject)}
+                    ${notes(
 
-                    </span>
+                        item.cons,
 
-                    <h3>${escapeHTML(resource.title)}</h3>
+                        "Observations pending."
 
-                    <p>${escapeHTML(resource.author)}</p>
-
-                    <p style="margin-top:8px">
-
-                        ${escapeHTML(resource.description)}
-
-                    </p>
+                    )}
 
                 </div>
 
-                ${resource.url ? `
-
-                    <a class="btn"
-                       href="${escapeHTML(resource.url)}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Visit ↗
-
-                    </a>
-
-                ` : ""}
-
-            </article>
-
-        `).join("") ||
-
-        `<p class="note">No matching resources found.</p>`;
-
-}
-
-document.getElementById("resource-search")
-        .addEventListener("input", renderResources);
+            </div>
 
 
-/* ==================================================
-   12 — INTERACTIVE CAMERA CARDS
-================================================== */
+            <h3>Photographs</h3>
 
-function renderCameras() {
+            ${gallery(item)}
 
-    document.getElementById("camera-grid").innerHTML =
 
-        cameras.map((camera, index) => `
+            <h3>Writing sample</h3>
 
-            <article class="camera-card" id="camera-${index}">
+            ${frame(item.sample, "Writing sample")}
 
-                <div class="camera-inner">
 
-                    <!-- FRONT -->
+            <p class="mono muted">
 
-                    <div class="camera-face camera-front">
+                ${item.updated
 
-                        <div class="meta mono">
+                    ? "Updated " + esc(item.updated)
 
-                            <span>CAMERA / ${camera.number}</span>
+                    : "Review date pending"}
 
-                            <span class="camera-type">
+            </p>
 
-                                ${escapeHTML(camera.type)}
+        `);
 
-                            </span>
+    }
 
-                        </div>
 
-                        <div class="camera-frame">
+    /* ==================================================
+       11 — SCORING METHODOLOGY DISPLAY
+    ================================================== */
 
-                            ${imageMarkup(
-                                camera.image,
-                                camera.brand + " " + camera.model
-                            )}
+    $("instrument-weights").innerHTML =
 
-                        </div>
+        criteria.map(([label, weight]) => `
 
-                        <div class="camera-heading">
+            <div class="spec">
 
-                            <div class="mono muted">
+                <span>${label}</span>
 
-                                ${escapeHTML(camera.brand)}
+                <strong>
 
-                            </div>
+                    ${Math.round(weight * 100)}%
 
-                            <h3>${escapeHTML(camera.model)}</h3>
+                </strong>
 
-                            <p>Introduced ${camera.year}</p>
+            </div>
 
-                        </div>
+        `).join("");
 
-                        <div class="camera-specs">
 
-                            ${camera.specs.map(spec => `
+    /* ==================================================
+       12 — SIDE-BY-SIDE COMPARISON
+    ================================================== */
+
+    for (const id of ["compare-a", "compare-b"]) {
+
+        $(id).innerHTML = instruments.map(item => `
+
+            <option value="${esc(item.id)}">
+
+                ${esc(item.name)}
+
+            </option>
+
+        `).join("");
+
+    }
+
+
+    if (instruments.length > 1) {
+
+        $("compare-b").selectedIndex = 1;
+
+    }
+
+
+    $("compare-instruments").addEventListener(
+
+        "click",
+
+        () => {
+
+            const a = instruments.find(item =>
+
+                item.id === $("compare-a").value
+
+            );
+
+            const b = instruments.find(item =>
+
+                item.id === $("compare-b").value
+
+            );
+
+            if (!a || !b) return;
+
+
+            openDetail(`
+
+                <div class="eyebrow">
+
+                    Instrument comparison
+
+                </div>
+
+                <h2>Side by side.</h2>
+
+
+                <div class="extra-grid">
+
+                    ${[a, b].map(item => `
+
+                        <div class="extra-panel">
+
+                            ${frame(item.image, item.name)}
+
+                            <h3>${esc(item.name)}</h3>
+
+                            <p>${esc(item.detail)}</p>
+
+                            <h3>
+
+                                ${item.example ||
+                                  score(item) === null
+
+                                    ? "Unrated"
+
+                                    : score(item).toFixed(2) + " / 10"}
+
+                            </h3>
+
+
+                            ${criteria.map(([label], i) => `
 
                                 <div class="spec">
 
-                                    <span>${escapeHTML(spec[0])}</span>
-                                    <strong>${escapeHTML(spec[1])}</strong>
+                                    <span>${label}</span>
+
+                                    <strong>
+
+                                        ${item.example ||
+                                          score(item) === null
+
+                                            ? "—"
+
+                                            : item.scores[i].toFixed(1)}
+
+                                    </strong>
 
                                 </div>
 
                             `).join("")}
 
-                        </div>
 
-                        <div class="card-bottom">
-
-                            <div class="camera-feature">
-
-                                ${escapeHTML(camera.feature)}
-
-                            </div>
-
-                            <button class="btn"
-                                    data-flip="${index}"
-                                    aria-label="View camera details">
-
-                                ↻ FLIP CARD
-
-                            </button>
+                            ${specs(item.specs)}
 
                         </div>
 
-                    </div>
-
-
-                    <!-- BACK -->
-
-                    <div class="camera-face camera-back"
-                         inert
-                         aria-hidden="true">
-
-                        <div class="meta mono muted">
-
-                            <span>CAMERA / ${camera.number}</span>
-                            <span>REVERSE</span>
-
-                        </div>
-
-                        <div class="card-year">
-
-                            <span class="mono muted">
-
-                                INTRODUCED
-
-                            </span>
-
-                            <strong>${camera.year}</strong>
-
-                        </div>
-
-                        <h3>
-
-                            ${escapeHTML(camera.brand)}
-                            ${escapeHTML(camera.model)}
-
-                        </h3>
-
-                        <div class="back-note">
-
-                            <h4>Technical notes</h4>
-
-                            <p>${escapeHTML(camera.fact)}</p>
-
-                        </div>
-
-                        <div class="back-note">
-
-                            <h4>Personal notes</h4>
-
-                            <p>To be documented.</p>
-
-                        </div>
-
-                        <div class="back-note">
-
-                            <h4>Lens collection</h4>
-
-                            <p>To be documented.</p>
-
-                        </div>
-
-                        <div class="card-bottom">
-
-                            <button class="btn"
-                                    data-camera-gallery="${camera.id}">
-
-                                VIEW PHOTOGRAPHS ↗
-
-                            </button>
-
-                            <button class="btn"
-                                    data-flip="${index}">
-
-                                ↻ RETURN TO FRONT
-
-                            </button>
-
-                        </div>
-
-                    </div>
+                    `).join("")}
 
                 </div>
 
-            </article>
+            `);
 
-        `).join("");
-
-}
-
-function flipCamera(index) {
-
-    const card = document.getElementById("camera-" + index);
-
-    const flipped = card.classList.toggle("flipped");
-
-    const front = card.querySelector(".camera-front");
-
-    const back = card.querySelector(".camera-back");
-
-    front.inert = flipped;
-
-    back.inert = !flipped;
-
-    front.setAttribute("aria-hidden", String(flipped));
-
-    back.setAttribute("aria-hidden", String(!flipped));
-
-    const activeFace = flipped ? back : front;
-
-    activeFace.querySelector("[data-flip]").focus({
-        preventScroll: true
-    });
-
-}
-
-
-/* ==================================================
-   13 — PHOTOGRAPHY GALLERY
-================================================== */
-
-let photoFilter = "all";
-
-let currentPhoto = 0;
-
-function getVisiblePhotos() {
-
-    const cameraFilter =
-        document.getElementById("camera-filter").value;
-
-    return photos.map((photo, index) => ({
-
-        photo,
-        index
-
-    })).filter(({photo}) =>
-
-        (photoFilter === "all" || photo.format === photoFilter) &&
-
-        (cameraFilter === "all" || photo.camera === cameraFilter)
+        }
 
     );
 
-}
 
-function renderPhotos() {
+    /* ==================================================
+       13 — VEHICLE OWNERSHIP DATES
+    ================================================== */
 
-    const gallery = document.getElementById("photo-gallery");
+    let vehicleFilter = "All";
 
-    const visible = getVisiblePhotos();
 
-    if (visible.length === 0) {
+    function dateLabel(value) {
 
-        const noFilters = photoFilter === "all" &&
-            document.getElementById("camera-filter").value === "all";
+        return /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
 
-        if (!noFilters || photos.length) {
+            ? new Date(value + "-01T12:00:00Z")
 
-            gallery.innerHTML = `
+                .toLocaleDateString("en-US", {
+
+                    month: "short",
+
+                    year: "numeric",
+
+                    timeZone: "UTC"
+
+                })
+
+            : "Unknown";
+
+    }
+
+
+    const period = vehicle => vehicle.start
+
+        ? dateLabel(vehicle.start) +
+
+          " — " +
+
+          (vehicle.current === true
+
+              ? "Present"
+
+              : dateLabel(vehicle.end))
+
+        : "Ownership dates pending";
+
+
+    function month(value) {
+
+        const match =
+
+            /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
+
+        return match
+
+            ? Number(match[1]) * 12 +
+
+              Number(match[2]) - 1
+
+            : null;
+
+    }
+
+
+    /* ==================================================
+       14 — VEHICLE TIMELINE
+    ================================================== */
+
+    function renderVehicles() {
+
+        const list = vehicles
+
+            .filter(vehicle =>
+
+                vehicleFilter === "All" ||
+
+                vehicle.type === vehicleFilter
+
+            )
+
+            .sort((a, b) =>
+
+                (b.start || "").localeCompare(a.start || "") ||
+
+                Number(a.example) - Number(b.example)
+
+            );
+
+
+        $("vehicle-count").textContent =
+
+            list.filter(vehicle => !vehicle.example).length +
+
+            " documented";
+
+
+        $("vehicle-list").innerHTML =
+
+            list.map(vehicle => `
+
+                <article class="extra-event">
+
+                    <div class="mono muted extra-date">
+
+                        ${esc(period(vehicle))}
+
+                    </div>
+
+
+                    <button class="extra-row"
+
+                            data-extra-vehicle-detail="${esc(vehicle.id)}">
+
+
+                        ${frame(vehicle.image, vehicle.name)}
+
+
+                        <div>
+
+                            <div class="mono muted">
+
+                                ${esc(vehicle.type)}
+
+                                /
+
+                                ${vehicle.example
+
+                                    ? "Placeholder"
+
+                                    : vehicle.current === true
+
+                                        ? "Current"
+
+                                        : vehicle.current === false
+
+                                            ? "Previous"
+
+                                            : "Archive"}
+
+                            </div>
+
+
+                            <h3>
+
+                                ${esc([
+
+                                    vehicle.year,
+
+                                    vehicle.name,
+
+                                    vehicle.trim
+
+                                ].filter(Boolean).join(" "))}
+
+                            </h3>
+
+
+                            <p class="note" style="margin:0">
+
+                                ${vehicle.example
+
+                                    ? "Vehicle information pending"
+
+                                    : "View ownership details"}
+
+                            </p>
+
+                        </div>
+
+
+                        <span>↗</span>
+
+
+                    </button>
+
+                </article>
+
+            `).join("") ||
+
+            `<p class="note">
+                No vehicles in this category yet.
+            </p>`;
+
+
+        renderOwnershipChart(list);
+
+    }
+
+
+    /* ==================================================
+       15 — AUTOMATIC OWNERSHIP CHART
+    ================================================== */
+
+    function renderOwnershipChart(list) {
+
+        const now = new Date();
+
+        const currentMonth =
+
+            now.getFullYear() * 12 + now.getMonth();
+
+
+        const dated = list
+
+            .filter(vehicle => !vehicle.example)
+
+            .map(vehicle => ({
+
+                vehicle,
+
+                start: month(vehicle.start),
+
+                end: vehicle.current === true
+
+                    ? currentMonth
+
+                    : month(vehicle.end)
+
+            }))
+
+            .filter(item =>
+
+                item.start !== null &&
+
+                item.end !== null &&
+
+                item.end >= item.start
+
+            );
+
+
+        if (!dated.length) {
+
+            $("garage-chart").innerHTML = `
 
                 <p class="note">
-                    No photographs in this selection yet.
+
+                    The ownership chart will appear
+                    when dates are added.
+
                 </p>
 
             `;
@@ -3045,548 +1868,308 @@ function renderPhotos() {
 
         }
 
-        gallery.innerHTML = Array.from({length: 6}, (_, index) => `
 
-            <article class="photo">
+        const min = Math.min(
 
-                <div class="photo-frame">
+            ...dated.map(item => item.start)
 
-                    ${placeholder(
-                        "FRAME " + String(index + 1).padStart(2, "0")
-                    )}
+        );
+
+        const max = Math.max(
+
+            ...dated.map(item => item.end)
+
+        ) + 1;
+
+        const span = max - min;
+
+
+        $("garage-chart").innerHTML = `
+
+            <div class="extra-chart">
+
+                <div class="meta mono muted">
+
+                    <span>${Math.floor(min / 12)}</span>
+
+                    <span>Ownership periods</span>
+
+                    <span>${Math.floor((max - 1) / 12)}</span>
 
                 </div>
 
-                <div class="photo-caption meta mono muted">
 
-                    <span>
+                ${dated.map(({vehicle, start, end}) => `
 
-                        NO. ${String(index + 1).padStart(2, "0")}
+                    <div class="extra-chart-row">
 
-                    </span>
+                        <span>${esc(vehicle.name)}</span>
 
-                    <span>PENDING</span>
+
+                        <div class="extra-track"
+
+                             title="${esc(period(vehicle))}">
+
+
+                            <span style="
+
+                                left:${(start - min) / span * 100}%;
+
+                                width:${(end - start + 1) / span * 100}%;
+
+                            "></span>
+
+
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* ==================================================
+       16 — INDIVIDUAL VEHICLE DETAIL
+    ================================================== */
+
+    function showVehicle(vehicle) {
+
+        openDetail(`
+
+            <div class="eyebrow">
+
+                Vehicle / ${esc(vehicle.type)}
+
+            </div>
+
+
+            <h2>
+
+                ${esc([
+
+                    vehicle.year,
+
+                    vehicle.name,
+
+                    vehicle.trim
+
+                ].filter(Boolean).join(" "))}.
+
+            </h2>
+
+
+            <p class="mono">
+
+                ${esc(period(vehicle))}
+
+            </p>
+
+
+            <div class="detail-image">
+
+                ${frame(vehicle.image, vehicle.name)}
+
+            </div>
+
+
+            <h3>Technical specifications</h3>
+
+            ${specs(vehicle.specs)}
+
+
+            <h3>Ownership experience</h3>
+
+            <p>
+
+                ${esc(
+
+                    vehicle.story ||
+
+                    "Personal history to be added."
+
+                )}
+
+            </p>
+
+
+            <h3>Modifications</h3>
+
+            ${notes(
+
+                vehicle.modifications,
+
+                "Modification log pending."
+
+            )}
+
+
+            <h3>Maintenance & repairs</h3>
+
+            ${notes(
+
+                vehicle.maintenance,
+
+                "Maintenance log pending."
+
+            )}
+
+
+            <h3>Photographs</h3>
+
+            ${gallery(vehicle)}
+
+
+            <h3>Would I own it again?</h3>
+
+            <p>
+
+                ${esc(
+
+                    vehicle.verdict ||
+
+                    "Personal verdict to be added."
+
+                )}
+
+            </p>
+
+        `);
+
+    }
+
+
+    /* ==================================================
+       17 — INTERACTIVE BUTTONS
+    ================================================== */
+
+    document.addEventListener("click", event => {
+
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+
+        // Writing instrument filters.
+
+        if (button.dataset.extraInstrument) {
+
+            instrumentFilter =
+
+                button.dataset.extraInstrument;
+
+            markFilter(button);
+
+            renderInstruments();
+
+        }
+
+
+        // Vehicle filters.
+
+        if (button.dataset.extraVehicle) {
+
+            vehicleFilter =
+
+                button.dataset.extraVehicle;
+
+            markFilter(button);
+
+            renderVehicles();
+
+        }
+
+
+        // Open an instrument review.
+
+        if (button.dataset.extraReview) {
+
+            const item = instruments.find(instrument =>
+
+                instrument.id === button.dataset.extraReview
+
+            );
+
+            if (item) {
+
+                showReview(item);
+
+            }
+
+        }
+
+
+        // Open a vehicle detail page.
+
+        if (button.dataset.extraVehicleDetail) {
+
+            const vehicle = vehicles.find(item =>
+
+                item.id === button.dataset.extraVehicleDetail
+
+            );
+
+            if (vehicle) {
+
+                showVehicle(vehicle);
+
+            }
+
+        }
+
+
+        // Enlarge a photograph.
+
+        if (button.dataset.extraImage) {
+
+            openViewer(`
+
+                <button class="btn" id="extra-back">
+
+                    ← Back to details
+
+                </button>
+
+                <div class="detail-image">
+
+                    <img src="${esc(button.dataset.extraImage)}"
+
+                         alt="${esc(button.dataset.extraAlt)}"
+
+                         style="max-height:65vh">
 
                 </div>
 
-            </article>
+            `);
 
-        `).join("");
+        }
 
-        return;
 
-    }
+        // Return from photograph viewer.
 
-    gallery.innerHTML = visible.map(({photo, index}) => `
+        if (button.id === "extra-back" && lastDetail) {
 
-        <button class="photo" data-photo="${index}">
+            openViewer(lastDetail);
 
-            <div class="photo-frame">
-
-                ${imageMarkup(photo.image, photo.title)}
-
-            </div>
-
-            <div class="photo-caption meta">
-
-                <span>${escapeHTML(photo.title)}</span>
-
-                <span class="mono muted">
-
-                    ${escapeHTML(photo.format)}
-
-                </span>
-
-            </div>
-
-        </button>
-
-    `).join("");
-
-}
-
-document.getElementById("camera-filter")
-        .addEventListener("change", renderPhotos);
-
-
-/* ==================================================
-   14 — PROJECT DETAIL VIEWER
-================================================== */
-
-const viewer = document.getElementById("viewer");
-
-const viewerContent =
-    document.getElementById("viewer-content");
-
-function openViewer(content) {
-
-    viewerContent.innerHTML = content;
-
-    if (!viewer.open) {
-
-        viewer.showModal();
-
-        document.body.style.overflow = "hidden";
-
-    }
-
-    viewer.scrollTop = 0;
-
-}
-
-function showProject(index) {
-
-    const project = projects[index];
-
-    if (!project || project.status === "placeholder") {
-        return;
-    }
-
-    const architecture = project.id === "001" ? `
-
-        <h3>Proposed system architecture</h3>
-
-        <div class="flow">
-
-            <div class="flow-box">MICROPHONE</div>
-
-            <span class="flow-arrow">→</span>
-
-            <div class="flow-box">SPEECH TO TEXT</div>
-
-            <span class="flow-arrow">→</span>
-
-            <div class="flow-box">LOCAL LLM</div>
-
-            <span class="flow-arrow">→</span>
-
-            <div class="flow-box">TEXT TO SPEECH</div>
-
-        </div>
-
-        <p class="mono">
-
-            TARGET HARDWARE / RASPBERRY PI 3B
-
-        </p>
-
-    ` : "";
-
-    openViewer(`
-
-        <div class="eyebrow">
-
-            PROJECT ${escapeHTML(project.id)}
-
-        </div>
-
-        <h2>${escapeHTML(project.title)}</h2>
-
-        <div class="tags">
-
-            ${tagList(project.tags)}
-
-        </div>
-
-        <div class="detail-image">
-
-            ${imageMarkup(project.image, project.title)}
-
-        </div>
-
-        <div class="mono muted">
-
-            PROTOTYPE IMAGE / IN DEVELOPMENT
-
-        </div>
-
-        <h3>Overview</h3>
-
-        <p>${escapeHTML(project.description)}</p>
-
-        <h3>Design objective</h3>
-
-        <p>${escapeHTML(project.objective)}</p>
-
-        <h3>Engineering constraints</h3>
-
-        ${(project.constraints || []).map(constraint => `
-
-            <p>— ${escapeHTML(constraint)}</p>
-
-        `).join("")}
-
-        ${architecture}
-
-        <h3>Development log</h3>
-
-        ${(project.log || []).map((entry, i) => `
-
-            <div class="log-entry">
-
-                <span class="mono muted">
-
-                    ENTRY ${String(i + 1).padStart(2, "0")}
-
-                </span>
-
-                <p><strong>${escapeHTML(entry.title)}</strong></p>
-
-                <p>${escapeHTML(entry.text)}</p>
-
-            </div>
-
-        `).join("")}
-
-        <h3>Next iteration</h3>
-
-        <p>${escapeHTML(project.next)}</p>
-
-    `);
-
-}
-
-
-/* ==================================================
-   15 — PHOTO VIEWER
-================================================== */
-
-function showPhoto(index) {
-
-    const photo = photos[index];
-
-    if (!photo) return;
-
-    currentPhoto = index;
-
-    const camera = cameras.find(item =>
-
-        item.id === photo.camera
-
-    );
-
-    const cameraName = camera
-        ? camera.brand + " " + camera.model
-        : "Not recorded";
-
-    const metadata = [
-
-        ["Camera", cameraName],
-        ["Lens", photo.lens],
-        ["Format", photo.format],
-        ["Film stock", photo.film],
-        ["Exposure", photo.settings],
-        ["Location", photo.location]
-
-    ].filter(spec => spec[1]);
-
-    openViewer(`
-
-        <div class="eyebrow">
-
-            FRAME ${String(index + 1).padStart(2, "0")}
-
-        </div>
-
-        <h2>${escapeHTML(photo.title)}</h2>
-
-        <div class="detail-image">
-
-            ${imageMarkup(photo.image, photo.title)}
-
-        </div>
-
-        ${metadata.map(spec => `
-
-            <div class="spec">
-
-                <span>${escapeHTML(spec[0])}</span>
-
-                <strong>${escapeHTML(spec[1])}</strong>
-
-            </div>
-
-        `).join("")}
-
-        <div class="photo-controls">
-
-            <button class="btn" data-step="-1">
-
-                ← Previous
-
-            </button>
-
-            <button class="btn" data-step="1">
-
-                Next →
-
-            </button>
-
-        </div>
-
-    `);
-
-}
-
-function stepPhoto(direction) {
-
-    const visible = getVisiblePhotos().map(item => item.index);
-
-    if (!visible.length) return;
-
-    const position = visible.indexOf(currentPhoto);
-
-    const next = (
-
-        position + direction + visible.length
-
-    ) % visible.length;
-
-    showPhoto(visible[next]);
-
-}
-
-document.getElementById("close-viewer")
-        .addEventListener("click", () => viewer.close());
-
-viewer.addEventListener("close", () => {
-
-    document.body.style.overflow = "";
-
-});
-
-viewer.addEventListener("click", event => {
-
-    if (event.target !== viewer) return;
-
-    const rect = viewer.getBoundingClientRect();
-
-    if (
-
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-
-    ) {
-
-        viewer.close();
-
-    }
-
-});
-
-
-/* ==================================================
-   16 — BUTTON INTERACTIONS
-================================================== */
-
-function selectFilter(group, button) {
-
-    group.querySelectorAll("button").forEach(item => {
-
-        const selected = item === button;
-
-        item.classList.toggle("active", selected);
-
-        item.setAttribute("aria-pressed", String(selected));
+        }
 
     });
 
-}
 
-document.addEventListener("click", event => {
+    /* ==================================================
+       18 — INITIALIZE NEW WEBSITE SECTIONS
+    ================================================== */
 
-    const button = event.target.closest("button");
+    renderInstruments();
 
-    if (!button) return;
+    renderVehicles();
 
+    route();
 
-    // Project viewer
-
-    if (button.dataset.project !== undefined) {
-
-        showProject(Number(button.dataset.project));
-
-    }
-
-
-    // Camera card flip
-
-    if (button.dataset.flip !== undefined) {
-
-        flipCamera(Number(button.dataset.flip));
-
-    }
-
-
-    // Camera-specific photo gallery
-
-    if (button.dataset.cameraGallery !== undefined) {
-
-        photoFilter = "all";
-
-        const group = document.getElementById("photo-filters");
-
-        selectFilter(group, group.querySelector('[data-filter="all"]'));
-
-        document.getElementById("camera-filter").value =
-
-            button.dataset.cameraGallery;
-
-        renderPhotos();
-
-        document.getElementById("gallery-section")
-                .scrollIntoView({behavior: "smooth"});
-
-    }
-
-
-    // Photo viewer
-
-    if (button.dataset.photo !== undefined) {
-
-        showPhoto(Number(button.dataset.photo));
-
-    }
-
-    if (button.dataset.step !== undefined) {
-
-        stepPhoto(Number(button.dataset.step));
-
-    }
-
-
-    // Category filters
-
-    if (button.dataset.filter !== undefined) {
-
-        const group = button.parentElement;
-
-        const filter = button.dataset.filter;
-
-        selectFilter(group, button);
-
-        if (group.id === "project-filters") {
-
-            renderProjects(filter);
-
-        }
-
-        if (group.id === "resume-filters") {
-
-            renderResume(filter);
-
-        }
-
-        if (group.id === "resource-filters") {
-
-            resourceFilter = filter;
-
-            renderResources();
-
-        }
-
-        if (group.id === "photo-filters") {
-
-            photoFilter = filter;
-
-            renderPhotos();
-
-        }
-
-    }
-
-});
-
-
-/* ==================================================
-   17 — KEYBOARD NAVIGATION
-================================================== */
-
-document.addEventListener("keydown", event => {
-
-    if (!viewer.open) return;
-
-    if (!viewerContent.querySelector("[data-step]")) return;
-
-    if (event.key === "ArrowLeft") {
-
-        event.preventDefault();
-
-        stepPhoto(-1);
-
-    }
-
-    if (event.key === "ArrowRight") {
-
-        event.preventDefault();
-
-        stepPhoto(1);
-
-    }
-
-});
-
-
-/* ==================================================
-   18 — PRINTABLE RESUME
-================================================== */
-
-document.getElementById("print-resume")
-        .addEventListener("click", () => {
-
-    const previousFilter = resumeFilter;
-
-    renderResume("all");
-
-    document.querySelectorAll("#resume-timeline details")
-            .forEach(entry => entry.open = true);
-
-    window.addEventListener("afterprint", () => {
-
-        renderResume(previousFilter);
-
-    }, {once: true});
-
-    window.print();
-
-});
-
-
-/* ==================================================
-   19 — INITIALIZE WEBSITE
-================================================== */
-
-document.getElementById("year").textContent =
-
-    new Date().getFullYear();
-
-renderProjects();
-
-renderResume();
-
-renderResources();
-
-renderCameras();
-
-renderPhotos();
-
-document.querySelectorAll(".filters button").forEach(button => {
-
-    button.setAttribute(
-
-        "aria-pressed",
-
-        String(button.classList.contains("active"))
-
-    );
-
-});
-
-navigate();
+})();
 
 </script>
-
-</body>
-</html>
