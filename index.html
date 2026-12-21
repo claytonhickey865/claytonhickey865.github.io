@@ -1719,6 +1719,7 @@ footer {
     <div class="filters" id="project-filters">
         <button class="active" data-filter="all">All projects</button>
         <button data-filter="active">In progress</button>
+        <button data-filter="planned">Planned</button>
         <button data-filter="completed">Completed</button>
     </div>
 
@@ -1960,7 +1961,7 @@ footer {
 </section>
 
 <footer class="mono">
-    <span>REV. 04 / IN DEVELOPMENT</span>
+    <span>REV. 05 / IN DEVELOPMENT</span>
     <span>HTML · CSS · JS</span>
     <span>© <span id="year"></span></span>
 </footer>
@@ -2049,23 +2050,135 @@ const projects = [
     },
 
     {
-        id: "002",
-        title: "Future project",
-        category: "Unassigned",
-        status: "placeholder",
-        image: "",
-        description: "Project documentation to be added.",
-        tags: []
+        "id": "002",
+        "title": "Planeprint Rise Nano",
+        "category": "RC aircraft / Additive manufacturing",
+        "status": "active",
+        "stage": "Awaiting assembly",
+        "image": "",
+        "description": "A 3D-printed radio-controlled aircraft based on the Planeprint Rise Nano design. The printed components are complete and awaiting assembly.",
+        "tags": [
+            "RC Aircraft",
+            "3D Printing",
+            "Planeprint",
+            "Assembly"
+        ],
+        "objective": "Assemble the printed airframe, integrate the flight electronics and prepare the model for a successful maiden flight.",
+        "constraints": [
+            "Printed parts must fit and align accurately during assembly.",
+            "Airframe mass, balance and center of gravity must be checked against the designer's guidance.",
+            "Control surfaces, electronics and power system need to be installed and tested before flight."
+        ],
+        "log": [
+            {
+                "title": "Printing complete",
+                "text": "All aircraft components have been printed. The airframe has not yet been assembled."
+            }
+        ],
+        "photos": [],
+        "next": "Assemble the airframe, install the radio and power systems, then complete ground checks before flight."
     },
 
     {
-        id: "003",
-        title: "Future project",
-        category: "Unassigned",
-        status: "placeholder",
-        image: "",
-        description: "Project documentation to be added.",
-        tags: []
+        "id": "003",
+        "title": "Planeprint Big Bobber",
+        "category": "RC aircraft / Additive manufacturing",
+        "status": "active",
+        "stage": "Awaiting assembly",
+        "image": "",
+        "description": "A second 3D-printed radio-controlled aircraft build, based on the Planeprint Big Bobber design. The components are printed but have not yet been assembled.",
+        "tags": [
+            "RC Aircraft",
+            "3D Printing",
+            "Planeprint",
+            "Assembly"
+        ],
+        "objective": "Build and configure a functional radio-controlled model using the printed Big Bobber components, documenting assembly and eventual flight testing.",
+        "constraints": [
+            "Join printed sections with accurate alignment and suitable fastening or bonding.",
+            "Check airframe weight, center of gravity and control linkage operation.",
+            "Confirm compatibility of the chosen receiver, servos and power system before installation."
+        ],
+        "log": [
+            {
+                "title": "Printing complete",
+                "text": "The aircraft components have been printed. Assembly and electronics integration remain pending."
+            }
+        ],
+        "photos": [],
+        "next": "Begin airframe assembly, choose and integrate flight electronics, and carry out preflight checks."
+    },
+
+    {
+        "id": "004",
+        "title": "Handheld GPS Receiver",
+        "category": "Embedded systems / Navigation",
+        "status": "planned",
+        "stage": "In planning",
+        "image": "",
+        "description": "A proposed budget-friendly handheld GPS receiver that displays its current position on an offline map, housed in a custom 3D-printed enclosure.",
+        "tags": [
+            "GPS",
+            "Offline Maps",
+            "Embedded Systems",
+            "3D Printing"
+        ],
+        "objective": "Develop a portable navigation device capable of displaying position and locally stored maps without relying on cellular service or an internet connection.",
+        "constraints": [
+            "Keep hardware costs low while maintaining useful display and position accuracy.",
+            "Store map data locally and choose a suitable offline map format.",
+            "Balance battery life, screen readability and portability.",
+            "Design an enclosure around the selected electronics and antenna."
+        ],
+        "architecture": [
+            "GPS POSITION",
+            "OFFLINE MAP OVERLAY",
+            "DISPLAY"
+        ],
+        "log": [
+            {
+                "title": "Concept defined",
+                "text": "The initial concept is a low-cost handheld receiver with a map overlay and a custom printed case. Hardware selection and prototyping are pending."
+            }
+        ],
+        "photos": [],
+        "next": "Select a GPS module, display and controller; demonstrate location fixes and map plotting before designing the enclosure."
+    },
+
+    {
+        "id": "005",
+        "title": "Off-Grid Laptop",
+        "category": "Offline computing / Local AI",
+        "status": "planned",
+        "stage": "In planning",
+        "image": "",
+        "description": "A proposed self-contained computer built around a repurposed laptop, local AI and offline reference material, with possible GPS integration for use without internet access.",
+        "tags": [
+            "Local LLM",
+            "Offline Computing",
+            "GPS",
+            "Knowledge Base"
+        ],
+        "objective": "Create a portable offline computing environment with a local language model and searchable reference material, designed to remain useful when network access is unavailable.",
+        "constraints": [
+            "Select affordable hardware with adequate memory, storage and battery life.",
+            "Run inference and reference search locally without cloud dependencies.",
+            "Maintain trustworthy offline documentation; AI-generated information may be inaccurate.",
+            "Evaluate GPS and locally stored maps as a possible later addition."
+        ],
+        "architecture": [
+            "LOCAL REFERENCES",
+            "OFFLINE LLM",
+            "LAPTOP INTERFACE"
+        ],
+        "log": [
+            {
+                "title": "Concept defined",
+                "text": "Explore repurposing an older laptop as a low-cost offline reference and navigation system. Hardware and software are not yet selected."
+            }
+        ],
+        "photos": [],
+        "next": "Identify a suitable used laptop, test a small local language model, assemble curated offline references and evaluate GPS integration."
     }
 
 ];
@@ -3643,11 +3756,13 @@ function projectCard(project, index) {
 
     const pending = project.status === "placeholder";
 
-    const status = pending
+    const status = project.stage || (pending
         ? "Reserved"
-        : project.status === "active"
-            ? "In development"
-            : "Completed";
+        : project.status === "planned"
+            ? "Planned"
+            : project.status === "active"
+                ? "In development"
+                : "Completed");
 
     const element = pending ? "article" : "button";
 
@@ -3672,7 +3787,7 @@ function projectCard(project, index) {
 
                 <div class="meta">
                     <span class="mono muted">${esc(project.id)}</span>
-                    <span class="status">${status}</span>
+                    <span class="status">${esc(status)}</span>
                 </div>
 
                 <h3>${esc(project.title)}</h3>
@@ -3729,6 +3844,13 @@ function showProject(index) {
 
         <p class="mono">TARGET HARDWARE / RASPBERRY PI 3B</p>
 
+    ` : project.architecture?.length ? `
+
+        <h3>Proposed system architecture</h3>
+        <div class="flow">
+            ${project.architecture.map((step, i) => `${i ? "<span>→</span>" : ""}<div class="flow-box">${esc(step)}</div>`).join("")}
+        </div>
+
     ` : "";
 
     openDetail(`
@@ -3739,6 +3861,7 @@ function showProject(index) {
 
         <h2>${esc(project.title)}</h2>
 
+        ${project.stage ? `<p class="status">${esc(project.stage)}</p>` : ""}
         <div class="tags">${tagList(project.tags)}</div>
 
         <div class="detail-image">
@@ -3768,8 +3891,7 @@ function showProject(index) {
             </div>
         `).join("")}
 
-        <h3>Additional photographs</h3>
-        ${detailGallery(project)}
+        ${(project.photos?.length || project.id === "001") ? `<h3>Additional photographs</h3>${detailGallery(project)}` : ""}
 
         <h3>Next iteration</h3>
         <p>${esc(project.next || "To be determined.")}</p>
