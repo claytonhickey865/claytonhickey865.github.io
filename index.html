@@ -652,6 +652,11 @@ button.project-card:hover {
     padding: 3px 0;
 }
 
+.resume-gallery { margin-top: 20px; }
+.resume-gallery h4 { margin: 0 0 10px; font-size: 15px; }
+.resume-gallery .note { margin-top: 8px; }
+@media print { .resume-gallery { display: none; } }
+
 .skill-panel { align-self: start; }
 
 .skill-panel h3 {
@@ -1961,7 +1966,7 @@ footer {
 </section>
 
 <footer class="mono">
-    <span>REV. 05 / IN DEVELOPMENT</span>
+    <span>REV. 06 / IN DEVELOPMENT</span>
     <span>HTML · CSS · JS</span>
     <span>© <span id="year"></span></span>
 </footer>
@@ -2229,6 +2234,8 @@ const resume = [
         type: "professional",
         date: "JUL 2023 — PRESENT",
         title: "Mechanical Engineer",
+        experienceGallery: "ornl-engineering",
+        photos: [],
         organization: "Oak Ridge National Laboratory (NTRC)",
         location: "Knoxville, Tennessee",
 
@@ -2253,6 +2260,8 @@ const resume = [
         type: "motorsport",
         date: "MAY 2018 — AUG 2022",
         title: "Suspension Team Lead",
+        experienceGallery: "formula-sae",
+        photos: [],
         organization: "Formula SAE — Pellissippi State Motorsports",
         location: "Knoxville, Tennessee",
 
@@ -2563,7 +2572,29 @@ const cameras = [
 
 const photos = [
 
-    // Personal photographs will be added here.
+    {
+        "title": "The Moon — 1000 mm",
+        "frameNumber": "02",
+        "image": "images/moon-minolta-frame-02.webp",
+        "camera": "minolta",
+        "format": "film",
+        "lens": "Tou/Five Star 500mm + Albinar 2× teleconverter (1000mm effective)",
+        "film": "Fujifilm 200 · 35mm · ISO 200",
+        "settings": "f/8 on lens (effective f/16) · 1/250 s · tripod",
+        "description": "Frame 02 · 20 December 2026. A long-focal-length film photograph of the waxing gibbous Moon. Exposure settings reconstructed from the shooting log."
+    },
+
+    {
+        "title": "The Moon — 500 mm",
+        "frameNumber": "19",
+        "image": "images/moon-minolta-frame-19.webp",
+        "camera": "minolta",
+        "format": "film",
+        "lens": "Tou/Five Star 500mm (without teleconverter)",
+        "film": "Fujifilm 200 · 35mm · ISO 200",
+        "settings": "f/8 · 1/1000 s · tripod",
+        "description": "Frame 19 · 20 December 2026. The same lunar phase photographed with the 500mm lens alone, for comparison with the 1000mm setup. Exposure settings reconstructed from the shooting log."
+    }
 
 ];
 
@@ -3941,6 +3972,32 @@ function showProject(index) {
 
 let resumeFilter = "all";
 
+function experienceGalleryMarkup(entry) {
+    if (!entry.experienceGallery) return "";
+    const images = (entry.photos || []).map(normalizePhoto);
+    return `
+        <div class="resume-gallery">
+            <h4>Experience photographs</h4>
+            <div class="detail-gallery">
+                ${images.length ? images.map((photo, i) => `
+                    <button class="enlarge-photo" data-experience-gallery="${esc(entry.experienceGallery)}"
+                            data-experience-photo="${i}" aria-label="Enlarge ${esc(photo.caption || entry.title)}">
+                        ${frame(photo.path, photo.caption || entry.title)}
+                        ${photo.caption ? `<div class="photo-caption">${esc(photo.caption)}</div>` : ""}
+                    </button>
+                `).join("") : Array.from({length:3}, () => frame("", "Photograph pending")).join("")}
+            </div>
+            ${!images.length ? `<p class="note">Photographs to be added.</p>` : ""}
+        </div>`;
+}
+
+function showExperiencePhoto(id, index) {
+    const entry = resume.find(item => item.experienceGallery === id);
+    if (!entry || !entry.photos?.length) return;
+    openDetail(`<h2>${esc(entry.organization)}</h2><h3>${esc(entry.title)}</h3>${detailGallery(entry)}`);
+    showGalleryImage(index);
+}
+
 function renderResume(filter = "all") {
 
     resumeFilter = filter;
@@ -3969,6 +4026,7 @@ function renderResume(filter = "all") {
                 </ul>
 
                 <div class="tags">${tagList(entry.tags)}</div>
+                ${experienceGalleryMarkup(entry)}
 
             </details>
 
@@ -4308,7 +4366,7 @@ function showPhoto(index) {
     openDetail(`
 
         <div class="eyebrow">
-            Frame ${String(index+1).padStart(2,"0")}
+            Frame ${esc(photo.frameNumber || String(index+1).padStart(2,"0"))}
         </div>
 
         <h2>${esc(photo.title)}</h2>
@@ -5115,6 +5173,10 @@ document.addEventListener("click", event => {
         const vehicle = vehicles.find(v => v.id === button.dataset.vehicle);
 
         if (vehicle) showVehicle(vehicle);
+    }
+
+    if (button.dataset.experienceGallery !== undefined) {
+        showExperiencePhoto(button.dataset.experienceGallery, Number(button.dataset.experiencePhoto));
     }
 
     if (button.dataset.galleryIndex !== undefined) {
