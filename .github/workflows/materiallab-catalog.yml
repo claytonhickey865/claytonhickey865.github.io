@@ -1,0 +1,61 @@
+name: Fetch MaterialLab catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materiallab-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  fetch-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve public catalog
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, datetime, time
+          endpoint = "https://api.materialregistry.com/api/v1/materials"
+          records, seen, offset = [], set(), 0
+          while True:
+              url = endpoint + "?" + urllib.parse.urlencode({"limit": 50, "offset": offset})
+              request = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"MaterialLab catalog refresh"})
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  result = json.load(response)
+              if not result.get("success"):
+                  raise RuntimeError("API returned an error")
+              data = result["data"]
+              page, total = data["materials"], int(data["total"])
+              if total < 1 or total > 10000:
+                  raise RuntimeError("Unexpected catalog size")
+              for record in page:
+                  key = record.get("id") or record.get("slug")
+                  if not key or key in seen:
+                      raise RuntimeError("Missing or duplicate record identity")
+                  seen.add(key)
+                  small = {k:record.get(k) for k in ("id","slug","name","category","standards","properties","searchTerms","tags")}
+                  small["standards"] = [{k:s.get(k) for k in ("standard","code")} for s in (small["standards"] or [])]
+                  small["properties"] = [{k:p.get(k) for k in ("propertyType","value","unit","source")} for p in (small["properties"] or [])]
+                  records.append(small)
+              offset += len(page)
+              if offset >= total:
+                  break
+              if not page:
+                  raise RuntimeError("Incomplete catalog")
+              time.sleep(0.2)
+          if len(records) != total:
+              raise RuntimeError("Catalog count mismatch")
+          result = {"schema":1,"source":endpoint,"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"total":total,"materials":records}
+          with open("materiallab-catalog.json","w",encoding="utf-8") as f:
+              json.dump(result,f,ensure_ascii=False,separators=(",",":"))
+          print("Fetched",len(records),"material records")
+          PY
+      - name: Upload catalog data
+        uses: actions/upload-artifact@v4
+        with:
+          name: materiallab-catalog
+          path: materiallab-catalog.json
+          if-no-files-found: error
+          retention-days: 7
