@@ -22,6 +22,39 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0;margin
 a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:25px;padding-top:25px;padding-bottom:25px}.brand{font-size:15px;font-weight:650;white-space:nowrap;letter-spacing:-.025em}.portfolio-nav-wrap{display:flex;align-items:center;gap:22px}.portfolio-nav{display:flex;flex-wrap:wrap;gap:20px}.portfolio-nav a{padding:8px 0;font:11px var(--mono);text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent}.portfolio-nav a:hover,.portfolio-nav a.active{color:var(--text);border-bottom-color:var(--text)}.portfolio-theme{width:34px;height:34px;flex-shrink:0;background:transparent;border:1px solid var(--border);font-size:17px}
 @media(max-width:1100px){.portfolio-nav-wrap{flex:1 1 auto;justify-content:space-between}.portfolio-nav{gap:14px}}
 @media(max-width:800px){.portfolio-header{display:block;padding-top:20px;padding-bottom:15px}.portfolio-nav-wrap{margin-top:18px;width:100%}.portfolio-nav{gap:12px}.portfolio-nav a{font-size:10px}}
+
+/* Streamlined selection workspace */
+[hidden]{display:none!important}
+.simple-hero{padding:34px 0 18px}
+.simple-hero h1{font-size:clamp(36px,4vw,54px)}
+.simple-hero p{margin-top:8px;font-size:14px}
+.simple-note{padding:9px 12px;margin-bottom:18px;font-size:11px}
+.grid{grid-template-columns:minmax(260px,306px) minmax(0,1fr);gap:20px}
+.simple-priorities .heading{margin-bottom:8px}
+.simple-priorities .heading h2{font-size:18px}
+.section{padding:18px}
+.simple-priorities .small{font-size:11px;margin-bottom:17px}
+.sl-row{margin:14px 0 16px}
+.sl-label{font-size:13px;line-height:1.25;margin-bottom:7px}
+.sl-label small{display:block;font-weight:400;font-size:10px;color:var(--muted);margin-top:3px}
+.sl-label output{padding:3px 7px;background:transparent;border:1px solid var(--border);font-size:12px}
+.simple-filters .field{margin-top:0}.simple-filters .checkbox:last-child{margin-bottom:0}
+.advanced-section summary{font-size:13px;gap:7px;flex-wrap:wrap}
+.advanced-section .advanced-temp{margin-left:auto;font:10px var(--mono);color:var(--muted);white-space:nowrap}
+.advanced-heading{margin:19px 0 10px;padding-top:15px;border-top:1px solid var(--border);font-size:13px}
+.result-header{padding:17px 19px;align-items:flex-start}
+.result-header p{font-size:11px;margin-top:4px}
+.ranking-table{min-width:480px}
+.ranking-table th{font-size:10px;text-transform:none;letter-spacing:0}
+.ranking-table th span{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.ranking-table td{padding:13px 10px}
+.ranking-table td:nth-child(n+3),.ranking-table th:nth-child(n+3){text-align:right}
+.ranking-table .score{justify-content:flex-end}
+.ranking-table .score-track{width:46px}
+.result{gap:12px}
+.chart-panel,.method{padding:15px 19px}
+.chart-panel details summary,.method details summary{font-size:13px}
+@media(max-width:760px){.simple-hero{padding:25px 0 15px}.grid{grid-template-columns:1fr}.ranking-table{min-width:440px}.ranking-table th:first-child,.ranking-table td:first-child{padding-left:11px}.ranking-table th:last-child,.ranking-table td:last-child{padding-right:11px}.portfolio-nav{gap:12px}}
 </style>
 </head>
 <body>
@@ -32,42 +65,47 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
 </nav><button class="portfolio-theme" id="theme" aria-label="Toggle light or dark mode" aria-pressed="false">◐</button></div>
 </div></header>
 <main class="shell">
-  <div class="hero"><div><div class="eyebrow">Engineering / Interactive tools</div><h1>MaterialLab<span style="color:var(--accent)">.</span></h1><p>Find candidate materials for your design. Set constraints, weight your priorities, and compare the trade-offs.</p></div><div class="hero-meta"><span class="status">Interactive prototype</span><span class="mono muted">Demo dataset · API not connected</span></div></div>
-  <div class="note"><i>ⓘ</i><div><b>Demonstration dataset.</b> All properties, temperature ranges, relative ratings and thermal curves are illustrative, not verified data. Do not use this prototype for engineering design decisions. A grade-specific, source-verified API connection is planned but not yet available.</div></div>
+  <div class="hero simple-hero"><div><h1>MaterialLab<span style="color:var(--accent)">.</span></h1><p>Set what matters to your design and compare materials.</p></div></div>
+  <div class="note simple-note"><div><b>Prototype — demo data only.</b> Not verified for engineering decisions. Materials API not connected.</div></div>
   <div class="grid">
     <aside class="panel" aria-label="Material selection controls">
-      <div class="section"><div class="heading"><h2>Design requirements</h2><button class="btn" id="reset">Reset</button></div>
-        <div class="field"><label for="preset">Design preset</label><select id="preset" class="control"><option value="custom">Custom / general engineering</option><option value="light">Lightweight structural part</option><option value="machined">Machined bracket</option><option value="hot">Elevated-temperature part</option><option value="wear">Wear-resistant component</option></select></div>
+      <div class="section simple-priorities">
+        <div class="heading"><h2>What matters most?</h2><button class="btn" id="reset">Reset</button></div>
+        <p class="small">Adjust importance from 0 to 10. Zero excludes a property.</p>
+        <div id="basic"></div>
+      </div>
+      <div class="section simple-filters">
         <div class="field"><label for="family">Material family</label><select id="family" class="control"><option value="all">All materials</option><option>Aluminum</option><option>Steel</option><option>Titanium</option><option>Brass</option><option>Polymer</option><option>Composite</option></select></div>
-        <label class="checkbox"><input type="checkbox" id="available" checked>Readily available only</label><label class="checkbox"><input type="checkbox" id="isotropic">Isotropic materials only</label>
-        <div class="field"><label for="minStrength">Minimum yield / proof strength (MPa)</label><input class="control" id="minStrength" type="number" min="0" step="10" placeholder="No minimum"></div>
-        <div class="field"><label for="maxDensity">Maximum density (g/cm³)</label><input class="control" id="maxDensity" type="number" min="0.1" step=".1" placeholder="No maximum"></div>
+        <label class="checkbox"><input type="checkbox" id="available" checked>Readily available only</label>
       </div>
-      <div class="section"><div class="heading"><h2>Operating temperature</h2></div>
-        <div class="tempnums"><div><span class="mono muted">Minimum</span><output id="loValue">−20 °C</output></div><div><span class="mono muted">Maximum</span><output id="hiValue">80 °C</output></div></div>
-        <div class="temp-range"><div class="rail"></div><div class="temp-fill" id="tempFill"></div><input id="lo" type="range" min="-150" max="650" step="5" value="-20" aria-label="Minimum operating temperature"><input id="hi" type="range" min="-150" max="650" step="5" value="80" aria-label="Maximum operating temperature"></div>
-        <div class="scale"><span>−150°C</span><span>650°C</span></div><div class="field"><label for="tempMode">Property comparison</label><select id="tempMode" class="control"><option value="ambient">Room temperature (20 °C)</option><option value="hot">At maximum operating temperature</option></select></div><div id="thermalWarning" class="thermal-warn" hidden>Temperature comparisons use illustrative retention curves above 20 °C and unchanged room-temperature properties below 20 °C. These are not measured or validated data.</div>
+      <div class="section advanced-section">
+        <details id="advancedSettings"><summary>Advanced settings <span id="tempSummary" class="advanced-temp">−20 to 80 °C</span></summary>
+          <div class="field"><label for="preset">Design preset</label><select id="preset" class="control"><option value="custom">Custom / general engineering</option><option value="light">Lightweight structural part</option><option value="machined">Machined bracket</option><option value="hot">Elevated-temperature part</option><option value="wear">Wear-resistant component</option></select></div>
+          <h3 class="advanced-heading">Constraints</h3>
+          <label class="checkbox"><input type="checkbox" id="isotropic">Isotropic materials only</label>
+          <div class="field"><label for="minStrength">Minimum yield / proof strength (MPa)</label><input class="control" id="minStrength" type="number" min="0" step="10" placeholder="No minimum"></div>
+          <div class="field"><label for="maxDensity">Maximum density (g/cm³)</label><input class="control" id="maxDensity" type="number" min="0.1" step=".1" placeholder="No maximum"></div>
+          <h3 class="advanced-heading">Operating temperature</h3>
+          <div class="tempnums"><div><span class="mono muted">Minimum</span><output id="loValue">−20 °C</output></div><div><span class="mono muted">Maximum</span><output id="hiValue">80 °C</output></div></div>
+          <div class="temp-range"><div class="rail"></div><div class="temp-fill" id="tempFill"></div><input id="lo" type="range" min="-150" max="650" step="5" value="-20" aria-label="Minimum operating temperature"><input id="hi" type="range" min="-150" max="650" step="5" value="80" aria-label="Maximum operating temperature"></div>
+          <div class="scale"><span>−150°C</span><span>650°C</span></div>
+          <div class="field"><label for="tempMode">Property comparison</label><select id="tempMode" class="control"><option value="ambient">Room temperature (20 °C)</option><option value="hot">At maximum operating temperature</option></select></div>
+          <div id="thermalWarning" class="thermal-warn" hidden>Temperature comparisons use illustrative retention curves above 20 °C and unchanged room-temperature properties below 20 °C. These are not measured or validated data.</div>
+          <h3 class="advanced-heading">Additional properties</h3><div id="advanced"></div>
+        </details>
       </div>
-      <div class="section"><div class="heading"><h2>Selection priorities</h2><span class="mono muted">0–10</span></div><p class="small">Zero excludes a property from the score.</p><div id="basic"></div>
-      </div>
-      <div class="section"><details><summary>Advanced priorities</summary><p class="small">More criteria for specific engineering applications.</p><div id="advanced"></div></details></div>
     </aside>
     <div class="result">
-      <div class="metrics">
-        <div class="metric"><div class="mono">Eligible materials</div><div class="value" id="eligible">—</div><p>Pass all constraints</p></div>
-        <div class="metric"><div class="mono">Top match</div><div class="value" id="topName">—</div><p id="topScore">Weighted score</p></div>
-        <div class="metric"><div class="mono">Active priorities</div><div class="value" id="activeCount">—</div><p>Nonzero weights</p></div>
-      </div>
-      <section class="panel"><div class="result-header"><div><h2>Material rankings</h2><p id="resultSubtitle">Candidates ordered by weighted score.</p></div><div class="toolbar"><select id="sort" class="control" aria-label="Sort materials"><option value="score">Best match</option><option value="density">Lowest density</option><option value="strength">Highest strength</option><option value="stiffness">Highest modulus</option><option value="cost">Lowest cost</option></select><button id="export" class="btn">Export CSV ↓</button></div></div>
-        <div class="tablewrap"><table><thead><tr><th>Compare</th><th>Material</th><th>Score</th><th>Density<br>g/cm³</th><th>Yield / proof<br>MPa</th><th>Modulus<br>GPa</th><th>Cost tier</th></tr></thead><tbody id="rows"></tbody></table></div>
-        <div class="data-note">Click a material to see its sample properties and score breakdown. Select up to three to compare.</div>
+      <section class="panel"><div class="result-header"><div><h2>Material rankings</h2><p id="resultSubtitle" aria-live="polite">Candidates ordered by match.</p></div><div class="toolbar"><select id="sort" class="control" aria-label="Sort materials"><option value="score">Best match</option><option value="density">Lowest density</option><option value="strength">Highest strength</option><option value="stiffness">Highest modulus</option><option value="cost">Lowest cost</option></select><button id="export" class="btn">Export CSV ↓</button></div></div>
+        <div class="tablewrap"><table class="ranking-table"><thead><tr><th>Compare</th><th>Material</th><th>Match</th><th>Density <span>g/cm³</span></th><th>Yield strength <span>MPa</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="data-note">Select up to three materials to compare, or click a name for all properties.</div>
       </section>
-      <section class="panel chart-panel"><div class="heading"><h2>Strength vs. density</h2><span class="mono muted" id="chartTemp">20 °C</span></div><p>Explore the trade-off between weight and strength among eligible materials.</p><div class="plot" id="plot"><canvas id="canvas" aria-label="Scatter plot of density and yield or proof strength"></canvas><div class="plot-tip" id="tip"></div></div><div class="chart-key" id="chartKey"></div></section>
-      <section class="panel compare-panel"><div class="heading"><h2>Compare materials</h2><button id="clearCompare" class="btn">Clear comparison</button></div><div id="compare"></div></section>
-      <section class="panel method"><details><summary>Scoring methodology & data limitations</summary><p>Constraints are applied first: family, illustrative availability, isotropy, operating temperature and minimum strength or maximum density. Each active criterion is normalized against a fixed demo dataset, then multiplied by its importance weight. The final score is the weighted mean of those normalized values. A zero weight excludes the criterion. Scores are relative to this demo dataset; they are not probabilities or safety factors.</p><p>Room-temperature values are rounded illustrative examples. Elevated-temperature values use invented retention curves for demonstration only. The range screen is also illustrative and does not guarantee material suitability. Relative cost, fatigue, corrosion and manufacturability scores are ordinal placeholders. Polymeric properties and metal yield values are not directly interchangeable without appropriate test method, grade, form, condition and environmental context. A production version must use traceable source data, units and conditions, explicitly show missing values, and handle design allowables separately.</p></details></section>
+      <section class="panel compare-panel" id="comparisonPanel" hidden><div class="heading"><h2>Compare materials</h2><button id="clearCompare" class="btn">Clear comparison</button></div><div id="compare"></div></section>
+      <section class="panel chart-panel"><details id="chartDetails"><summary>Strength vs. density plot</summary><div class="heading"><p>Compare yield strength against density.</p><span class="mono muted" id="chartTemp">20 °C</span></div><div class="plot" id="plot"><canvas id="canvas" aria-label="Scatter plot of density and yield or proof strength"></canvas><div class="plot-tip" id="tip"></div></div><div class="chart-key" id="chartKey"></div></details></section>
+      <section class="panel method"><details><summary>How rankings are calculated & data limitations</summary><p>Constraints are applied first: family, illustrative availability, isotropy, operating temperature and minimum strength or maximum density. Each active criterion is normalized against a fixed demo dataset, then multiplied by its importance weight. The final score is the weighted mean of those normalized values. A zero weight excludes the criterion. Scores are relative to this demo dataset; they are not probabilities or safety factors.</p><p>Room-temperature values are rounded illustrative examples. Elevated-temperature values use invented retention curves for demonstration only. The range screen is also illustrative and does not guarantee material suitability. Relative cost, fatigue, corrosion and manufacturability scores are ordinal placeholders. Polymeric properties and metal yield values are not directly interchangeable without appropriate test method, grade, form, condition and environmental context. A production version must use traceable source data, units and conditions, explicitly show missing values, and handle design allowables separately.</p></details></section>
     </div>
   </div>
-  <footer><span>MaterialLab · Interactive prototype</span><span>All calculations run locally in your browser.</span></footer>
+  <footer><span>MaterialLab · Interactive prototype</span></footer>
 </main>
 <dialog id="details"><div class="dialog-content"><div class="heading"><div><span class="mono muted">Material record · demonstration</span><h2 id="dialogName"></h2></div><button id="closeDialog" class="btn">Close ×</button></div><p id="dialogDescription" class="small"></p><div class="dialog-grid" id="dialogProps"></div><h3>Weighted scoring breakdown</h3><div class="dialog-grid" id="dialogScores"></div><div class="thermal-warn">Illustrative sample record. No material property source has been verified for this prototype.</div></div></dialog>
 <script>
@@ -89,14 +127,14 @@ const materials=[
  {id:'g10',name:'G10 fiberglass laminate',family:'Composite',density:1.85,strength:null,stiffness:20,cost:3,mach:5,fatigue:5,corrosion:8,cte:10,isotropic:false,available:true,tmin:-40,tmax:120,retention:.55,form:'Illustrative glass-epoxy laminate',notes:'Anisotropic. No comparable yield / proof strength supplied.'}
 ];
 const criteria=[
- {key:'strength',label:'Yield / proof strength',weight:7,range:[60,850],dir:1,group:'basic'},
- {key:'density',label:'Low density',weight:8,range:[1,8.5],dir:-1,group:'basic'},
- {key:'stiffness',label:'Stiffness',weight:5,range:[2,205],dir:1,group:'basic'},
- {key:'cost',label:'Low material cost',weight:5,range:[1,5],dir:-1,group:'basic'},
- {key:'mach',label:'Machinability',weight:4,range:[1,10],dir:1,group:'basic'},
+ {key:'strength',label:'Yield strength',hint:'Prefer higher',weight:7,range:[60,850],dir:1,group:'basic'},
+ {key:'density',label:'Density',hint:'Prefer lighter materials',weight:8,range:[1,8.5],dir:-1,group:'basic'},
+ {key:'stiffness',label:'Stiffness',hint:'Prefer higher',weight:5,range:[2,205],dir:1,group:'basic'},
+ {key:'cost',label:'Cost',hint:'Prefer lower',weight:5,range:[1,5],dir:-1,group:'basic'},
+ {key:'mach',label:'Machinability',hint:'Prefer easier machining',weight:4,range:[1,10],dir:1,group:'basic'},
  {key:'fatigue',label:'Fatigue resistance',weight:0,range:[1,10],dir:1,group:'advanced'},
  {key:'corrosion',label:'Corrosion resistance',weight:0,range:[1,10],dir:1,group:'advanced'},
- {key:'cte',label:'Low thermal expansion',weight:0,range:[0,120],dir:-1,group:'advanced'},
+ {key:'cte',label:'Thermal expansion',hint:'Prefer lower',weight:0,range:[0,120],dir:-1,group:'advanced'},
  {key:'specificStrength',label:'Specific strength',weight:0,range:[0,200],dir:1,group:'advanced'},
  {key:'specificStiffness',label:'Specific stiffness',weight:0,range:[0,45],dir:1,group:'advanced'}
 ];
@@ -106,25 +144,24 @@ const colorMap={Aluminum:'#5c8b9c',Steel:'#61726d',Titanium:'#af8454',Brass:'#c2
 let view=[], eligible=[], points=[], currentTemp=20, lastWeight=0, plotSize={w:0,h:0}, theme='light';
 function fmt(n,d=0){return n==null?'—':Number(n).toFixed(d)}
 function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
-function buildSliders(){for(const c of criteria){const d=document.createElement('div');d.className='sl-row';d.innerHTML='<label class="sl-label" for="w-'+c.key+'">'+c.label+' <output id="o-'+c.key+'">'+c.weight+'</output></label><input type="range" class="sl-track" min="0" max="10" value="'+c.weight+'" id="w-'+c.key+'" aria-label="'+c.label+' importance">';$(c.group).append(d);$('w-'+c.key).addEventListener('input',()=>{$('preset').value='custom';update()})}}
+function buildSliders(){for(const c of criteria){const d=document.createElement('div');d.className='sl-row';d.innerHTML='<label class="sl-label" for="w-'+c.key+'" title="'+(c.hint||c.label)+'"><span>'+c.label+(c.hint?' <small>'+c.hint+'</small>':'')+'</span><output id="o-'+c.key+'">'+c.weight+'</output></label><input type="range" class="sl-track" min="0" max="10" value="'+c.weight+'" id="w-'+c.key+'" aria-label="'+c.label+' importance">';$(c.group).append(d);$('w-'+c.key).addEventListener('input',()=>{$('preset').value='custom';update()})}}
 function weights(){return criteria.map(c=>Number($('w-'+c.key).value))}
 function makeProps(m,temp){let ratio=1;if(temp>20){const f=clamp((temp-20)/Math.max(1,m.tmax-20),0,1);ratio=1-(1-m.retention)*f}const strength=m.strength==null?null:m.strength*ratio;const stiffness=m.stiffness*(1-(1-ratio)*.55);return {...m,strength,stiffness,specificStrength:strength==null?null:strength/m.density,specificStiffness:stiffness/m.density}}
 function normal(v,c){if(v==null)return null;const x=clamp((v-c.range[0])/(c.range[1]-c.range[0]),0,1);return c.dir===1?x:1-x}
 function score(m,w){let sum=0, total=0, missing=[];for(let i=0;i<criteria.length;i++){if(!w[i])continue;const v=normal(m[criteria[i].key],criteria[i]);if(v==null){missing.push(criteria[i].label);continue}sum+=v*w[i];total+=w[i]}return {score:w.some(Boolean)&&missing.length===0&&total>0?sum/total*100:null,missing}}
-function tempUpdate(){const l=Number($('lo').value),h=Number($('hi').value);$('loValue').textContent=l+' °C';$('hiValue').textContent=h+' °C';$('tempFill').style.left=((l+150)/8)+'%';$('tempFill').style.width=((h-l)/8)+'%';$('thermalWarning').hidden=$('tempMode').value!=='hot';return [l,h]}
-function update(){const w=weights();lastWeight=w.reduce((a,b)=>a+b,0);criteria.forEach((c,i)=>{$('o-'+c.key).textContent=w[i]===0?'Off':w[i];$('w-'+c.key).style.setProperty('--pct',w[i]*10+'%')});const [lo,hi]=tempUpdate();currentTemp=$('tempMode').value==='ambient'?20:hi;
+function tempUpdate(){const l=Number($('lo').value),h=Number($('hi').value);$('loValue').textContent=l+' °C';$('hiValue').textContent=h+' °C';$('tempSummary').textContent=l+' to '+h+' °C';$('tempFill').style.left=((l+150)/8)+'%';$('tempFill').style.width=((h-l)/8)+'%';$('thermalWarning').hidden=$('tempMode').value!=='hot';return [l,h]}
+function update(){const w=weights();lastWeight=w.reduce((a,b)=>a+b,0);criteria.forEach((c,i)=>{$('o-'+c.key).textContent=w[i];$('w-'+c.key).style.setProperty('--pct',w[i]*10+'%')});const [lo,hi]=tempUpdate();currentTemp=$('tempMode').value==='ambient'?20:hi;
  const minS=$('minStrength').value===''?null:Number($('minStrength').value), maxD=$('maxDensity').value===''?null:Number($('maxDensity').value);
  eligible=materials.map(m=>makeProps(m,currentTemp)).filter(m=>($('family').value==='all'||m.family===$('family').value)&&(!$('available').checked||m.available)&&(!$('isotropic').checked||m.isotropic)&&m.tmin<=lo&&m.tmax>=hi&&(minS==null||(m.strength!=null&&m.strength>=minS))&&(maxD==null||m.density<=maxD)).map(m=>({...m,...score(m,w)}));
- const rank=eligible.slice().sort((a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name));const best=rank.find(m=>m.score!=null);
- $('eligible').textContent=eligible.length+' / '+materials.length;$('topName').textContent=best?best.name:'—';$('topName').title=best?best.name:'';$('topScore').textContent=best?fmt(best.score,1)+' / 100 match':lastWeight?'No complete score':'No active priorities';$('activeCount').textContent=w.filter(Boolean).length+' / '+criteria.length;
+ const rank=eligible.slice().sort((a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name));
  const sort=$('sort').value;view=rank.slice();if(sort==='density')view.sort((a,b)=>a.density-b.density);if(sort==='strength')view.sort((a,b)=>(b.strength??-1)-(a.strength??-1));if(sort==='stiffness')view.sort((a,b)=>b.stiffness-a.stiffness);if(sort==='cost')view.sort((a,b)=>a.cost-b.cost);
- $('resultSubtitle').textContent=eligible.length+' candidates · properties at '+currentTemp+' °C'+(lastWeight?'':' · all priorities excluded');
+ $('resultSubtitle').textContent=eligible.length+' matching materials · '+currentTemp+' °C'+(lastWeight?'':' · no active priorities');
  for(const id of [...selected])if(!eligible.some(m=>m.id===id))selected.delete(id);
- $('rows').innerHTML=view.length?view.map(m=>'<tr><td><input type="checkbox" class="selectmaterial" aria-label="Compare '+m.name+'" data-select="'+m.id+'" '+(selected.has(m.id)?'checked':'')+(selected.size>=3&&!selected.has(m.id)?' disabled':'')+'></td><td><button class="material-button" data-detail="'+m.id+'">'+m.name+'</button><div class="sub">'+m.form+'</div></td><td>'+(m.score==null?'<span class="muted" title="'+(m.missing.length?'Missing: '+m.missing.join(', '):'No active weights')+'">—</span>':'<div class="score"><div class="score-track"><span style="width:'+m.score+'%"></span></div>'+fmt(m.score)+'</div>')+'</td><td>'+fmt(m.density,2)+'</td><td>'+fmt(m.strength)+'</td><td>'+fmt(m.stiffness,1)+'</td><td class="cost" title="Illustrative cost tier '+m.cost+' of 5">'+'$'.repeat(m.cost)+'</td></tr>').join(''):'<tr><td colspan="7" class="empty">No materials meet all constraints. Try widening the range or relaxing a filter.</td></tr>';
+ $('rows').innerHTML=view.length?view.map(m=>'<tr><td><input type="checkbox" class="selectmaterial" aria-label="Compare '+m.name+'" data-select="'+m.id+'" '+(selected.has(m.id)?'checked':'')+(selected.size>=3&&!selected.has(m.id)?' disabled':'')+'></td><td><button class="material-button" data-detail="'+m.id+'">'+m.name+'</button><div class="sub">'+m.form+'</div></td><td>'+(m.score==null?'<span class="muted" title="'+(m.missing.length?'Missing: '+m.missing.join(', '):'No active weights')+'">—</span>':'<div class="score"><div class="score-track"><span style="width:'+m.score+'%"></span></div>'+fmt(m.score)+'</div>')+'</td><td>'+fmt(m.density,2)+'</td><td>'+fmt(m.strength)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">No materials meet all constraints. Try widening the range or relaxing a filter.</td></tr>';
  $('export').disabled=!eligible.length;renderCompare();drawPlot();$('chartTemp').textContent=currentTemp+' °C';}
-function renderCompare(){const ms=eligible.filter(m=>selected.has(m.id));$('clearCompare').disabled=!ms.length;$('compare').innerHTML=ms.length?'<div class="tablewrap"><table><thead><tr><th>Property</th>'+ms.map(m=>'<th class="compare-name">'+m.name+'</th>').join('')+'</tr></thead><tbody>'+[
+function renderCompare(){const ms=eligible.filter(m=>selected.has(m.id));$('comparisonPanel').hidden=!ms.length;$('clearCompare').disabled=!ms.length;$('compare').innerHTML=ms.length?'<div class="tablewrap"><table><thead><tr><th>Property</th>'+ms.map(m=>'<th class="compare-name">'+m.name+'</th>').join('')+'</tr></thead><tbody>'+[
  ['Weighted match',m=>m.score==null?'—':fmt(m.score,1)+' / 100'],['Density (g/cm³)',m=>fmt(m.density,2)],['Yield / proof (MPa)',m=>fmt(m.strength)],['Modulus (GPa)',m=>fmt(m.stiffness,1)],['Specific strength',m=>fmt(m.specificStrength,1)],['Specific stiffness',m=>fmt(m.specificStiffness,1)],['CTE (µm/m·K)',m=>fmt(m.cte,1)],['Demo fatigue rating',m=>m.fatigue+'/10'],['Demo cost tier',m=>'$'.repeat(m.cost)],['Example temperature screen',m=>m.tmin+' to '+m.tmax+' °C'],['Isotropy assumption',m=>m.isotropic?'Isotropic':'Anisotropic']].map(([l,f])=>'<tr><td>'+l+'</td>'+ms.map(m=>'<td>'+f(m)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="compare-empty">Select up to three candidates using the checkboxes in the ranking table.</div>'}
-function openDetail(id){const m=eligible.find(v=>v.id===id);if(!m)return;$('dialogName').textContent=m.name;$('dialogDescription').textContent=m.form+' · '+m.notes;$('dialogProps').innerHTML=[['Density',fmt(m.density,2)+' g/cm³'],['Yield / proof',m.strength==null?'Not comparable':fmt(m.strength)+' MPa'],['Modulus',fmt(m.stiffness,1)+' GPa'],['Temperature',currentTemp+' °C'],['CTE',fmt(m.cte,1)+' µm/m·K'],['Demo temperature screen',m.tmin+' to '+m.tmax+' °C'],['Cost tier','$'.repeat(m.cost)],['Isotropy',m.isotropic?'Assumed isotropic':'Anisotropic']].map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');const w=weights();$('dialogScores').innerHTML=criteria.filter((c,i)=>w[i]>0).map(c=>{const i=criteria.indexOf(c),n=normal(m[c.key],c);return '<div><span>'+c.label+' × '+w[i]+'</span><strong class="score-break">'+(n==null?'Missing':fmt(n*100)+' / 100')+'</strong></div>'}).join('')||'<p>No active priorities.</p>';$('details').showModal()}
+function openDetail(id){const m=eligible.find(v=>v.id===id);if(!m)return;$('dialogName').textContent=m.name;$('dialogDescription').textContent=m.form+' · '+m.notes;$('dialogProps').innerHTML=[['Density',fmt(m.density,2)+' g/cm³'],['Yield / proof',m.strength==null?'Not comparable':fmt(m.strength)+' MPa'],['Modulus',fmt(m.stiffness,1)+' GPa'],['Temperature',currentTemp+' °C'],['CTE',fmt(m.cte,1)+' µm/m·K'],['Demo temperature screen',m.tmin+' to '+m.tmax+' °C'],['Cost tier','$'.repeat(m.cost)],['Machinability (demo)',m.mach+'/10'],['Fatigue resistance (demo)',m.fatigue+'/10'],['Corrosion resistance (demo)',m.corrosion+'/10'],['Isotropy',m.isotropic?'Assumed isotropic':'Anisotropic']].map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');const w=weights();$('dialogScores').innerHTML=criteria.filter((c,i)=>w[i]>0).map(c=>{const i=criteria.indexOf(c),n=normal(m[c.key],c);return '<div><span>'+c.label+' × '+w[i]+'</span><strong class="score-break">'+(n==null?'Missing':fmt(n*100)+' / 100')+'</strong></div>'}).join('')||'<p>No active priorities.</p>';$('details').showModal()}
 function drawPlot(){const canvas=$('canvas'),container=$('plot');const W=container.clientWidth,H=container.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H)return;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const cs=getComputedStyle(document.documentElement),muted=cs.getPropertyValue('--muted').trim(),border=cs.getPropertyValue('--border').trim(),surface=cs.getPropertyValue('--surface').trim();const L=54,R=18,T=14,B=40,iw=W-L-R,ih=H-T-B;const x=d=>L+d/9*iw,y=d=>T+ih-d/900*ih;ctx.font='10px '+getComputedStyle(document.body).fontFamily;ctx.fillStyle=muted;ctx.strokeStyle=border;ctx.lineWidth=1;
  for(let n=0;n<=900;n+=150){let yy=y(n);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-R,yy);ctx.stroke();ctx.textAlign='right';ctx.fillText(n,L-7,yy+3)}
  for(let n=0;n<=8;n+=2){let xx=x(n);ctx.beginPath();ctx.moveTo(xx,T);ctx.lineTo(xx,H-B);ctx.stroke();ctx.textAlign='center';ctx.fillText(n,xx,H-B+15)}
@@ -146,7 +183,7 @@ function setPortfolioTheme(next){theme=next==='dark'?'dark':'light';document.doc
 try{theme=localStorage.getItem('portfolio-theme')==='dark'?'dark':'light'}catch(e){}
 $('theme').addEventListener('click',()=>setPortfolioTheme(theme==='light'?'dark':'light'));
 setPortfolioTheme(theme);
-new ResizeObserver(drawPlot).observe($('plot'));update();
+$('chartDetails').addEventListener('toggle',()=>{if($('chartDetails').open)drawPlot()});new ResizeObserver(drawPlot).observe($('plot'));update();
 </script>
 </body>
 </html>
