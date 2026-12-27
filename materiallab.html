@@ -38,6 +38,7 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
 .sl-label{font-size:13px;line-height:1.25;margin-bottom:7px}
 .sl-label small{display:block;font-weight:400;font-size:10px;color:var(--muted);margin-top:3px}
 .sl-label output{padding:3px 7px;background:transparent;border:1px solid var(--border);font-size:12px}
+.hardness-method{margin-top:8px}.hardness-method label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.hardness-method .control{font-size:12px;padding:6px 8px;width:100%}.filter-warning{display:block;font-size:10px;line-height:1.35;color:var(--muted);margin-top:4px}.partial-score{font-size:12px;line-height:1.35;white-space:nowrap}.partial-score small{display:block;font-size:10px;color:var(--muted)}.ranking-table th,.ranking-table td{min-width:76px}.ranking-table th:first-child,.ranking-table td:first-child{min-width:48px}.ranking-table th:nth-child(2),.ranking-table td:nth-child(2){min-width:148px}
 .simple-filters .field{margin-top:0}.simple-filters .checkbox:last-child{margin-bottom:0}
 .metal-filters{border:0;padding:0;margin:15px 0 0;min-inline-size:0}.metal-filters legend{font-size:12px;font-weight:600;margin-bottom:7px;padding:0}.metal-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.metal-options label{display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer}.metal-options input{accent-color:var(--accent);margin:0}.metal-filters .small{margin:6px 0 0;font-size:11px}
 .advanced-section summary{font-size:13px;gap:7px;flex-wrap:wrap}
@@ -99,7 +100,7 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
     <aside class="panel" aria-label="Material selection controls">
       <div class="section simple-priorities">
         <div class="heading"><h2>What matters most?</h2><button class="btn" id="reset">Reset</button></div>
-        <p class="small">Adjust each importance from 0 to 10. Zero ignores that property.</p>
+        <p class="small">0 ignores a property; 10 gives it maximum importance.</p>
         <div id="priorities"></div>
       </div>
       <div class="section simple-filters">
@@ -138,14 +139,14 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
     </aside>
     <div class="result">
       <section class="panel"><div class="result-header"><div><h2>Material rankings</h2><p id="resultSubtitle" aria-live="polite">Loading catalog…</p></div><div class="toolbar"><select id="sort" class="control" aria-label="Sort materials"><option value="score">Best match</option><option value="name">Name A–Z</option><option value="density">Lowest density</option><option value="strength">Highest yield</option><option value="tensile">Highest tensile</option><option value="stiffness">Highest modulus</option></select><button id="export" class="btn">Export CSV ↓</button></div></div>
-        <div class="search-wrap"><label for="query">Search</label><input class="control" id="query" type="search" placeholder="Grade, name or standard (e.g. 6061, 304, 1.4301)"><button class="btn" id="clearSearch" type="button">Clear</button></div>
-        <div class="tablewrap"><table class="ranking-table"><thead><tr><th>Compare</th><th>Material</th><th>Match</th><th>Density <span>g/cm³</span></th><th>Yield strength <span>MPa</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="search-wrap"><label for="query">Search all materials</label><input class="control" id="query" type="search" placeholder="Grade, name or standard (e.g. 6061, 304)"><button class="btn" id="clearSearch" type="button">Clear</button></div>
+        <div class="tablewrap"><table class="ranking-table"><thead><tr id="rankHead"><th>Compare</th><th>Material</th><th>Match</th></tr></thead><tbody id="rows"></tbody></table></div>
         <div class="table-footer"><span id="pageInfo">—</span><div class="pagination"><button id="prev" class="btn">Previous</button><button id="next" class="btn">Next</button></div></div>
-        <div class="data-note" id="dataNote">Scores require all weighted properties. Missing values remain visible but unranked unless a constraint requires a value. Click a material for details; select up to three to compare.</div>
+        <div class="data-note" id="dataNote">Only weighted properties appear in the ranking and comparison. Search includes materials outside the filters. Click any material for all reported properties.</div>
       </section>
       <section class="panel compare-panel" id="comparisonPanel" hidden><div class="heading"><h2>Compare materials</h2><button id="clearCompare" class="btn">Clear comparison</button></div><div id="compare"></div></section>
       <section class="panel chart-panel"><details id="chartDetails"><summary>Strength vs. density plot</summary><div class="heading"><p>Materials with both yield and density values.</p><span class="mono muted" id="chartTemp">Catalog data</span></div><div class="plot" id="plot"><canvas id="canvas" aria-label="Scatter plot of density and yield strength"></canvas><div class="plot-tip" id="tip"></div></div><div class="chart-key" id="chartKey"></div></details></section>
-      <section class="panel method"><details><summary>How rankings are calculated &amp; data limitations</summary><div id="methodText"><p>Metal type is a preliminary base-metal classification using catalog families. Nonmetals and uncategorized materials are shown when neither box is checked. The nickel-alloy family includes iron-base exceptions: <a href="https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-800h-800ht.pdf" target="_blank" rel="noopener noreferrer">INCOLOY 800, 800H and 800HT</a> and <a href="https://haynesintl.com/en/alloys/alloy-portfolio/alloy-nominal-compositions/" target="_blank" rel="noopener noreferrer">HAYNES 556</a>. Classification is not a magnetic-property test; verify chemistry for mixed alloys.</p><p>Data comes from MaterialRegistry, including its reported property units and sources. Search and filters apply to the loaded catalog, not just the visible page. Density is converted to g/cm³, strength to MPa, and modulus to GPa. Only explicitly matching property types and supported units are used; conflicting values are left missing.</p><p>Scores are weighted means using fixed scaling ranges (yield 0–1,800 MPa, density 0–22.6 g/cm³, tensile 0–2,500 MPa, modulus 0–450 GPa, and corresponding approximate ranges for specific properties). Values beyond the ranges are clipped. Scores are heuristics, not probabilities or safety factors. A record with any missing weighted property is unranked, and an unknown value fails an explicit constraint. No missing ratings or temperature adjustments are invented.</p><p>The catalog opens from a dated API snapshot; Refresh attempts direct API access and falls back to the snapshot. Records may lack primary-source citations, test conditions, heat treatment, or comparable test methods. Strength values are not design allowables. The temperature range records the intended operating minimum and maximum. Where a numerical melting point is reported, a maximum at or above it is flagged; the optional checkbox hides those records. This is not a service-temperature rating, and a missing melting point never implies suitability. The minimum temperature cannot be screened with the available data. No properties or scores are adjusted for temperature. Verify all critical properties against grade-specific authoritative documentation.</p><p><a class="source-link" href="https://www.materialregistry.com/docs/api" target="_blank" rel="noopener noreferrer">MaterialRegistry API documentation</a></p></div></details></section>
+      <section class="panel method"><details><summary>How rankings are calculated &amp; data limitations</summary><div id="methodText"><p>Metal type is a preliminary base-metal classification using catalog families. Nonmetals and uncategorized materials are shown when neither box is checked. The nickel-alloy family includes iron-base exceptions: <a href="https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-800h-800ht.pdf" target="_blank" rel="noopener noreferrer">INCOLOY 800, 800H and 800HT</a> and <a href="https://haynesintl.com/en/alloys/alloy-portfolio/alloy-nominal-compositions/" target="_blank" rel="noopener noreferrer">HAYNES 556</a>. Classification is not a magnetic-property test; verify chemistry for mixed alloys.</p><p>Data comes from MaterialRegistry, including its reported property units and sources. Filters control the ranked list. Search covers the entire loaded catalog, including filtered-out records, and labels any failed filters. Density is converted to g/cm³, strength to MPa, and modulus to GPa. Only explicitly matching property types and supported units are used; conflicting values are left missing.</p><p>Scores are weighted means using fixed scaling ranges (yield 0–1,800 MPa, density 0–22.6 g/cm³, tensile 0–2,500 MPa, modulus 0–450 GPa, and corresponding approximate ranges for specific properties). Values beyond the ranges are clipped. Scores are heuristics, not probabilities or safety factors. A record with missing weighted properties is unranked. Search and comparison can show a partial score from the available weighted properties, with coverage shown; partial scores are not full matches. An unknown value fails an explicit constraint. Hardness is scored only on the selected test scale; HB, HRC, HV and other scales are never treated as interchangeable. Elongation is scored from 0–700%; thermal conductivity from 0–450 W/(m·K). Hardness is scaled from zero to the selected scale reference (HB 700, HRC 70, HV 3000, HRB 100, Rockwell R/M 130, Shore A/00 100). No missing ratings or temperature adjustments are invented.</p><p>The catalog opens from a dated API snapshot; Refresh attempts direct API access and falls back to the snapshot. Records may lack primary-source citations, test conditions, heat treatment, or comparable test methods. Strength values are not design allowables. The temperature range records the intended operating minimum and maximum. Where a numerical melting point is reported, a maximum at or above it is flagged; the optional checkbox hides those records. This is not a service-temperature rating, and a missing melting point never implies suitability. The minimum temperature cannot be screened with the available data. No properties or scores are adjusted for temperature. Verify all critical properties against grade-specific authoritative documentation.</p><p><a class="source-link" href="https://www.materialregistry.com/docs/api" target="_blank" rel="noopener noreferrer">MaterialRegistry API documentation</a></p></div></details></section>
     </div>
   </div>
   <footer><span>MaterialLab · Preliminary material screening</span><a href="https://www.materialregistry.com/" target="_blank" rel="noopener noreferrer">MaterialRegistry</a></footer>
@@ -156,15 +157,19 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
 // One catalog backed by MaterialRegistry; no illustrative records.
 const API='https://api.materialregistry.com/api/v1/materials';
 const $=id=>document.getElementById(id), selected=new Set(), pageSize=25;
-const state={catalog:[],total:null,load:'idle',error:'',snapshotDate:null,page:0,eligible:[],view:[],weights:{},run:0};
+const state={catalog:[],total:null,load:'idle',error:'',snapshotDate:null,page:0,eligible:[],view:[],weights:{},hardnessScale:'HB',run:0};
 const criteria=[
- {key:'strength',label:'Yield strength',hint:'Prefer higher',range:[0,1800],dir:1,initial:7},
- {key:'density',label:'Density',hint:'Prefer lighter materials',range:[0,22.6],dir:-1,initial:8},
- {key:'tensile',label:'Tensile strength',hint:'Prefer higher',range:[0,2500],dir:1,initial:0},
- {key:'stiffness',label:'Stiffness',hint:'Prefer higher modulus',range:[0,450],dir:1,initial:0},
- {key:'specificStrength',label:'Specific strength',hint:'Yield strength ÷ density',range:[0,500],dir:1,initial:0},
- {key:'specificStiffness',label:'Specific stiffness',hint:'Modulus ÷ density',range:[0,200],dir:1,initial:0}
+ {key:'strength',label:'Yield strength',hint:'10 = higher yield strength',range:[0,1800],dir:1,initial:7},
+ {key:'density',label:'Density',hint:'10 = strongest preference for lower density',range:[0,22.6],dir:-1,initial:8},
+ {key:'tensile',label:'Tensile strength',hint:'10 = higher tensile strength',range:[0,2500],dir:1,initial:0},
+ {key:'stiffness',label:'Stiffness',hint:'10 = higher modulus',range:[0,450],dir:1,initial:0},
+ {key:'specificStrength',label:'Specific strength',hint:'10 = higher yield strength per density',range:[0,500],dir:1,initial:0},
+ {key:'specificStiffness',label:'Specific stiffness',hint:'10 = higher modulus per density',range:[0,200],dir:1,initial:0},
+ {key:'hardness',label:'Hardness',hint:'10 = higher hardness on the selected scale',range:[0,700],dir:1,initial:0},
+ {key:'elongation',label:'Elongation',hint:'10 = higher elongation at break',range:[0,700],dir:1,initial:0},
+ {key:'conductivity',label:'Thermal conductivity',hint:'10 = more heat conduction',range:[0,450],dir:1,initial:0}
 ];
+const hardnessScales={HB:{label:'Brinell (HB)',max:700},HRC:{label:'Rockwell C (HRC)',max:70},HV:{label:'Vickers (HV)',max:3000},HRB:{label:'Rockwell B (HRB)',max:100},'Rockwell R':{label:'Rockwell R',max:130},'Rockwell M':{label:'Rockwell M',max:130},'Shore A':{label:'Shore A',max:100},'Shore 00':{label:'Shore 00',max:100}};
 const fmt=(n,d=0)=>Number.isFinite(n)?n.toFixed(d):'—';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const str=v=>typeof v==='string'?v:'';
@@ -172,7 +177,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const titleCase=s=>str(s).replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const normalizeUnit=u=>str(u).trim().toLowerCase().replace(/\s+/g,'').replace(/³/g,'3').replace(/\^/g,'');
-const unitConversion={density:{'kg/m3':.001,'g/cm3':1,'g/ml':1},strength:{mpa:1,gpa:1000,kpa:.001,pa:1e-6,psi:.006894757,ksi:6.894757},stiffness:{gpa:1,mpa:.001,kpa:1e-6,pa:1e-9,psi:.000006894757,ksi:.006894757}};
+const unitConversion={elongation:{'%':1},conductivity:{'w/(m·k)':1,'w/m·k':1,'w/(m*k)':1,'w/m*k':1,'w/(mk)':1,'w/mk':1},density:{'kg/m3':.001,'g/cm3':1,'g/ml':1},strength:{mpa:1,gpa:1000,kpa:.001,pa:1e-6,psi:.006894757,ksi:6.894757},stiffness:{gpa:1,mpa:.001,kpa:1e-6,pa:1e-9,psi:.000006894757,ksi:.006894757}};
 function propertyValue(raw,types,kind){
   const vals=raw.filter(p=>types.includes(str(p?.propertyType).toLowerCase())).map(p=>{
     const factor=unitConversion[kind][normalizeUnit(p.unit)];
@@ -200,7 +205,12 @@ function convertRecord(r){
   const tags=Array.isArray(r.tags)?r.tags.filter(s=>typeof s==='string'):[];
   const category=str(r.category)||'uncategorized';
   const density=propertyValue(raw,['density'],'density'),strength=propertyValue(raw,['yield_strength','proof_strength','yield_point'],'strength'),tensile=propertyValue(raw,['tensile_strength','ultimate_tensile_strength'],'strength'),stiffness=propertyValue(raw,['youngs_modulus','young_modulus','young\'s_modulus','elastic_modulus','modulus_of_elasticity','young_s_modulus'],'stiffness');
-  return {id:str(r.id||r.slug),slug:str(r.slug),name:str(r.name),family:category,form:titleCase(category),density,strength,tensile,stiffness,meltingPoint:meltingPoint(raw),notes:str(r.description),standards,raw,search:[r.name,category,r.slug,...standards,...searchTerms,...tags].join(' ').toLowerCase(),specificStrength:finite(strength)&&finite(density)?strength/density:null,specificStiffness:finite(stiffness)&&finite(density)?stiffness/density:null};
+  const elongation=propertyValue(raw,['elongation','elongation_at_break'],'elongation'),conductivity=propertyValue(raw,['thermal_conductivity'],'conductivity'),hardnessByScale={};
+  for(const scale of Object.keys(hardnessScales)){
+    const values=raw.filter(p=>str(p.propertyType).toLowerCase()==='hardness'&&normalizeUnit(p.unit)===normalizeUnit(scale)&&finite(p.value)&&p.value>=0).map(p=>p.value);
+    if(values.length&&values.every(v=>Math.abs(v-values[0])<1e-8))hardnessByScale[scale]=values[0];
+  }
+  return {id:str(r.id||r.slug),slug:str(r.slug),name:str(r.name),family:category,form:titleCase(category),density,strength,tensile,stiffness,elongation,conductivity,hardnessByScale,meltingPoint:meltingPoint(raw),notes:str(r.description),standards,raw,search:[r.name,category,r.slug,...standards,...searchTerms,...tags].join(' ').toLowerCase(),specificStrength:finite(strength)&&finite(density)?strength/density:null,specificStiffness:finite(stiffness)&&finite(density)?stiffness/density:null};
 }
 // Metal screening is based on base metal, not magnetism or trace iron.
 // The upstream nickel-alloy category includes these documented iron-base exceptions.
@@ -217,13 +227,34 @@ function metalMatches(m){
   const f=$('ferrous').checked,n=$('nonferrous').checked;
   return (!f&&!n)||(f&&metalType(m)==='ferrous')||(n&&metalType(m)==='nonferrous');
 }
-function activeCriteria(){return criteria}
+function activeCriteria(){return criteria.map(c=>c.key==='hardness'?{...c,range:[0,hardnessScales[state.hardnessScale].max]}:c);}
+function weightedCriteria(){return activeCriteria().filter(c=>state.weights[c.key]>0);}
+function criterionValue(m,c){return c.key==='hardness'?m.hardnessByScale?.[state.hardnessScale]:m[c.key];}
+function criterionLabel(c){return c.key==='hardness'?'Hardness ('+state.hardnessScale+')':c.label;}
+const units={density:'g/cm³',strength:'MPa',tensile:'MPa',stiffness:'GPa',specificStrength:'MPa/(g/cm³)',specificStiffness:'GPa/(g/cm³)',elongation:'%',conductivity:'W/(m·K)'};
+function criterionUnit(c){return c.key==='hardness'?state.hardnessScale:units[c.key];}
 function normal(v,c){if(!finite(v))return null;const range=c.range;const x=clamp((v-range[0])/(range[1]-range[0]),0,1);return c.dir===1?x:1-x;}
-function score(m){let sum=0,total=0,missing=[];for(const c of activeCriteria()){const w=state.weights[c.key]||0;if(!w)continue;const n=normal(m[c.key],c);if(n===null){missing.push(c.label);continue}sum+=n*w;total+=w;}return {score:total>0&&missing.length===0?sum/total*100:null,missing};}
-function buildSliders(){$('priorities').replaceChildren();for(const c of activeCriteria()){const d=document.createElement('div');d.className='sl-row';d.innerHTML=`<label class="sl-label" for="w-${c.key}"><span>${esc(c.label)}${c.hint?` <small>${esc(c.hint)}</small>`:''}</span><output id="o-${c.key}">${state.weights[c.key]}</output></label><input type="range" class="sl-track" min="0" max="10" value="${state.weights[c.key]}" id="w-${c.key}" aria-label="${esc(c.label)} importance">`;$('priorities').append(d);$('w-'+c.key).addEventListener('input',e=>{state.weights[c.key]=Number(e.target.value);refresh();});}}
-function updateSliderDisplay(){for(const c of activeCriteria()){const val=state.weights[c.key];$('w-'+c.key).value=val;$('o-'+c.key).textContent=val;$('w-'+c.key).style.setProperty('--pct',val*10+'%');}}
+function score(m){
+  let sum=0,total=0,requested=0,missing=[];
+  for(const c of weightedCriteria()){const w=state.weights[c.key];requested+=w;const n=normal(criterionValue(m,c),c);if(n===null){missing.push(criterionLabel(c));continue}sum+=n*w;total+=w;}
+  return {score:requested>0&&missing.length===0?sum/total*100:null,partialScore:total>0&&missing.length>0?sum/total*100:null,coverage:requested?total/requested*100:null,missing};
+}
+function matchText(m){return m.score!==null?fmt(m.score,1)+'% match':m.partialScore!==null?fmt(m.partialScore,1)+'% partial match ('+fmt(m.coverage)+'% weight coverage)':m.missing.length?'Insufficient weighted data':'No active priorities';}
+function matchCell(m,searching){if(m.score!==null)return `<div class="score"><div class="score-track"><span style="width:${m.score}%"></span></div>${fmt(m.score,1)}%</div>`;if(searching&&m.partialScore!==null)return `<div class="partial-score" title="${esc('Missing: '+m.missing.join(', '))}">${fmt(m.partialScore,1)}% partial<small>${fmt(m.coverage)}% weight coverage</small></div>`;return `<span class="muted" title="${esc(m.missing.length?'Missing: '+m.missing.join(', '):'No active weights')}">—</span>`;}
+
+function buildSliders(){
+  $('priorities').replaceChildren();
+  for(const c of activeCriteria()){
+    const d=document.createElement('div');d.className='sl-row';
+    const method=c.key==='hardness'?`<div id="hardnessOptions" class="hardness-method" hidden><label for="hardnessScale">Hardness scale</label><select class="control" id="hardnessScale">${Object.entries(hardnessScales).map(([value,s])=>`<option value="${esc(value)}">${esc(s.label)}</option>`).join('')}</select></div>`:'';
+    d.innerHTML=`<label class="sl-label" for="w-${c.key}"><span>${esc(c.label)} <small>${esc(c.hint)}</small></span><output id="o-${c.key}">${state.weights[c.key]}</output></label><input type="range" class="sl-track" min="0" max="10" value="${state.weights[c.key]}" id="w-${c.key}" aria-label="${esc(c.label)} importance">${method}`;
+    $('priorities').append(d);$('w-'+c.key).addEventListener('input',e=>{state.weights[c.key]=Number(e.target.value);refresh();});
+  }
+  $('hardnessScale').value=state.hardnessScale;$('hardnessScale').addEventListener('input',()=>{if(Object.hasOwn(hardnessScales,$('hardnessScale').value))state.hardnessScale=$('hardnessScale').value;refresh();});
+}
+function updateSliderDisplay(){for(const c of activeCriteria()){const val=state.weights[c.key];$('w-'+c.key).value=val;$('o-'+c.key).textContent=val;$('w-'+c.key).style.setProperty('--pct',val*10+'%');}$('hardnessOptions').hidden=state.weights.hardness===0;}
 function syncCategories(){const before=$('family').value;const list=[...new Set(state.catalog.map(m=>m.family))].sort((a,b)=>a.localeCompare(b));$('family').replaceChildren(new Option('All materials','all'),...list.map(f=>new Option(titleCase(f),f)));$('family').value=list.includes(before)?before:'all';}
-function resetControls(){state.weights=Object.fromEntries(activeCriteria().map(c=>[c.key,c.initial]));selected.clear();state.page=0;$('query').value='';$('family').value='all';$('ferrous').checked=false;$('nonferrous').checked=false;$('minStrength').value='';$('maxDensity').value='';$('sort').value='score';$('tempMin').value=-20;$('tempMax').value=80;$('excludeMelt').checked=false;buildSliders();}
+function resetControls(){state.hardnessScale='HB';state.weights=Object.fromEntries(activeCriteria().map(c=>[c.key,c.initial]));selected.clear();state.page=0;$('query').value='';$('family').value='all';$('ferrous').checked=false;$('nonferrous').checked=false;$('minStrength').value='';$('maxDensity').value='';$('sort').value='score';$('tempMin').value=-20;$('tempMax').value=80;$('excludeMelt').checked=false;buildSliders();}
 async function fetchPage(offset,limit,signal){const url=new URL(API);url.searchParams.set('limit',limit);url.searchParams.set('offset',offset);const r=await fetch(url,{signal,credentials:'omit',headers:{Accept:'application/json'},referrerPolicy:'no-referrer'});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(data?.success!==true||!Array.isArray(data?.data?.materials)||!Number.isInteger(data.data.total)||data.data.total<0)throw Error('Unexpected API response');return data.data;}
 let requestController;
 async function loadSnapshot(signal){
@@ -278,26 +309,54 @@ function updateTemperatureDisplay(){
   const fill=$('tempFill');fill.style.left=((lo-TEMP_MIN)/span*100)+'%';
   fill.style.width=((hi-lo)/span*100)+'%';
 }
-function refresh(resetPage=true){if(resetPage)state.page=0;sourceStatus();updateSliderDisplay();updateTemperatureDisplay();const query=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean),family=$('family').value;const minS=$('minStrength').value===''?null:Number($('minStrength').value),maxD=$('maxDensity').value===''?null:Number($('maxDensity').value);let input=state.catalog;
-  const candidates=input.filter(m=>{const hay=m.search||[m.name,m.form,m.family].join(' ').toLowerCase();return (family==='all'||family===m.family)&&metalMatches(m)&&query.every(s=>hay.includes(s))&&(minS==null||(finite(m.strength)&&m.strength>=minS))&&(maxD==null||(finite(m.density)&&m.density<=maxD));});
-  const hi=Number($('tempMax').value),conflicts=candidates.filter(m=>tempConflict(m,hi)).length,
-        missing=candidates.filter(m=>!finite(m.meltingPoint)).length,exclude=$('excludeMelt').checked;
-  $('tempStatus').textContent=state.load==='loading'&&!candidates.length?'Loading temperature data…':
-    conflicts+' reported conflict'+(conflicts===1?'':'s')+(exclude?' hidden':' flagged')+' · '+missing+' without a melting point';
-  state.eligible=candidates.filter(m=>!exclude||!tempConflict(m,hi)).map(m=>({...m,...score(m)}));
-  const rank=(a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name);state.view=state.eligible.slice();const sort=$('sort').value;const cmp=(key,dir)=>(a,b)=>{const av=a[key],bv=b[key];if(!finite(av)&&!finite(bv))return rank(a,b);if(!finite(av))return 1;if(!finite(bv))return -1;return dir*(av-bv)||rank(a,b);};state.view.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='score'?rank:cmp(sort,sort==='density'?1:-1));
-  // Keep comparisons across search filters and pages; clear on reset or catalog reload.
-  $('resultSubtitle').textContent=`${state.eligible.length.toLocaleString()} matching · ${state.eligible.filter(m=>m.score!==null).length.toLocaleString()} ranked`+(state.load==='loading'?' · loading':'');$('chartTemp').textContent='Catalog values';
-  renderRows();renderCompare();drawPlot();$('export').disabled=!state.view.length;}
+function filterReasons(m,includeTemperature=true){
+  const reasons=[],family=$('family').value,minS=$('minStrength').value===''?null:Number($('minStrength').value),maxD=$('maxDensity').value===''?null:Number($('maxDensity').value);
+  if(family!=='all'&&family!==m.family)reasons.push('category');
+  if(!metalMatches(m))reasons.push('metal type');
+  if(minS!==null&&(!finite(m.strength)||m.strength<minS))reasons.push('minimum yield');
+  if(maxD!==null&&(!finite(m.density)||m.density>maxD))reasons.push('maximum density');
+  if(includeTemperature&&$('excludeMelt').checked&&tempConflict(m))reasons.push('melting point');
+  return reasons;
+}
+function refresh(resetPage=true){
+  if(resetPage)state.page=0;sourceStatus();updateSliderDisplay();updateTemperatureDisplay();
+  const query=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean),searching=query.length>0;
+  const candidates=state.catalog.filter(m=>filterReasons(m,false).length===0);
+  const hi=Number($('tempMax').value),conflicts=candidates.filter(m=>tempConflict(m,hi)).length,missing=candidates.filter(m=>!finite(m.meltingPoint)).length,exclude=$('excludeMelt').checked;
+  $('tempStatus').textContent=state.load==='loading'&&!candidates.length?'Loading temperature data…':conflicts+' reported conflict'+(conflicts===1?'':'s')+(exclude?' hidden from rankings':' flagged')+' · '+missing+' without a melting point';
+  state.eligible=candidates.filter(m=>!exclude||!tempConflict(m,hi)).map(m=>({...m,...score(m),filterFailures:[]}));
+  state.view=searching?state.catalog.filter(m=>query.every(s=>m.search.includes(s))).map(m=>({...m,...score(m),filterFailures:filterReasons(m)})):state.eligible.slice();
+  const rank=(a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name),sort=$('sort').value;
+  const cmp=(key,dir)=>(a,b)=>{const av=a[key],bv=b[key];if(!finite(av)&&!finite(bv))return rank(a,b);if(!finite(av))return 1;if(!finite(bv))return -1;return dir*(av-bv)||rank(a,b);};
+  state.view.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='score'?rank:cmp(sort,sort==='density'?1:-1));
+  const ranked=state.view.filter(m=>m.score!==null&&!m.filterFailures.length).length;
+  const outside=state.view.filter(m=>m.filterFailures.length).length;
+  $('resultSubtitle').textContent=searching?`${state.view.length} found · ${state.view.filter(m=>m.score!==null).length} full scores${outside?' · '+outside+' outside filters':''}`:`${state.view.length.toLocaleString()} matching · ${ranked.toLocaleString()} ranked`;
+  if(state.load==='loading')$('resultSubtitle').textContent+=' · loading';
+  $('chartTemp').textContent='Catalog values';renderRows();renderCompare();drawPlot();$('export').disabled=!state.view.length;
+}
 function displayPage(){return state.view.slice(state.page*pageSize,(state.page+1)*pageSize);}
-function renderRows(){const count=state.view.length,lastPage=Math.max(0,Math.ceil(count/pageSize)-1);state.page=clamp(state.page,0,lastPage);const rows=displayPage();$('rows').innerHTML=rows.length?rows.map(m=>`<tr><td><input type="checkbox" class="selectmaterial" aria-label="Compare ${esc(m.name)}" data-select="${esc(m.id)}" ${selected.has(m.id)?'checked':''}${selected.size>=3&&!selected.has(m.id)?' disabled':''}></td><td><button class="material-button" data-detail="${esc(m.id)}">${esc(m.name)}</button><div class="sub">${esc(m.form)}</div>${tempConflict(m)?'<span class="temp-conflict">Melting-point conflict</span>':''}</td><td>${m.score===null?`<span class="muted" title="${esc(m.missing.length?'Missing: '+m.missing.join(', '):'No active weights')}">—</span>`:`<div class="score"><div class="score-track"><span style="width:${m.score}%"></span></div>${fmt(m.score)}</div>`}</td><td>${fmt(m.density,2)}</td><td>${fmt(m.strength)}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${state.load==='loading'?'Loading material records…':state.load==='error'?'Unable to reach MaterialRegistry. <button type="button" class="btn" id="retryInline">Retry</button>.':'No materials meet these filters. Try clearing the search or relaxing a constraint.'}</td></tr>`;const retry=$('retryInline');if(retry)retry.addEventListener('click',()=>loadCatalog(false));$('pageInfo').textContent=count?`${state.page*pageSize+1}–${Math.min((state.page+1)*pageSize,count)} of ${count.toLocaleString()}`:'0 results';$('prev').disabled=state.page===0;$('next').disabled=state.page>=lastPage;}
-function getMaterial(id){const m=state.catalog.find(v=>v.id===id);return m?{...m,...score(m)}:null;}
-const propsLive=[['Density (g/cm³)','density',2],['Yield strength (MPa)','strength',1],['Tensile strength (MPa)','tensile',1],['Modulus (GPa)','stiffness',1],['Specific strength (MPa / (g/cm³))','specificStrength',1],['Specific stiffness (GPa / (g/cm³))','specificStiffness',1]];
-function compareRows(){return [['Match',m=>m.score===null?'—':fmt(m.score,1)+' / 100'],...propsLive.map(([name,key,d])=>[name,m=>fmt(m[key],d)]),['Reported melting point (°C)',m=>fmt(m.meltingPoint,1)],['Temperature check',temperatureText]];}
+function renderRows(){
+  const count=state.view.length,lastPage=Math.max(0,Math.ceil(count/pageSize)-1),cols=weightedCriteria(),searching=!!$('query').value.trim();
+  $('rankHead').innerHTML='<th>Compare</th><th>Material</th><th>Match</th>'+cols.map(c=>`<th>${esc(c.label)} <span>${esc(criterionUnit(c))}</span></th>`).join('');
+  state.page=clamp(state.page,0,lastPage);const rows=displayPage();
+  $('rows').innerHTML=rows.length?rows.map(m=>`<tr><td><input type="checkbox" class="selectmaterial" aria-label="Compare ${esc(m.name)}" data-select="${esc(m.id)}" ${selected.has(m.id)?'checked':''}${selected.size>=3&&!selected.has(m.id)?' disabled':''}></td><td><button class="material-button" data-detail="${esc(m.id)}">${esc(m.name)}</button><div class="sub">${esc(m.form)}</div>${m.filterFailures.length?`<span class="filter-warning">Outside filters: ${esc(m.filterFailures.join(', '))}</span>`:''}${tempConflict(m)?'<span class="temp-conflict">Melting-point conflict</span>':''}</td><td>${matchCell(m,searching)}</td>${cols.map(c=>`<td>${fmt(criterionValue(m,c),c.key==='density'?2:1)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${3+cols.length}" class="empty">${state.load==='loading'?'Loading material records…':state.load==='error'?'Unable to reach MaterialRegistry. <button type="button" class="btn" id="retryInline">Retry</button>.':searching?'No catalog materials match that search.':'No materials meet these filters. Try relaxing a constraint.'}</td></tr>`;
+  const retry=$('retryInline');if(retry)retry.addEventListener('click',()=>loadCatalog(false));$('pageInfo').textContent=count?`${state.page*pageSize+1}–${Math.min((state.page+1)*pageSize,count)} of ${count.toLocaleString()}`:'0 results';$('prev').disabled=state.page===0;$('next').disabled=state.page>=lastPage;
+}
+function getMaterial(id){const m=state.catalog.find(v=>v.id===id);return m?{...m,...score(m),filterFailures:filterReasons(m)}:null;}
+function propertyRows(criteriaList){return criteriaList.map(c=>[c.label+' ('+criterionUnit(c)+')',m=>fmt(criterionValue(m,c),c.key==='density'?2:1)]);}
+function hardnessText(m){return Object.entries(m.hardnessByScale||{}).map(([unit,val])=>fmt(val,1)+' '+unit).join('; ')||'—';}
+function filterText(m){return m.filterFailures.length?'Outside filters: '+m.filterFailures.join(', '):'Meets selected filters';}
+function detailRows(){return [...propertyRows(activeCriteria().filter(c=>c.key!=='hardness')),['Reported hardness',hardnessText],['Reported melting point (°C)',m=>fmt(m.meltingPoint,1)],['Temperature check',temperatureText],['Filter status',filterText]];}
+function compareRows(){return [['Match',matchText],...propertyRows(weightedCriteria()),['Filter status',filterText]];}
 function renderCompare(){const ms=[...selected].map(getMaterial).filter(Boolean);$('comparisonPanel').hidden=!ms.length;$('compare').innerHTML=ms.length?'<div class="tablewrap"><table><thead><tr><th>Property</th>'+ms.map(m=>`<th class="compare-name"><button class="material-button" data-compare-detail="${esc(m.id)}">${esc(m.name)}</button></th>`).join('')+'</tr></thead><tbody>'+compareRows().map(([label,f])=>'<tr><td>'+esc(label)+'</td>'+ms.map(m=>'<td>'+esc(f(m))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';}
-function openDetail(id){const m=getMaterial(id);if(!m)return;$('dialogSource').textContent='MaterialRegistry record';$('dialogName').textContent=m.name;$('dialogDescription').textContent=m.notes||m.form;$('dialogStandard').textContent=m.standards.length?'Standards: '+m.standards.join(' · '):'No standards supplied';$('dialogProps').innerHTML=compareRows().filter(([l])=>l!=='Match').map(([label,f])=>`<div><span>${esc(label)}</span><strong>${esc(f(m))}</strong></div>`).join('');$('dialogScores').innerHTML=activeCriteria().filter(c=>state.weights[c.key]>0).map(c=>{const n=normal(m[c.key],c);return `<div><span>${esc(c.label)} × ${state.weights[c.key]}</span><strong class="score-break">${n===null?'Missing':fmt(n*100)+' / 100'}</strong></div>`;}).join('')||'<p>No active priorities.</p>';$('rawTable').innerHTML=m.raw.length?'<table><thead><tr><th>Property</th><th>Value</th><th>Source</th></tr></thead><tbody>'+m.raw.map(p=>`<tr><td>${esc(titleCase(p.propertyType)||'Unknown')}</td><td>${esc(finite(p.value)||typeof p.value==='string'?p.value:'—')} ${esc(str(p.unit))}</td><td>${esc(str(p.source)||'Not supplied')}</td></tr>`).join('')+'</tbody></table>':'<p>No properties supplied.</p>';$('recordLink').hidden=!m.slug;if(m.slug)$('recordLink').href=API+'/'+encodeURIComponent(m.slug);$('dialogWarning').textContent='API values may lack source citations and material test conditions. Verify these against grade-specific sources before engineering use.';if(!$('details').open)$('details').showModal();}
+function openDetail(id){const m=getMaterial(id);if(!m)return;$('dialogSource').textContent='MaterialRegistry record';$('dialogName').textContent=m.name;$('dialogDescription').textContent=m.notes||m.form;$('dialogStandard').textContent=m.standards.length?'Standards: '+m.standards.join(' · '):'No standards supplied';$('dialogProps').innerHTML=detailRows().map(([label,f])=>`<div><span>${esc(label)}</span><strong>${esc(f(m))}</strong></div>`).join('');$('dialogScores').innerHTML=activeCriteria().filter(c=>state.weights[c.key]>0).map(c=>{const n=normal(criterionValue(m,c),c);return `<div><span>${esc(criterionLabel(c))} × ${state.weights[c.key]}</span><strong class="score-break">${n===null?'Missing':fmt(n*100)+' / 100'}</strong></div>`;}).join('')||'<p>No active priorities.</p>';$('rawTable').innerHTML=m.raw.length?'<table><thead><tr><th>Property</th><th>Value</th><th>Source</th></tr></thead><tbody>'+m.raw.map(p=>`<tr><td>${esc(titleCase(p.propertyType)||'Unknown')}</td><td>${esc(finite(p.value)||typeof p.value==='string'?p.value:'—')} ${esc(str(p.unit))}</td><td>${esc(str(p.source)||'Not supplied')}</td></tr>`).join('')+'</tbody></table>':'<p>No properties supplied.</p>';$('recordLink').hidden=!m.slug;if(m.slug)$('recordLink').href=API+'/'+encodeURIComponent(m.slug);$('dialogWarning').textContent='API values may lack source citations and material test conditions. Verify these against grade-specific sources before engineering use.';if(!$('details').open)$('details').showModal();}
 function csvCell(v){let x=String(v??'');if(/^[\s]*[=+@\-]/.test(x)&&typeof v!=='number')x="'"+x;return '"'+x.replace(/"/g,'""')+'"';}
-function csv(){const cols=['material','category','metal_type','score','density_g_cm3','yield_strength_MPa','tensile_strength_MPa','modulus_GPa','missing_weighted_properties','operating_min_C','operating_max_C','reported_melting_point_C','melting_point_check','data_source','record_url','data_status'];const lines=[cols,...state.view.map(m=>[m.name,m.form,metalType(m),m.score??'',m.density??'',m.strength??'',m.tensile??'',m.stiffness??'',m.missing.join('; '),...tempRange(),m.meltingPoint??'',temperatureText(m),'MaterialRegistry',m.slug?API+'/'+encodeURIComponent(m.slug):'','API - VERIFY SOURCE AND CONDITIONS'])].map(row=>row.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([lines],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='materiallab-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function csv(){
+  const active=weightedCriteria();
+  const cols=['material','category','metal_type','match_percent','partial_match_percent','weighted_coverage_percent','filter_status',...active.map(c=>c.key+' ('+criterionUnit(c)+')'),'missing_weighted_properties','operating_min_C','operating_max_C','reported_melting_point_C','melting_point_check','data_source','record_url','data_status'];
+  const lines=[cols,...state.view.map(m=>[m.name,m.form,metalType(m),m.score??'',m.partialScore??'',m.coverage??'',filterText(m),...active.map(c=>criterionValue(m,c)??''),m.missing.join('; '),...tempRange(),m.meltingPoint??'',temperatureText(m),'MaterialRegistry',m.slug?API+'/'+encodeURIComponent(m.slug):'','API - VERIFY SOURCE AND CONDITIONS'])].map(row=>row.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([lines],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='materiallab-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 let points=[],plotSize={w:0,h:0};
 const palette=['#376b60','#5c8b9c','#af8454','#9580a7','#61726d','#bd9858','#85797c','#277f93'];
 function color(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return palette[h%palette.length];}
