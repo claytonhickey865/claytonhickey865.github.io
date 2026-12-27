@@ -414,6 +414,30 @@ nav a.active {
 
 .hero h1 span { display: block; }
 
+/* Bespoke ink lettering, rather than a font. The transparent artwork
+   is displayed in a responsive window to remove its generous padding. */
+.hero h1 .hero-handletter {
+    position: relative;
+    width: min(100%, 5.55em);
+    aspect-ratio: 4.9;
+    overflow: hidden;
+    margin-top: .015em;
+    margin-bottom: .05em;
+}
+
+.hero-handletter img {
+    position: absolute;
+    width: 106%;
+    max-width: none;
+    height: auto;
+    left: -3.4%;
+    top: -37%;
+}
+
+html[data-theme="dark"] .hero-handletter img {
+    filter: invert(1);
+}
+
 .outline {
     color: transparent;
     -webkit-text-stroke: 1.2px var(--text);
@@ -1501,6 +1525,7 @@ footer {
                 <a href="#home">Index</a>
                 <a href="#resume">Résumé</a>
                 <a href="#projects">Projects</a>
+                <a href="materiallab.html">MaterialLab</a>
                 <a href="#resources">Resources</a>
                 <a href="#photography">Photography</a>
                 <a href="#instruments">Writing Instruments</a>
@@ -1535,7 +1560,7 @@ footer {
             <h1>
                 <span>Design.</span>
                 <span>Build.</span>
-                <span class="outline">Understand.</span>
+                <span class="hero-handletter"><img src="images/understand-handlettered.png" alt="Understand." width="2172" height="724" fetchpriority="high"></span>
             </h1>
 
             <p class="lede">
@@ -1644,6 +1669,14 @@ footer {
             </div>
             <h3>Projects.</h3>
             <p>Personal builds, experiments and ongoing development.</p>
+        </a>
+
+        <a class="index-link" href="materiallab.html">
+            <div class="meta mono muted">
+                <span>Engineering tools</span><span>↗</span>
+            </div>
+            <h3>MaterialLab.</h3>
+            <p>Explore the interactive material selection prototype and compare trade-offs.</p>
         </a>
 
     </div>
@@ -2015,6 +2048,7 @@ const projects = [
         title: "Conversational C-3PO",
         category: "Embedded systems / AI",
         status: "active",
+        stage: "Breadboard prototype",
         image: "images/c3po.png",
 
         description:
@@ -2045,13 +2079,17 @@ const projects = [
             {
                 title: "Proposed architecture",
                 text: "Raspberry Pi 3B with local language model inference and a speech interface."
+            },
+            {
+                title: "Electronics received and assembled",
+                text: "All ordered components have been received. Soldering is complete and the electronics are assembled on a breadboard. Initial eye LEDs have been successfully tested; build photographs will be added."
             }
         ],
 
         photos: [],
 
         next:
-            "Evaluate compatible language models, memory requirements, inference performance and audio integration."
+            "Continue testing the breadboard prototype, integrate the microphone and speaker with the local speech pipeline, and evaluate packaging within the printed head."
     },
 
     {
@@ -2089,9 +2127,9 @@ const projects = [
         "title": "Planeprint Big Bobber",
         "category": "RC aircraft / Additive manufacturing",
         "status": "active",
-        "stage": "Awaiting assembly",
+        "stage": "Final printing / assembly",
         "image": "",
-        "description": "A second 3D-printed radio-controlled aircraft build, based on the Planeprint Big Bobber design. The components are printed but have not yet been assembled.",
+        "description": "A second 3D-printed radio-controlled aircraft build, based on the Planeprint Big Bobber design. Several TPU parts have been printed and all required parts and components have been ordered and received. Final printing and assembly are next.",
         "tags": [
             "RC Aircraft",
             "3D Printing",
@@ -2106,12 +2144,12 @@ const projects = [
         ],
         "log": [
             {
-                "title": "Printing complete",
-                "text": "The aircraft components have been printed. Assembly and electronics integration remain pending."
+                "title": "Parts and hardware ready",
+                "text": "Several flexible TPU parts have been printed, and all ordered parts and components have been received. The remaining printing and final assembly are pending."
             }
         ],
         "photos": [],
-        "next": "Begin airframe assembly, choose and integrate flight electronics, and carry out preflight checks."
+        "next": "Finish printing the remaining parts, assemble the airframe, install the received components, and perform ground checks before flight."
     },
 
     {
@@ -2219,6 +2257,82 @@ const projects = [
         ],
         "photos": [],
         "next": "Improve photorealism with detailed shelf geometry, realistic materials, baked lighting and permissioned box photography; expand the year-by-year inventory."
+    },
+
+    {
+        "id": "007",
+        "title": "ChassisLab",
+        "category": "Vehicle dynamics / Engineering software",
+        "status": "planned",
+        "stage": "Concept development",
+        "image": "",
+        "description": "A planned open-source, browser-based suspension and vehicle dynamics workbench inspired by Race Car Vehicle Dynamics and OptimumG technical papers.",
+        "tags": [
+            "Suspension Kinematics",
+            "Vehicle Dynamics",
+            "Formula SAE",
+            "Engineering Software"
+        ],
+        "objective": "Develop a transparent engineering tool for exploring suspension geometry and chassis setup, including adjustable hardpoints, live kinematic plots, roll stiffness and lateral load-transfer analysis.",
+        "constraints": [
+            "Validate numerical results against published references and analytical examples before treating the software as an engineering design tool.",
+            "Distinguish 2D kinematics, 3D geometry, elastic and geometric load transfer, and tire-dependent vehicle balance.",
+            "Keep equations, conventions, units and assumptions visible; avoid claiming that a simplified model predicts real vehicle behavior without validation."
+        ],
+        "architecture": [
+            "SUSPENSION HARDPOINTS",
+            "KINEMATICS & VEHICLE MODEL",
+            "LIVE PLOTS / COMPARISON"
+        ],
+        "log": [
+            {
+                "title": "Concept and scope",
+                "text": "Explored a rudimentary front-view double-wishbone kinematics model and a separate roll-stiffness calculator. The intended application is a standalone, validated workbench; implementation and verification remain ahead."
+            }
+        ],
+        "photos": [],
+        "next": "Build a 2D hardpoint solver and benchmark camber and roll-center calculations, then expand to three-dimensional kinematics and vehicle dynamics."
+    },
+
+    {
+        "id": "008",
+        "title": "MaterialLab",
+        "category": "Materials / Engineering software",
+        "status": "active",
+        "stage": "Interactive prototype",
+        "image": "",
+        "description": "An interactive engineering material selection tool. Set hard constraints and property priorities to compare candidate materials, including weight, strength, cost, machinability, and thermal considerations.",
+        "tags": [
+            "Material Selection",
+            "Engineering Design",
+            "Decision Analysis",
+            "Data Visualization"
+        ],
+        "url": "materiallab.html",
+        "linkLabel": "Open MaterialLab ↗",
+        "objective": "Help engineers screen candidate materials against explicit requirements, with user-controlled importance weights, comparisons, property plots and traceable data.",
+        "constraints": [
+            "A zero importance weight excludes a property from scoring. Hard constraints are applied before material ranking.",
+            "Distinct grades, conditions, temperatures and test methods require separate, sourced records. Unknown properties must not be silently invented or presented as verified data.",
+            "The current prototype uses an illustrative dataset and fictional temperature trends. It is not a validated database or suitable for engineering design decisions."
+        ],
+        "architecture": [
+            "DESIGN REQUIREMENTS",
+            "WEIGHTED MATERIAL SCREEN",
+            "COMPARE / EXPORT"
+        ],
+        "log": [
+            {
+                "title": "Working interface",
+                "text": "An interactive prototype is available with a demonstration dataset, property weights, advanced criteria, temperature range, material comparison, plot, CSV export and dark mode."
+            },
+            {
+                "title": "Data-source investigation",
+                "text": "A verified, appropriately licensed materials-property API is planned. MaterialRegistry is a candidate; source provenance, coverage, permissions, and temperature-dependent data availability must be checked before connecting it."
+            }
+        ],
+        "photos": [],
+        "next": "Evaluate authorized materials-property API coverage, implement a traceable data adapter and replace the demonstration values with source-verified data."
     }
 
 ];
@@ -2398,6 +2512,33 @@ const skills = [
 ========================================== */
 
 const resources = [
+
+    {
+        "title": "Race Car Vehicle Dynamics (RCVD)",
+        "category": "books",
+        "author": "William F. Milliken & Douglas L. Milliken",
+        "subject": "Vehicle dynamics",
+        "description": "Reference for race car dynamics, tires, suspension geometry, wheel loads, steering, spring rates, and damping.",
+        "url": "https://www.millikenresearch.com/rcvd.html"
+    },
+
+    {
+        "title": "OptimumG Technical Papers",
+        "category": "websites",
+        "author": "OptimumG",
+        "subject": "Vehicle dynamics / Motorsport engineering",
+        "description": "Technical articles on suspension design, vehicle performance, roll centers, springs, anti-roll bars, dampers, and chassis setup.",
+        "url": "https://optimumg.com/technical-papers/"
+    },
+
+    {
+        "title": "Every Tool's a Hammer: Life Is What You Make It",
+        "category": "books",
+        "author": "Adam Savage",
+        "subject": "Making / Creative problem solving",
+        "description": "Reflections on building, problem solving, creativity and the process of making things.",
+        "url": "https://www.simonandschuster.com/books/Every-Tools-a-Hammer/Adam-Savage/9781982113483"
+    },
 
     {
         title: "Machinery's Handbook",
@@ -3937,6 +4078,8 @@ function showProject(index) {
         <h3>Overview</h3>
         <p>${esc(project.description)}</p>
 
+        ${project.url ? `<div class="actions"><a class="btn primary" href="${esc(project.url)}">${esc(project.linkLabel || "Open project ↗")}</a></div>` : ""}
+
         <h3>Design objective</h3>
         <p>${esc(project.objective)}</p>
 
@@ -3957,7 +4100,7 @@ function showProject(index) {
             </div>
         `).join("")}
 
-        ${(project.photos?.length || project.id === "001") ? `<h3>Additional photographs</h3>${detailGallery(project)}` : ""}
+        ${(project.photos?.length || project.id === "001") ? `<h3>Additional photographs</h3>${detailGallery(project)}${!project.photos?.length ? '<p class="note">Build photographs to be added.</p>' : ""}` : ""}
 
         <h3>Next iteration</h3>
         <p>${esc(project.next || "To be determined.")}</p>
