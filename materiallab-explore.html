@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
 <div class="sourcebar"><span id="sourceStatus" role="status" aria-live="polite">Loading MaterialRegistry…</span><button id="reload" type="button">Refresh</button></div>
 <section class="workspace">
 <div class="panel">
-<div class="panel-head"><div><h2 id="chartTitle">Yield strength vs. density</h2><p class="sub" id="chartStatus">Loading chart…</p></div></div>
+<div class="panel-head"><div><h2 id="chartTitle">Yield strength vs. density</h2><p class="sub" id="chartStatus">Loading chart…</p></div><button id="swapAxes" type="button" title="Swap horizontal and vertical properties and scales"><span aria-hidden="true">⇄</span> Swap axes</button></div>
 <div class="axis-controls">
 <div class="field"><label for="xProp">Horizontal axis</label><select id="xProp"></select></div>
 <div class="field"><label for="xScale">X scale</label><select id="xScale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></div>
@@ -161,6 +161,15 @@ function currentBrushMatch(m){const b=state.brush;return !b||(m[state.x]>=b.x0&&
 function visible(m){return state.families.has(m.f)}
 function titleCase(str){return str[0].toUpperCase()+str.slice(1)}
 function setAxes(x,y){if(!props[x]||!props[y])return;state.x=x;state.y=y;state.brush=null;state.drag=null;updateAxisOptions();render()}
+function swapAxes(){
+ [state.x,state.y]=[state.y,state.x];
+ [state.xs,state.ys]=[state.ys,state.xs];
+ const b=state.brush;
+ if(b)state.brush={x0:b.y0,x1:b.y1,y0:b.x0,y1:b.x1};
+ state.drag=null;
+ $('xScale').value=state.xs;$('yScale').value=state.ys;
+ hideTooltip();updateAxisOptions();render();
+}
 function setMode(mode){state.mode=mode;$('pointMode').setAttribute('aria-pressed',String(mode==='point'));$('brushMode').setAttribute('aria-pressed',String(mode==='brush'));$('chart').classList.toggle('brush',mode==='brush');hideTooltip();render()}
 function getDomain(vals,scale){
  if(!vals.length)return scale==='log'?{lo:0,hi:1,scale}:{lo:0,hi:1,scale,step:.2};
@@ -266,6 +275,7 @@ function updateAxisOptions(){
  $('xProp').value=state.x;$('yProp').value=state.y;
 }
 function setup(){
+ $('swapAxes').addEventListener('click',swapAxes);
  updateAxisOptions();
  for(const id of ['xProp','yProp'])$(id).addEventListener('change',()=>setAxes($('xProp').value,$('yProp').value));
  $('xProp').value=state.x;$('yProp').value=state.y;
