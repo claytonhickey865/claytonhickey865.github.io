@@ -2301,7 +2301,7 @@ const projects = [
         "status": "active",
         "stage": "Interactive prototype",
         "image": "",
-        "description": "An interactive engineering material selection tool. Set hard constraints and property priorities to compare candidate materials, including weight, strength, cost, machinability, and thermal considerations.",
+        "description": "An interactive engineering material selection tool. Set constraints and property priorities to rank candidate materials, or explore their properties with customizable Ashby-style charts.",
         "tags": [
             "Material Selection",
             "Engineering Design",
@@ -2314,25 +2314,25 @@ const projects = [
         "constraints": [
             "A zero importance weight excludes a property from scoring. Hard constraints are applied before material ranking.",
             "Distinct grades, conditions, temperatures and test methods require separate, sourced records. Unknown properties must not be silently invented or presented as verified data.",
-            "The current prototype uses an illustrative dataset and fictional temperature trends. It is not a validated database or suitable for engineering design decisions."
+            "The catalog uses MaterialRegistry with a dated fallback snapshot. Fatigue estimates and limited temperature models are explicitly labeled. Verify all critical properties using authoritative, grade-specific data before engineering design."
         ],
         "architecture": [
             "DESIGN REQUIREMENTS",
             "WEIGHTED MATERIAL SCREEN",
-            "COMPARE / EXPORT"
+            "COMPARE / EXPLORE / EXPORT"
         ],
         "log": [
             {
-                "title": "Working interface",
-                "text": "An interactive prototype is available with a demonstration dataset, property weights, advanced criteria, temperature range, material comparison, plot, CSV export and dark mode."
+                "title": "Selection and data integration",
+                "text": "MaterialRegistry catalog with fallback snapshot, weighted ranking, ferrous/non-ferrous filters, temperature screening and supported property models, searchable materials, comparison, CSV export and dark mode."
             },
             {
-                "title": "Data-source investigation",
-                "text": "A verified, appropriately licensed materials-property API is planned. MaterialRegistry is a candidate; source provenance, coverage, permissions, and temperature-dependent data availability must be checked before connecting it."
+                "title": "Interactive material explorer",
+                "text": "An Explore view plots any two available properties using independent linear or logarithmic axes, selectable material families, observed family envelopes and drag-to-select regions. The chart shares the same catalog as the ranking tool."
             }
         ],
         "photos": [],
-        "next": "Evaluate authorized materials-property API coverage, implement a traceable data adapter and replace the demonstration values with source-verified data."
+        "next": "Improve property coverage and provenance, expand validated temperature and fatigue data, and investigate geometry-based material selection."
     }
 
 ];

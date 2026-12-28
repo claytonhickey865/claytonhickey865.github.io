@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaterialLab Explore | Clayton Hickey</title>
+<meta name="description" content="Interactive engineering material property charts using the MaterialRegistry catalog.">
+<style>
+:root{--bg:#f6f7f5;--paper:#fff;--ink:#171d19;--muted:#68726b;--line:#dfe4df;--accent:#386a56;--soft:#eaf1ec;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;font-size:14px}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);background:var(--paper);border-radius:5px}button{cursor:pointer;padding:8px 12px}button:hover{border-color:var(--accent)}button[aria-pressed=true],button.is-active{background:var(--soft);border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.45;cursor:default}a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:var(--paper)}.header-inner{max-width:1360px;margin:auto;padding:17px 28px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:750;font-size:17px;letter-spacing:-.035em}.brand span{font-weight:450;color:var(--muted);padding-left:8px;font-size:13px}.preview{color:var(--muted);font:11px var(--mono)}main{max-width:1360px;margin:auto;padding:30px 28px 40px}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;line-height:1.1;font-weight:650}h2{font-size:17px;letter-spacing:-.02em}.intro{margin:8px 0 24px;color:var(--muted);line-height:1.55;font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}.panel-head{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-wrap:wrap}.sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}.axis-controls{display:grid;grid-template-columns:minmax(110px,1fr) minmax(82px,.6fr) minmax(110px,1fr) minmax(82px,.6fr);gap:9px;padding:13px 18px 10px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:11px;color:var(--muted);font-weight:600}select,input[type=search]{width:100%;min-width:0;padding:8px 9px}input[type=checkbox]{accent-color:var(--accent);margin:0;width:15px;height:15px}.presets{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 14px}.presets button{font-size:11px;padding:6px 9px}.chart-tools{padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tools button{font-size:11px;padding:6px 9px}.check{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}.chart-wrap{height:clamp(340px,52vw,560px);position:relative}.chart-wrap canvas{display:block;width:100%;height:100%;outline:none}.chart-wrap canvas.brush{cursor:crosshair;touch-action:none}.tooltip{position:absolute;pointer-events:none;background:#1a241ecc;color:#fff;padding:9px 12px;border-radius:5px;font-size:12px;max-width:260px;line-height:1.45;box-shadow:0 3px 10px #0002;z-index:2;white-space:normal}.tooltip[hidden]{display:none}.tooltip strong{display:block;font-weight:650}.plot-footer{border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}.plot-footer strong{color:var(--ink);font-weight:600}.legend-panel{padding:15px 14px}.legend-panel h2{font-size:15px}.legend-actions{margin:10px 0;display:flex;gap:6px}.legend-actions button{flex:1;font-size:11px;padding:6px 8px}.legend{display:grid;gap:1px}.legend-item{display:grid;grid-template-columns:16px 10px 1fr auto;align-items:center;gap:7px;font-size:12px;padding:7px 2px;cursor:pointer}.legend-item:hover{background:var(--bg)}.swatch{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}.family-count{color:var(--muted);font:10px var(--mono)}.legend-note{font-size:11px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;margin-top:8px}.bottom{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;margin-top:16px;align-items:start}.table-panel .panel-head{align-items:center}.search{max-width:290px;flex:1;min-width:120px}.scroll{overflow:auto;max-height:355px}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.035em;font-weight:650;position:sticky;top:0;background:var(--paper);z-index:1}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td:first-child button{padding:0;border:0;background:transparent;text-align:left;font-weight:600;color:var(--ink)}td:first-child button:hover{text-decoration:underline}.selected-row{background:var(--soft)}.material-label{font-size:10px;color:var(--muted);display:flex;gap:5px;align-items:center;margin-top:3px}.material-detail{padding:16px 18px}.material-detail h2{line-height:1.25}.empty{color:var(--muted);font-size:13px;line-height:1.55}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.metric{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:9px;min-width:0}.metric span{display:block;color:var(--muted);font-size:10px;line-height:1.3}.metric b{font-size:15px;display:block;margin-top:4px;font-variant-numeric:tabular-nums;font-weight:650}.metric small{font-size:10px;font-weight:400;color:var(--muted)}.standards{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px;overflow-wrap:anywhere}.footnote{margin-top:18px;color:var(--muted);font-size:11px;line-height:1.55}.footnote a{color:var(--muted)}@media(max-width:900px){.workspace{grid-template-columns:1fr}.legend-panel .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 14px}.bottom{grid-template-columns:1fr}.chart-wrap{height:470px}}@media(max-width:540px){.header-inner{padding:13px 14px}.brand span{display:none}main{padding:22px 12px}.axis-controls{grid-template-columns:1fr 1fr;padding:12px}.presets,.chart-tools,.panel-head,.plot-footer{padding-left:12px;padding-right:12px}.axis-controls .field:nth-child(2){grid-column:2}.chart-wrap{height:370px}.legend-item{font-size:11px}.legend-panel{padding:13px 12px}.preview{font-size:10px}.bottom{gap:12px}.chart-tools{gap:7px}.panel-head h2{font-size:15px}}
+
+:root{--bg:#f6f5f1;--paper:#faf9f6;--ink:#202120;--text:var(--ink);--muted:#696a65;--line:#d3d2cc;--border:var(--line);--accent:#376b60;--soft:#dfebe5;--mono:Menlo,Monaco,Consolas,monospace;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[data-theme=dark]{--bg:#171817;--paper:#1d1f1c;--ink:#e9e9e4;--muted:#a3a39d;--line:#3b3d39;--accent:#90b6a1;--soft:#293b31;color-scheme:dark}
+.shell{width:min(1360px,100%);padding-left:48px;padding-right:48px;margin:auto}main{padding:34px 48px 40px}header{background:var(--bg)}.panel,.metric,button,select,input{border-radius:0}.panel{border-color:var(--line)}h1{font-size:clamp(36px,4vw,54px);font-weight:600;letter-spacing:-.055em}.intro{margin-bottom:12px}.sourcebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;color:var(--muted);font-size:12px}.sourcebar button{font-size:12px}.legend-item:hover{background:var(--bg)}.footnote a,.standards a{text-decoration:underline}.tooltip{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 10px #0002}.tooltip strong{color:var(--ink)}.sourcebar button{background:transparent}.swatch{outline:1px solid #7e897f35}
+/* Portfolio navigation and shared theme preferences. */
+a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:25px;padding-top:25px;padding-bottom:25px}.brand{font-size:15px;font-weight:650;white-space:nowrap;letter-spacing:-.025em}.portfolio-nav-wrap{display:flex;align-items:center;gap:22px}.portfolio-nav{display:flex;flex-wrap:wrap;gap:20px}.portfolio-nav a{padding:8px 0;font:11px var(--mono);text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent}.portfolio-nav a:hover,.portfolio-nav a.active{color:var(--text);border-bottom-color:var(--text)}.portfolio-theme{width:34px;height:34px;flex-shrink:0;background:transparent;border:1px solid var(--border);font-size:17px}
+@media(max-width:1100px){.portfolio-nav-wrap{flex:1 1 auto;justify-content:space-between}.portfolio-nav{gap:14px}}
+@media(max-width:800px){.portfolio-header{display:block;padding-top:20px;padding-bottom:15px}.portfolio-nav-wrap{margin-top:18px;width:100%}.portfolio-nav{gap:12px}.portfolio-nav a{font-size:10px}}
+
+
+.materiallab-views{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:0 0 16px;align-items:flex-end}.materiallab-views a{font-size:13px;padding:10px 15px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none}.materiallab-views a:hover{color:var(--text)}.materiallab-views a[aria-current=page]{color:var(--text);font-weight:650;border-bottom-color:var(--accent)}@media(max-width:540px){.materiallab-views{margin-bottom:12px}.materiallab-views a{padding:8px 14px}}
+@media(max-width:800px){.shell,main{padding-left:16px;padding-right:16px}main{padding-top:25px}.portfolio-theme{border-radius:0}}
+</style>
+</head>
+<body>
+<header><div class="shell portfolio-header">
+<a href="index.html#home" class="brand">Clayton Hickey</a>
+<div class="portfolio-nav-wrap"><nav aria-label="Main navigation" class="portfolio-nav">
+<a href="index.html#home">Index</a><a href="index.html#resume">Résumé</a><a href="index.html#projects">Projects</a><a href="materiallab.html" class="active">MaterialLab</a><a href="index.html#resources">Resources</a><a href="index.html#photography">Photography</a><a href="index.html#instruments">Writing Instruments</a><a href="index.html#garage">Garage</a>
+</nav><button class="portfolio-theme" id="theme" aria-label="Toggle light or dark mode" aria-pressed="false">◐</button></div>
+</div></header>
+<main>
+<h1>MaterialLab<span style="color:var(--accent)">.</span></h1>
+<p class="intro">Explore material properties in interactive charts.</p>
+<nav class="materiallab-views" aria-label="MaterialLab views"><a href="materiallab.html">Select</a><a href="materiallab-explore.html" aria-current="page">Explore</a></nav>
+<div class="sourcebar"><span id="sourceStatus" role="status" aria-live="polite">Loading MaterialRegistry…</span><button id="reload" type="button">Refresh</button></div>
+<section class="workspace">
+<div class="panel">
+<div class="panel-head"><div><h2 id="chartTitle">Yield strength vs. density</h2><p class="sub" id="chartStatus">Loading chart…</p></div></div>
+<div class="axis-controls">
+<div class="field"><label for="xProp">Horizontal axis</label><select id="xProp"></select></div>
+<div class="field"><label for="xScale">X scale</label><select id="xScale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></div>
+<div class="field"><label for="yProp">Vertical axis</label><select id="yProp"></select></div>
+<div class="field"><label for="yScale">Y scale</label><select id="yScale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></div>
+</div>
+<div class="presets" aria-label="Chart presets">
+<button data-preset="d,y">Strength / density</button><button data-preset="d,e">Stiffness / density</button><button data-preset="d,u">UTS / density</button><button data-preset="y,fa">Yield / fatigue (est.)</button><button data-preset="d,k">Conductivity / density</button>
+</div>
+<div class="chart-tools"><div class="tools"><button id="pointMode" aria-pressed="true">Inspect points</button><button id="brushMode" aria-pressed="false">Drag to select</button><button id="clearBrush" disabled>Clear selection</button></div><label class="check"><input id="envelopes" type="checkbox" checked> Family envelopes</label></div>
+<div class="chart-wrap" id="chartWrap"><canvas id="chart" aria-label="Interactive material property scatter plot. Use the material list below to inspect points by keyboard."></canvas><div class="tooltip" id="tooltip" hidden></div></div>
+<div class="plot-footer"><span id="selectionStatus">Click a point to inspect its properties.</span><span id="coverage"></span></div>
+</div>
+<aside class="panel legend-panel">
+<h2>Material families</h2><p class="sub">Choose which families appear.</p>
+<div class="legend-actions"><button id="allFamilies">Show all</button><button id="noFamilies">Hide all</button></div>
+<div class="legend" id="legend"></div>
+<p class="legend-note">Each dot is a catalog record. Shaded envelopes connect the observed outer points of a family; they do not imply every location inside the shape is achievable.</p>
+</aside>
+</section>
+<section class="bottom">
+<div class="panel table-panel">
+<div class="panel-head"><div><h2>Materials</h2><p id="tableCount" class="sub"></p></div><div class="search"><input id="search" type="search" placeholder="Find a material (e.g. 7075)" aria-label="Search catalog"/></div></div>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+</div>
+<aside class="panel material-detail" id="materialDetail"><h2>Material details</h2><p class="sub empty">Click a chart point or a material in the list to inspect its reported properties.</p></aside>
+</section>
+<p class="footnote">Source: the same MaterialRegistry catalog and dated fallback snapshot as MaterialLab Select. Charts use reported (ambient/catalog) properties, not the operating-temperature adjustments in Select; specific ratios are calculated and fatigue is an ambient UTS-derived screening estimate. Missing or incompatible properties are not fabricated. Values may lack test conditions, heat treatment, or documented sources. Verify engineering-critical values independently. <a href="https://www.materialregistry.com/docs/api" target="_blank" rel="noopener">API documentation</a>.</p>
+</main>
+<script>
+'use strict';
+// Keep record normalization aligned with MaterialLab Select.
+const API='https://api.materialregistry.com/api/v1/materials';
+const normalizeMaterials=(()=>{
+const hardnessScales={HB:{label:'Brinell (HB)',max:700},HRC:{label:'Rockwell C (HRC)',max:70},HV:{label:'Vickers (HV)',max:3000},HRB:{label:'Rockwell B (HRB)',max:100},'Rockwell R':{label:'Rockwell R',max:130},'Rockwell M':{label:'Rockwell M',max:130},'Shore A':{label:'Shore A',max:100},'Shore 00':{label:'Shore 00',max:100}};
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toFixed(d):'—';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const str=v=>typeof v==='string'?v:'';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const titleCase=s=>str(s).replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+// Supplemental reference values are deliberately sparse. Exact grade/temper only.
+// Fatigue proxy: room-temperature UTS-based estimate, not measured fatigue data.
+const fatigueSteelFamilies=new Set(['carbon-steel','tool-steel']);
+function fatigueEstimate(m){
+ if(!finite(m.tensile)||m.tensile<=0)return undefined;
+ if(fatigueSteelFamilies.has(m.family))return Math.min(700,0.5*m.tensile);
+ if(m.family==='aluminum')return 0.3*m.tensile;
+ return undefined;
+}
+// Cost and machinability are temporarily disabled. Browser-stored project values are left untouched.
+const supplementalKeys=['fatigue'];
+const supplementalSources={
+ fatigue:{label:'Estimated from catalog UTS: carbon/tool steel 0.5 × UTS (max 700 MPa); aluminum 0.3 × UTS. Screening proxy, not a common-cycle fatigue test or design allowable.',url:'https://mechanics.ju.se/SolidMechanics/Fatigue.html'}
+};
+function supplementalValue(m,k){return k==='fatigue'?fatigueEstimate(m):undefined;}
+function supplementalOrigin(m,k){return finite(supplementalValue(m,k))?supplementalSources[k].label:'Not available for this material family or missing UTS';}
+const normalizeUnit=u=>str(u).trim().toLowerCase().replace(/\s+/g,'').replace(/³/g,'3').replace(/\^/g,'');
+const unitConversion={elongation:{'%':1},conductivity:{'w/(m·k)':1,'w/m·k':1,'w/(m*k)':1,'w/m*k':1,'w/(mk)':1,'w/mk':1},density:{'kg/m3':.001,'g/cm3':1,'g/ml':1},strength:{mpa:1,gpa:1000,kpa:.001,pa:1e-6,psi:.006894757,ksi:6.894757},stiffness:{gpa:1,mpa:.001,kpa:1e-6,pa:1e-9,psi:.000006894757,ksi:.006894757}};
+function propertyValue(raw,types,kind){
+  const vals=raw.filter(p=>types.includes(str(p?.propertyType).toLowerCase())).map(p=>{
+    const factor=unitConversion[kind][normalizeUnit(p.unit)];
+    return finite(p.value)&&factor!==undefined&&p.value>0?p.value*factor:null;
+  }).filter(finite);
+  if(!vals.length||vals.some(v=>Math.abs(v-vals[0])>Math.max(1e-9,Math.abs(vals[0])*1e-8)))return null;
+  return vals[0];
+}
+// The provider supplies melting points for only a subset of records.
+// These are not service-temperature ratings, and cannot establish safe operation.
+function meltingPoint(raw){
+  const vals=raw.filter(p=>str(p?.propertyType).toLowerCase()==='melting_point'&&finite(p.value)).map(p=>{
+    const u=normalizeUnit(p.unit);if(u==='°c'||u==='c'||u==='degc')return p.value;
+    if(u==='k')return p.value-273.15;if(u==='°f'||u==='f'||u==='degf')return (p.value-32)*5/9;
+    return null;
+  }).filter(v=>finite(v)&&v>=-273.15);
+  return vals.length&&vals.every(v=>Math.abs(v-vals[0])<1e-6)?vals[0]:null;
+}
+// Explicit mappings only; never treat UTS or hardness as yield strength.
+function convertRecord(r){
+  if(!r||typeof r!=='object'||!str(r.name)||!str(r.id||r.slug))return null;
+  const raw=Array.isArray(r.properties)?r.properties.filter(p=>p&&typeof p==='object'):[];
+  const standards=Array.isArray(r.standards)?r.standards.filter(s=>s&&typeof s==='object').map(s=>`${str(s.standard).toUpperCase()} ${str(s.code)}`.trim()).filter(Boolean):[];
+  const searchTerms=Array.isArray(r.searchTerms)?r.searchTerms.filter(s=>typeof s==='string'):[];
+  const tags=Array.isArray(r.tags)?r.tags.filter(s=>typeof s==='string'):[];
+  const category=str(r.category)||'uncategorized';
+  const density=propertyValue(raw,['density'],'density'),strength=propertyValue(raw,['yield_strength','proof_strength','yield_point'],'strength'),tensile=propertyValue(raw,['tensile_strength','ultimate_tensile_strength'],'strength'),stiffness=propertyValue(raw,['youngs_modulus','young_modulus','young\'s_modulus','elastic_modulus','modulus_of_elasticity','young_s_modulus'],'stiffness');
+  const elongation=propertyValue(raw,['elongation','elongation_at_break'],'elongation'),conductivity=propertyValue(raw,['thermal_conductivity'],'conductivity'),hardnessByScale={};
+  for(const scale of Object.keys(hardnessScales)){
+    const values=raw.filter(p=>str(p.propertyType).toLowerCase()==='hardness'&&normalizeUnit(p.unit)===normalizeUnit(scale)&&finite(p.value)&&p.value>=0).map(p=>p.value);
+    if(values.length&&values.every(v=>Math.abs(v-values[0])<1e-8))hardnessByScale[scale]=values[0];
+  }
+  return {id:str(r.id||r.slug),slug:str(r.slug),name:str(r.name),family:category,form:titleCase(category),density,strength,tensile,stiffness,elongation,conductivity,hardnessByScale,meltingPoint:meltingPoint(raw),notes:str(r.description),standards,raw,search:[r.name,category,r.slug,...standards,...searchTerms,...tags].join(' ').toLowerCase(),specificStrength:finite(strength)&&finite(density)?strength/density:null,specificStiffness:finite(stiffness)&&finite(density)?stiffness/density:null};
+}
+
+ return records=>records.map(convertRecord).filter(Boolean).map(m=>({
+  id:m.id,n:m.name,s:m.slug||m.id,slug:m.slug,f:m.family,d:m.density,y:m.strength,u:m.tensile,e:m.stiffness,l:m.elongation,k:m.conductivity,
+  h:m.hardnessByScale.HB??null,hc:m.hardnessByScale.HRC??null,hv:m.hardnessByScale.HV??null,hrb:m.hardnessByScale.HRB??null,hrr:m.hardnessByScale['Rockwell R']??null,hrm:m.hardnessByScale['Rockwell M']??null,ha:m.hardnessByScale['Shore A']??null,h00:m.hardnessByScale['Shore 00']??null,
+  fa:fatigueEstimate(m)??null,mp:m.meltingPoint,ss:m.specificStrength,se:m.specificStiffness,std:m.standards.join(' · ')
+ }));
+})();
+let data=[],catalogState={loading:true,mode:'idle',date:null,error:''};
+const $=id=>document.getElementById(id);
+const props={
+ d:{label:'Density',unit:'g/cm³'},y:{label:'Yield strength',unit:'MPa'},u:{label:'Ultimate tensile strength',unit:'MPa'},e:{label:'Young’s modulus',unit:'GPa'},
+ l:{label:'Ductility',unit:'%'},k:{label:'Thermal conductivity',unit:'W/(m·K)'},h:{label:'Hardness (Brinell)',unit:'HB'},hc:{label:'Hardness (Rockwell C)',unit:'HRC'},hv:{label:'Hardness (Vickers)',unit:'HV'},fa:{label:'Fatigue resistance (estimated)',unit:'MPa'},mp:{label:'Melting point (reported)',unit:'°C'},ss:{label:'Specific strength (calculated)',unit:'MPa/(g/cm³)'},se:{label:'Specific stiffness (calculated)',unit:'GPa/(g/cm³)'},hrb:{label:'Hardness (Rockwell B)',unit:'HRB'},hrr:{label:'Hardness (Rockwell R)',unit:'R'},hrm:{label:'Hardness (Rockwell M)',unit:'M'},ha:{label:'Hardness (Shore A)',unit:'Shore A'},h00:{label:'Hardness (Shore 00)',unit:'Shore 00'}
+};
+const familyNames={'carbon-steel':'Carbon / alloy steel','stainless-steel':'Stainless steel','tool-steel':'Tool steel','cast-iron':'Cast iron','nickel-alloy':'Nickel alloys','aluminum':'Aluminum','magnesium':'Magnesium','titanium':'Titanium','copper':'Copper alloys','zinc':'Zinc alloys','plastic':'Polymers','composite':'Composites','ceramic':'Ceramics','rubber':'Elastomers'};
+const lightColors={'carbon-steel':'#465c74','stainless-steel':'#77899c','tool-steel':'#303d51','cast-iron':'#926547','nickel-alloy':'#784c85','aluminum':'#cf8830','magnesium':'#b8a42a','titanium':'#9961b1','copper':'#b45939','zinc':'#838162','plastic':'#338e9c','composite':'#39775b','ceramic':'#a35373','rubber':'#749a44'};
+let colors={...lightColors};
+const darkColors={'carbon-steel':'#91b0d0','stainless-steel':'#b3c0c9','tool-steel':'#a2afd7','cast-iron':'#d69a6a','nickel-alloy':'#c197d0','aluminum':'#edb057','magnesium':'#dddd76','titanium':'#bda0e5','copper':'#e08b71','zinc':'#bab69c','plastic':'#6bd0d9','composite':'#78c49e','ceramic':'#e699bd','rubber':'#a7c970'};
+let families=[];
+function color(f){return colors[f]||'#87928c';}
+const state={x:'d',y:'y',xs:'log',ys:'log',families:new Set(families),envelopes:true,mode:'point',brush:null,drag:null,selected:null,query:''};
+const finite=Number.isFinite;
+const fmt=v=>!finite(v)?'—':Math.abs(v)>=100?v.toLocaleString('en-US',{maximumFractionDigits:1}):Number(v.toPrecision(4)).toString();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=f=>familyNames[f]||String(f).replace(/[-_]+/g,' ');
+function valid(m,key,scale){return finite(m[key])&&(scale!=='log'||m[key]>0);}
+function plottable(s=state){return data.filter(m=>valid(m,s.x,s.xs)&&valid(m,s.y,s.ys))}
+function fullMatch(m){return !state.query||state.query.toLowerCase().split(/\s+/).filter(Boolean).every(s=>(m.n+' '+m.s+' '+name(m.f)+' '+m.std).toLowerCase().includes(s))}
+function currentBrushMatch(m){const b=state.brush;return !b||(m[state.x]>=b.x0&&m[state.x]<=b.x1&&m[state.y]>=b.y0&&m[state.y]<=b.y1)}
+function visible(m){return state.families.has(m.f)}
+function titleCase(str){return str[0].toUpperCase()+str.slice(1)}
+function setAxes(x,y){if(!props[x]||!props[y])return;state.x=x;state.y=y;state.brush=null;state.drag=null;updateAxisOptions();render()}
+function setMode(mode){state.mode=mode;$('pointMode').setAttribute('aria-pressed',String(mode==='point'));$('brushMode').setAttribute('aria-pressed',String(mode==='brush'));$('chart').classList.toggle('brush',mode==='brush');hideTooltip();render()}
+function getDomain(vals,scale){
+ if(!vals.length)return scale==='log'?{lo:0,hi:1,scale}:{lo:0,hi:1,scale,step:.2};
+ if(scale==='log'){
+  const logs=vals.map(Math.log10),min=Math.min(...logs),max=Math.max(...logs);
+  let lo=Math.floor(min),hi=Math.ceil(max);if(hi<=lo)hi=lo+1;
+  if(max-min<.25){lo=min-.15;hi=max+.15}
+  return {lo,hi,scale};
+ }
+ const min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.2,1);
+ const rough=span/5,power=10**Math.floor(Math.log10(rough)),step=[1,2,2.5,5,10].map(t=>t*power).find(t=>t>=rough)||power*10;
+ const lo=Math.floor((min-span*.035)/step)*step,hi=Math.ceil((max+span*.035)/step)*step;
+ return {lo:min>=0?Math.max(0,lo):lo,hi:hi>lo?hi:lo+step,scale,step};
+}
+function ticks(domain){
+ const a=[];
+ if(domain.scale==='log'){
+  if(domain.hi-domain.lo>=.9){
+   for(let i=Math.ceil(domain.lo);i<=Math.floor(domain.hi);i++)a.push({v:10**i,major:true});
+   if(domain.hi-domain.lo<=5)for(let i=Math.floor(domain.lo);i<=Math.ceil(domain.hi);i++)for(const n of [2,5]){const l=Math.log10(n*10**i);if(l>domain.lo&&l<domain.hi)a.push({v:n*10**i,major:false})}
+  }else for(let i=0;i<=4;i++)a.push({v:10**(domain.lo+(domain.hi-domain.lo)*i/4),major:true});
+ }else for(let v=domain.lo,j=0;v<=domain.hi+domain.step*.01&&j<20;v+=domain.step,j++)a.push({v:Number(v.toPrecision(10)),major:true});
+ return a;
+}
+function normalized(v,d){return ((d.scale==='log'?Math.log10(v):v)-d.lo)/(d.hi-d.lo)}
+function denorm(f,d){const v=d.lo+f*(d.hi-d.lo);return d.scale==='log'?10**v:v}
+function hull(points){
+ if(points.length<3)return [];
+ const all=[...points].sort((a,b)=>a.x-b.x||a.y-b.y);
+ const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+ const lower=[],upper=[];for(const p of all){while(lower.length>=2&&cross(lower[lower.length-2],lower.at(-1),p)<=0)lower.pop();lower.push(p)}
+ for(const p of all.slice().reverse()){while(upper.length>=2&&cross(upper[upper.length-2],upper.at(-1),p)<=0)upper.pop();upper.push(p)}
+ return lower.slice(0,-1).concat(upper.slice(0,-1));
+}
+let geometry=null, collection=[];
+function draw(){
+ const canvas=$('chart'),wrap=$('chartWrap');const W=wrap.clientWidth,H=wrap.clientHeight;if(W<80||H<100)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const L=W<450?54:76,R=16,T=21,B=56,pw=W-L-R,ph=H-T-B;
+ const css=getComputedStyle(document.documentElement),muted=css.getPropertyValue('--muted').trim(),ink=css.getPropertyValue('--ink').trim(),line=css.getPropertyValue('--line').trim(),accent=css.getPropertyValue('--accent').trim(),minor=css.getPropertyValue('--bg').trim();
+ const all=plottable(),xDom=getDomain(all.map(m=>m[state.x]),state.xs),yDom=getDomain(all.map(m=>m[state.y]),state.ys);
+ const x=v=>L+normalized(v,xDom)*pw,y=v=>T+(1-normalized(v,yDom))*ph;
+ geometry={L,R,T,B,pw,ph,W,H,xDom,yDom,x,y};
+ const ix=(v)=>L+v*pw,iy=(v)=>T+(1-v)*ph;
+ ctx.font='11px system-ui,sans-serif';ctx.lineWidth=1;ctx.fillStyle=muted;
+ for(const t of ticks(xDom)){const pos=x(t.v);ctx.strokeStyle=t.major?line:minor;ctx.beginPath();ctx.moveTo(pos,T);ctx.lineTo(pos,H-B);ctx.stroke();if(t.major){ctx.textAlign='center';ctx.fillText(fmt(t.v),pos,H-B+18)}}
+ for(const t of ticks(yDom)){const pos=y(t.v);ctx.strokeStyle=t.major?line:minor;ctx.beginPath();ctx.moveTo(L,pos);ctx.lineTo(W-R,pos);ctx.stroke();if(t.major){ctx.textAlign='right';ctx.fillText(fmt(t.v),L-7,pos+4)}}
+ ctx.strokeStyle=muted;ctx.strokeRect(L,T,pw,ph);ctx.textAlign='center';ctx.font='12px system-ui,sans-serif';ctx.fillStyle=ink;
+ ctx.fillText(props[state.x].label+' ('+props[state.x].unit+')',L+pw/2,H-13);
+ ctx.save();ctx.translate(W<450?12:17,T+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(props[state.y].label+' ('+props[state.y].unit+')',0,0);ctx.restore();
+ collection=all.filter(visible).map(m=>({m,x:x(m[state.x]),y:y(m[state.y])}));
+ ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();
+ if(state.envelopes)for(const f of state.families){const p=collection.filter(p=>p.m.f===f),h=hull(p);if(h.length<3)continue;ctx.beginPath();h.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();ctx.globalAlpha=.10;ctx.fillStyle=color(f);ctx.fill();ctx.globalAlpha=.36;ctx.strokeStyle=color(f);ctx.stroke()}
+ // Selection rectangle is stored in data coordinates and survives layout changes.
+ if(state.brush){const b=state.brush,xx=x(b.x0),yy=y(b.y1),w=x(b.x1)-xx,h=y(b.y0)-yy;ctx.globalAlpha=.12;ctx.fillStyle=accent;ctx.fillRect(xx,yy,w,h);ctx.globalAlpha=1;ctx.strokeStyle=accent;ctx.setLineDash([5,4]);ctx.strokeRect(xx,yy,w,h);ctx.setLineDash([])}
+ for(const p of collection){const active=fullMatch(p.m)&&currentBrushMatch(p.m);ctx.globalAlpha=active?.82:.13;ctx.fillStyle=color(p.m.f);ctx.beginPath();ctx.arc(p.x,p.y,active?3.5:2.8,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;const sel=collection.find(p=>p.m.s===state.selected);if(sel){ctx.beginPath();ctx.arc(sel.x,sel.y,7,0,Math.PI*2);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(sel.x,sel.y,4,0,Math.PI*2);ctx.fillStyle=color(sel.m.f);ctx.fill()}
+ if(state.drag){const a=state.drag.start,b=state.drag.end;ctx.globalAlpha=.16;ctx.fillStyle=accent;ctx.fillRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(a.x-b.x),Math.abs(a.y-b.y));ctx.globalAlpha=1;ctx.strokeStyle=accent;ctx.setLineDash([5,4]);ctx.strokeRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(a.x-b.x),Math.abs(a.y-b.y));ctx.setLineDash([])}
+ ctx.restore();if(!collection.length){ctx.textAlign='center';ctx.fillStyle=muted;ctx.font='14px system-ui,sans-serif';ctx.fillText(catalogState.loading&&!data.length?'Loading material records…':!data.length?'Catalog unavailable — use Refresh.':all.length?'No selected families contain these properties.':'No catalog materials have both valid properties.',L+pw/2,T+ph/2)}
+}
+function hideTooltip(){$('tooltip').hidden=true}
+function relative(e){const r=$('chart').getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function nearest(p){
+ let best=null,distance=12;
+ for(const v of collection){const d=Math.hypot(v.x-p.x,v.y-p.y);if(d<distance){distance=d;best=v}}
+ return best;
+}
+function tooltip(p){
+ const t=$('tooltip');t.innerHTML='<strong>'+esc(p.m.n)+'</strong>'+esc(name(p.m.f))+'<br>'+esc(props[state.x].label)+': '+fmt(p.m[state.x])+' '+esc(props[state.x].unit)+'<br>'+esc(props[state.y].label)+': '+fmt(p.m[state.y])+' '+esc(props[state.y].unit);
+ t.hidden=false;t.style.left=Math.max(8,Math.min(p.x+12,geometry.W-t.offsetWidth-8))+'px';t.style.top=Math.max(8,Math.min(p.y-12,geometry.H-t.offsetHeight-8))+'px';
+}
+function clampPoint(p){const g=geometry;return {x:Math.max(g.L,Math.min(g.W-g.R,p.x)),y:Math.max(g.T,Math.min(g.H-g.B,p.y))}}
+function inPlot(p){const g=geometry;return !!g&&p.x>=g.L&&p.x<=g.W-g.R&&p.y>=g.T&&p.y<=g.H-g.B}
+function select(material){state.selected=material.s;renderDetail(material);renderTable();draw()}
+function renderLegend(all){
+ const count=Object.fromEntries(families.map(f=>[f,all.filter(m=>m.f===f).length]));
+ $('legend').innerHTML=families.map(f=>'<label class="legend-item"><input type="checkbox" data-family="'+esc(f)+'" '+(state.families.has(f)?'checked':'')+'><span class="swatch" style="background:'+color(f)+'"></span><span>'+esc(name(f))+'</span><span class="family-count">'+count[f]+'</span></label>').join('');
+}
+function renderTable(){
+ const all=plottable(),filtered=all.filter(m=>visible(m)&&currentBrushMatch(m)&&fullMatch(m)).sort((a,b)=>a.n.localeCompare(b.n));
+ $('tableCount').textContent=catalogState.loading&&!data.length?'Loading catalog…':filtered.length+' chart matches'+(state.brush?' in selection':'');
+ $('thead').innerHTML='<tr><th>Material</th><th class="num">'+esc(props[state.x].label)+' ('+esc(props[state.x].unit)+')</th><th class="num">'+esc(props[state.y].label)+' ('+esc(props[state.y].unit)+')</th></tr>';
+ $('tbody').innerHTML=filtered.length?filtered.map(m=>'<tr '+(state.selected===m.s?'class="selected-row"':'')+'><td><button type="button" data-material="'+esc(m.s)+'">'+esc(m.n)+'</button><span class="material-label"><span class="swatch" style="background:'+color(m.f)+'"></span>'+esc(name(m.f))+'</span></td><td class="num">'+fmt(m[state.x])+'</td><td class="num">'+fmt(m[state.y])+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">No matching chart records. Try another property pair or clear the filters.</td></tr>';
+}
+function renderDetail(m){
+ if(!m){$('materialDetail').innerHTML='<h2>Material details</h2><p class="sub empty">Click a chart point or a material in the list to inspect its reported properties.</p>';return}
+ const vals=Object.entries(props).filter(([k])=>finite(m[k]));$('materialDetail').innerHTML='<h2>'+esc(m.n)+'</h2><p class="sub"><span class="swatch" style="background:'+color(m.f)+'"></span> '+esc(name(m.f))+'</p><div class="detail-grid">'+vals.map(([k,p])=>'<div class="metric"><span>'+esc(p.label)+'</span><b>'+fmt(m[k])+' <small>'+esc(p.unit)+'</small></b></div>').join('')+'</div>'+(m.std?'<p class="standards">Standards: '+esc(m.std)+'</p>':'')+'<p class="standards">Reported numeric properties, calculated specific ratios, and estimated fatigue.'+(m.slug?' <a href="'+API+'/'+encodeURIComponent(m.slug)+'" target="_blank" rel="noopener">View source record</a>':'')+'</p>';
+}
+function render(){
+ const all=plottable(),shown=all.filter(visible);
+ $('chartTitle').textContent=props[state.y].label+' vs. '+props[state.x].label.toLowerCase();
+ $('chartStatus').textContent=catalogState.loading&&!data.length?'Loading material records…':shown.length+' plotted of '+data.length+' catalog materials';
+ $('coverage').textContent=(data.length-all.length)+' records omitted for missing/invalid axis values';
+ $('clearBrush').disabled=!state.brush;
+ $('selectionStatus').textContent=state.brush?shown.filter(currentBrushMatch).length+' points selected · '+fmt(state.brush.x0)+'–'+fmt(state.brush.x1)+' '+props[state.x].unit+', '+fmt(state.brush.y0)+'–'+fmt(state.brush.y1)+' '+props[state.y].unit:state.mode==='brush'?'Drag across the plot to select a region.':'Click a point to inspect its properties.';
+ document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('is-active',b.dataset.preset===state.x+','+state.y));
+ renderLegend(all);renderTable();draw();
+}
+function updateAxisOptions(){
+ const keys=Object.keys(props).filter(k=>!data.length||data.some(m=>finite(m[k]))||k===state.x||k===state.y);
+ for(const id of ['xProp','yProp'])$(id).innerHTML=keys.map(k=>'<option value="'+k+'">'+esc(props[k].label)+'</option>').join('');
+ $('xProp').value=state.x;$('yProp').value=state.y;
+}
+function setup(){
+ updateAxisOptions();
+ for(const id of ['xProp','yProp'])$(id).addEventListener('change',()=>setAxes($('xProp').value,$('yProp').value));
+ $('xProp').value=state.x;$('yProp').value=state.y;
+ for(const [id,k] of [['xScale','xs'],['yScale','ys']]){$(id).value=state[k];$(id).addEventListener('change',()=>{state[k]=$(id).value;state.brush=null;render()})}
+ document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>setAxes(...b.dataset.preset.split(','))));
+ $('legend').addEventListener('change',e=>{const f=e.target.dataset.family;if(!f)return;if(e.target.checked)state.families.add(f);else state.families.delete(f);render()});
+ $('allFamilies').addEventListener('click',()=>{state.families=new Set(families);render()});$('noFamilies').addEventListener('click',()=>{state.families.clear();render()});
+ $('envelopes').addEventListener('change',()=>{state.envelopes=$('envelopes').checked;draw()});
+ $('pointMode').addEventListener('click',()=>setMode('point'));$('brushMode').addEventListener('click',()=>setMode('brush'));
+ $('clearBrush').addEventListener('click',()=>{state.brush=null;render()});
+ $('search').addEventListener('input',()=>{state.query=$('search').value.trim();renderTable();draw()});
+ $('tbody').addEventListener('click',e=>{const b=e.target.closest('[data-material]');if(b){const m=data.find(m=>m.s===b.dataset.material);if(m)select(m)}});
+ const cv=$('chart');
+ cv.addEventListener('pointerdown',e=>{const p=relative(e);if(!inPlot(p))return;if(state.mode==='brush'){state.drag={start:clampPoint(p),end:clampPoint(p)};cv.setPointerCapture(e.pointerId);hideTooltip();draw()}});
+ cv.addEventListener('pointermove',e=>{const p=relative(e);if(state.drag){state.drag.end=clampPoint(p);draw();return}if(state.mode==='point'){const hit=inPlot(p)?nearest(p):null;if(hit){tooltip(hit);cv.style.cursor='pointer'}else{hideTooltip();cv.style.cursor='default'}}});
+ cv.addEventListener('pointerup',e=>{const p=relative(e);if(state.drag){const a=state.drag.start,b=clampPoint(p),g=geometry;state.drag=null;if(Math.abs(b.x-a.x)>5&&Math.abs(b.y-a.y)>5){state.brush={x0:denorm((Math.min(a.x,b.x)-g.L)/g.pw,g.xDom),x1:denorm((Math.max(a.x,b.x)-g.L)/g.pw,g.xDom),y0:denorm(1-(Math.max(a.y,b.y)-g.T)/g.ph,g.yDom),y1:denorm(1-(Math.min(a.y,b.y)-g.T)/g.ph,g.yDom)};render()}else draw();return}if(state.mode==='point'&&inPlot(p)){const hit=nearest(p);if(hit)select(hit.m)}});
+ cv.addEventListener('pointercancel',()=>{state.drag=null;hideTooltip();draw()});cv.addEventListener('pointerleave',hideTooltip);
+ new ResizeObserver(()=>draw()).observe($('chartWrap'));
+ $('reload').addEventListener('click',()=>loadCatalog(false));
+ $('theme').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+ let initial='light';try{initial=localStorage.getItem('portfolio-theme')==='dark'?'dark':'light'}catch{}
+ applyTheme(initial);loadCatalog(true);
+}
+function applyTheme(next){
+ document.documentElement.dataset.theme=next;colors=next==='dark'?{...darkColors}:{...lightColors};
+ $('theme').textContent=next==='dark'?'☀':'◐';$('theme').setAttribute('aria-pressed',String(next==='dark'));try{localStorage.setItem('portfolio-theme',next)}catch{}
+ const sel=data.find(m=>m.s===state.selected);if(sel)renderDetail(sel);render();
+}
+function normalizedCatalog(records,total){
+ const converted=normalizeMaterials(records);
+ if(!Number.isInteger(total)||total<1||records.length!==total||converted.length!==total||new Set(converted.map(m=>m.id)).size!==total||new Set(converted.map(m=>m.s)).size!==total)throw Error('Incomplete or duplicated material catalog');
+ return converted;
+}
+async function snapshot(signal){
+ const res=await fetch(new URL('materiallab-catalog.json',location.href),{signal,credentials:'same-origin',cache:'no-cache'});
+ if(!res.ok)throw Error('Catalog snapshot unavailable');const j=await res.json();
+ if(j.schema!==1||j.source!==API||!Array.isArray(j.materials)||!Number.isFinite(Date.parse(j.retrieved_at)))throw Error('Invalid catalog snapshot');
+ return {data:normalizedCatalog(j.materials,j.total),mode:'snapshot',date:j.retrieved_at};
+}
+async function live(signal){
+ let offset=0,total=null;const records=[];
+ do{
+  const url=new URL(API);url.searchParams.set('limit','50');url.searchParams.set('offset',String(offset));
+  const res=await fetch(url,{signal,credentials:'omit',headers:{Accept:'application/json'},referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error('API HTTP '+res.status);const j=await res.json();
+  if(j?.success!==true||!Array.isArray(j?.data?.materials)||!Number.isInteger(j.data.total)||j.data.total<1)throw Error('Unexpected API response');
+  if(total!==null&&total!==j.data.total)throw Error('Catalog changed during refresh');
+  total=j.data.total;if(!j.data.materials.length)throw Error('Catalog pagination ended unexpectedly');
+  records.push(...j.data.materials);offset+=j.data.materials.length;
+ }while(offset<total);
+ return {data:normalizedCatalog(records,total),mode:'live',date:null};
+}
+async function timed(fn,ms){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),ms);try{return await fn(ac.signal)}finally{clearTimeout(timer)}}
+function installCatalog(result){
+ const previous=new Set(families),selected=new Set(state.families);data=result.data;
+ const seen=new Set(data.map(m=>m.f));families=[...Object.keys(familyNames).filter(f=>seen.has(f)),...([...seen].filter(f=>!Object.hasOwn(familyNames,f)).sort())];
+ state.families=new Set(families.filter(f=>!previous.has(f)||selected.has(f)));
+ state.brush=null;state.drag=null;
+ const sel=data.find(m=>m.s===state.selected);if(!sel)state.selected=null;
+ renderDetail(sel||null);updateAxisOptions();
+ catalogState.mode=result.mode;catalogState.date=result.date;
+}
+function updateSourceStatus(){
+ let msg=catalogState.loading?(data.length?'Refreshing catalog…':'Loading MaterialRegistry…'):catalogState.mode==='live'?data.length+' materials · live API':catalogState.mode==='snapshot'?data.length+' materials · snapshot '+catalogState.date.slice(0,10):'Catalog unavailable — retry';
+ if(!catalogState.loading&&catalogState.error&&data.length)msg+=' · live refresh unavailable';
+ $('sourceStatus').textContent=msg;$('reload').disabled=catalogState.loading;
+ if(catalogState.error)$('sourceStatus').setAttribute('title',catalogState.error);else $('sourceStatus').removeAttribute('title');
+}
+async function loadCatalog(preferSnapshot=true){
+ // Snapshot-first, then refresh from the same public API used by Select.
+ if(catalogState.loading&&data.length)return;
+ catalogState.loading=true;catalogState.error='';updateSourceStatus();render();
+ try{
+  let result;
+  try{result=preferSnapshot?await timed(snapshot,8000):await timed(live,40000)}
+  catch(first){
+   catalogState.error=String(first.message||first);
+   result=preferSnapshot?await timed(live,40000):await timed(snapshot,8000);
+   if(preferSnapshot)catalogState.error='';
+  }
+  installCatalog(result);
+ }catch(err){catalogState.error=String(err.message||err);if(!data.length)catalogState.mode='error'}
+ finally{catalogState.loading=false;updateSourceStatus();render()}
+}
+setup();
+</script>
+</body></html>
