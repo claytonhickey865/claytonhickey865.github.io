@@ -2675,7 +2675,7 @@ const cameras = [
         specs: [
             ["Format", "35mm film"],
             ["Exposure", "P / A / M"],
-            ["Shutter (auto)", "4 – 1/1000 s"],
+            ["Shutter (manual)", "1 s – 1/1000 s + B"],
             ["Lens mount", "Minolta SR"],
             ["Focus", "Manual"]
         ],
@@ -2702,7 +2702,7 @@ const cameras = [
         specs: [
             ["Format", "35mm film"],
             ["Exposure", "Manual"],
-            ["Shutter", "1 – 1/1000 s"],
+            ["Shutter", "1 s – 1/1000 s + B"],
             ["Lens mount", "Pentax K"],
             ["Focus", "Manual"]
         ],
@@ -2762,6 +2762,15 @@ const photos = [
         "film": "Fujifilm 200 · 35mm · ISO 200",
         "settings": "f/8 · 1/1000 s · tripod",
         "description": "Frame 19 · 20 December 2026. The same lunar phase photographed with the 500mm lens alone, for comparison with the 1000mm setup. Exposure settings reconstructed from the shooting log."
+    },
+
+    {
+        title: "Lockheed F-117 Nighthawk",
+        image: "images/nikon-f117-nighthawk.webp",
+        camera: "nikon",
+        format: "digital",
+        location: "National Museum of the United States Air Force, Dayton, Ohio",
+        description: "Photographed by Clayton Hickey at the National Museum of the United States Air Force."
     }
 
 ];
@@ -4269,7 +4278,7 @@ function renderResources() {
         ].join(" ").toLowerCase();
 
         return categoryMatch && text.includes(query);
-    });
+    }).sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
 
     $("resource-count").textContent =
         String(visible.length).padStart(2,"0") + " references";
