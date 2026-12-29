@@ -5,9 +5,9 @@
 *{box-sizing:border-box}body{--paper:#fafaf8;--card:#fff;--ink:#202421;--sub:#606764;--line:#dedfdc;--accent:#126d62;--orange:#b04c17;--soft:#eff4f1;margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
 body.dark{--paper:#151716;--card:#1c201e;--ink:#f2f4f2;--sub:#b0b8b5;--line:#363e3b;--accent:#73d6c4;--orange:#ffab78;--soft:#222e29;color-scheme:dark}
 main,nav{width:min(1260px,94%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:21px 0;font-size:13px}a{color:inherit;text-decoration:none}a:hover,details a{text-decoration:underline}nav a:first-child{margin-right:auto;font-weight:650;font-size:15px}button,input{font:inherit;color:inherit}button,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:7px 10px;min-width:0}button{cursor:pointer;font-size:12px}button:hover{border-color:var(--accent)}main{padding:34px 0 60px}h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,58px);line-height:1.1;letter-spacing:-.055em}h1 span{color:var(--accent)}h2,summary{font-size:15px;font-weight:650;letter-spacing:-.02em}p,small,.muted{color:var(--sub)}p{margin:7px 0 16px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel,details{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}.row{justify-content:space-between}.inputs{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center;gap:9px 7px;margin:16px 0;font-size:13px}.inputs input{width:100%;font-variant-numeric:tabular-nums;padding:7px}.inputs small{text-align:center}input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0 2px;cursor:pointer}output,.stats strong{font-variant-numeric:tabular-nums;color:var(--accent)}output{font-weight:650}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px}.stats strong{display:block;font-weight:550;font-size:clamp(16px,2vw,25px);letter-spacing:-.04em}.stats small{font-size:12px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}svg{width:100%;display:block;overflow:visible}svg text{fill:var(--sub);font:12px system-ui}#diagram text{font:15px system-ui}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}.legend span:before{content:"";display:inline-block;width:14px;border-top:3px solid;margin-right:5px;vertical-align:middle}.green{color:var(--accent)}.orange,#error{color:var(--orange)}#error:empty{display:none}details{margin-top:16px}summary{cursor:pointer}details p{max-width:85ch;margin-bottom:6px}.travel{padding:14px 0 5px;border-top:1px solid var(--line);margin-top:14px}.plots h2{font-size:13px}.plots svg{cursor:crosshair}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}@media(max-width:920px){.layout{grid-template-columns:250px minmax(0,1fr)}.panel{padding:12px}.plots{grid-template-columns:1fr}.inputs{grid-template-columns:1.4fr 1fr 1fr}}@media(max-width:720px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.controls{order:2}nav{gap:10px}main{padding-top:22px}.stats small{font-size:11px}#diagram text{font-size:21px}.legend{gap:9px}nav a:first-child{width:100%}}
-</style></head><body>
+.rates{margin-top:16px}.rateGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.rates table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.rates :is(th,td){padding:8px 3px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.rates th:first-child{text-align:left}.rates thead th{font-weight:600}.rates input[type=number]{text-align:right;width:clamp(60px,9vw,110px);padding:6px}.rates input[readonly]{background:var(--soft);color:var(--sub)}.rates input:invalid{border-color:var(--orange)}.rates label{margin-top:15px}.rates h3{font-size:14px}.split{background:var(--orange);height:8px;border-radius:4px;overflow:hidden;margin:8px 0 15px}.split div{background:var(--accent);height:100%}#rollOutput .row{padding:5px 0}#rateWarning{color:var(--orange)}@media(max-width:840px){.rateGrid{grid-template-columns:1fr}.rates{font-size:13px}}</style></head><body>
 <header><nav><a href="index.html">Clayton Hickey</a><a href="index.html#projects">Projects</a><a href="materiallab.html">MaterialLab</a><a href="index.html#resources">Resources</a><button id="theme">Dark mode</button></nav></header>
-<main><h1>Suspension<span>Lab</span></h1><p>Double-wishbone suspension · Front view · 2D prototype</p>
+<main><h1>Suspension<span>Lab</span></h1><p>Double-wishbone suspension · Front view · 2D prototype · <a href="#rates" style="color:var(--accent);text-decoration:underline">Springs &amp; roll ↓</a></p>
 <div class="layout"><section class="panel controls">
 <div class="row"><h2>Hardpoints</h2><button id="reset">Reset example</button></div>
 <p>Enter coordinates in millimeters from the vehicle centerline and static ground.</p>
@@ -24,6 +24,21 @@ main,nav{width:min(1260px,94%);margin:auto}header{border-bottom:1px solid var(--
 </section>
 <div class="plots"><section class="panel"><h2>Camber (°)</h2><svg id="camPlot" viewBox="0 0 340 184" role="img" aria-label="Camber against wheel travel"></svg></section><section class="panel"><h2>Roll center height (mm)</h2><svg id="rcPlot" viewBox="0 0 340 184" role="img" aria-label="Roll center height against wheel travel"></svg></section></div>
 </div></div>
+<section class="panel rates" id="rates"><div class="row"><h2>Springs &amp; roll</h2><button id="resetRates">Reset rates</button></div>
+<p>Front track follows the static wheel center above. All other inputs are independent example values. Motion ratio is wheel travel divided by spring travel.</p>
+<div class="rateGrid"><div><table><thead><tr><th>Axle setup</th><th>Front</th><th>Rear</th></tr></thead><tbody><tr><th scope="row">Sprung mass per corner <small>kg</small></th><td><input type="number" required min="0.001" step="any" aria-label="Front Sprung mass per corner kg" id="mass0" value="70" ></td><td><input type="number" required min="0.001" step="any" aria-label="Rear Sprung mass per corner kg" id="mass1" value="80" ></td></tr><tr><th scope="row">Spring rate <small>N/mm</small></th><td><input type="number" required min="0.001" step="any" aria-label="Front Spring rate N/mm" id="spring0" value="50" ></td><td><input type="number" required min="0.001" step="any" aria-label="Rear Spring rate N/mm" id="spring1" value="60" ></td></tr><tr><th scope="row">Motion ratio <small>wheel / spring</small></th><td><input type="number" required min="0.001" step="any" aria-label="Front Motion ratio wheel / spring" id="mr0" value="1.2" ></td><td><input type="number" required min="0.001" step="any" aria-label="Rear Motion ratio wheel / spring" id="mr1" value="1.2" ></td></tr><tr><th scope="row">Track <small>mm</small></th><td><input type="number" required min="0.001" step="any" aria-label="Front Track mm" id="width0" value="1460" readonly></td><td><input type="number" required min="0.001" step="any" aria-label="Rear Track mm" id="width1" value="1440" ></td></tr><tr><th scope="row">Effective anti-roll bar <small>N·m/°</small></th><td><input type="number" required min="0" step="any" aria-label="Front Effective anti-roll bar N·m/°" id="bar0" value="80" ></td><td><input type="number" required min="0" step="any" aria-label="Rear Effective anti-roll bar N·m/°" id="bar1" value="60" ></td></tr></tbody></table>
+<label class="row" for="arm">Sprung CG above roll axis (mm)<input id="arm" type="number" step="any" required value="220"></label>
+<label class="row" for="lat">Lateral acceleration <output id="latVal"></output></label><input type="range" id="lat" min="0" max="3" step=".05" value="1"></div>
+<div><table><thead><tr><th>Calculated</th><th>Front</th><th>Rear</th></tr></thead><tbody id="axles"></tbody></table>
+<p id="rateWarning" role="status"></p><div id="balance"></div><div id="rollOutput" aria-live="polite"></div></div></div>
+<details><summary>Equations and OptimumG sources</summary>
+<h3><a href="https://optimumg.com/of-springs-and-dampers/">Of Springs and Dampers</a> · corner model</h3>
+<p>With spring rate k in N/mm, motion ratio MR and sprung corner mass m in kg, the wheel rate K = 1000 k / MR² in N/m. The undamped frequency f = √(K/m) / (2π) in Hz. Critical damping at the wheel c = 2√(Km) in N·s/m. These are isolated, linear corner estimates with a rigid tire.</p>
+<h3><a href="https://optimumg.com/bar-talk/">Bar Talk</a> · equations 1, 2 and 8, roll angle and distribution</h3>
+<p>For track t in meters, spring roll stiffness S = K t² tan(1°) / 2 in N·m/° using the one-degree convention. Add the effective bar contribution B to get axle stiffness A = S + B. Enter B at the axle after accounting for linkage geometry. Use zero to disconnect the bar.</p>
+<p>Total stiffness T = A₍front₎ + A₍rear₎. Front share = 100 A₍front₎ / T. This is the elastic stiffness split. Tire loads and handling balance require additional modeling.</p>
+<p>Sprung mass M = 2(m₍front₎ + m₍rear₎). For signed CG-to-roll-axis distance h in meters and lateral acceleration a in g, roll moment = M × 9.81 × a × h. Roll gradient = M × 9.81 × h / T in °/g. Estimated body roll = moment / T.</p>
+<p>Assumes equal left and right rates, fixed roll axis and motion ratios, a rigid chassis and steady cornering at small angles. The travel slider only controls the geometry study. The roll axis height at the CG requires both axles, so enter h separately. Check results against vehicle data before use.</p></details></section>
 <details><summary>Model, assumptions and references</summary>
 <p>The right side is mirrored in symmetric heave. Inner pivots stay fixed. Both arms and the upright have fixed lengths. The solver rotates the lower arm and intersects two circles to locate the upper joint, then solves for the requested wheel-center travel. The wheel starts vertical and rotates with the upright. Negative camber means the top moves inward.</p>
 <p>The contact point stays vertically below the wheel center at a fixed radius. Roll center height is measured above the moving ground plane where the line through the contact point and front-view instant center meets the centerline. Parallel arms use the limiting line parallel to both arms. Track change is twice the lateral wheel-center displacement.</p>
@@ -103,9 +118,33 @@ function render(){
  $('error').textContent=!f?'No solution here. Check the coordinates or reduce travel.':f.rc===null?'Roll center is undefined for this geometry.':'';
  draw(f);plot('camPlot','cam',i);plot('rcPlot','rc',i);
 }
+function axle(m,k,mr,t,bar){
+ const K=1000*k/(mr*mr),S=K*(t/1000)**2*Math.tan(Math.PI/180)/2;
+ return [K/1000,Math.sqrt(K/m)/(2*Math.PI),2*Math.sqrt(K*m),S,S+bar];
+}
+function rollCalc(f,r,h,a){
+ const F=axle(...f),R=axle(...r),total=F[4]+R[4],momentG=2*(f[0]+r[0])*9.81*h/1000;
+ return {F,R,total,share:100*F[4]/total,moment:momentG*a,gradient:momentG/total,angle:momentG*a/total};
+}
+function rates(){
+ const track=series[50]?.e[0]*2;
+ $('width0').value=Number.isFinite(track)?+track.toFixed(6):'';
+ const val=id=>$(id).valueAsNumber, read=i=>['mass','spring','mr','width','bar'].map(k=>val(k+i));
+ const a=val('lat');$('latVal').textContent=a.toFixed(2)+' g';
+ const {F,R,total,share,moment,gradient,angle}=rollCalc(read(0),read(1),val('arm'),a);
+ for(const id of ['axles','balance','rollOutput'])$(id).innerHTML='';
+ if(![...F,...R,total,share,moment,gradient,angle].every(Number.isFinite)||!track||![...$('rates').querySelectorAll('input')].every(el=>el.validity.valid)){
+ $('rateWarning').textContent=track?'Check the highlighted inputs. Mass, spring rate, motion ratio and track must be positive.':'Please correct the static geometry above.';return}
+ $('rateWarning').textContent=Math.abs(angle)>5?'Large roll angle. The small-angle estimate may be unreliable.':'';
+ $('axles').innerHTML=['Wheel rate · N/mm','Frequency · Hz','Critical damping · N·s/m','Springs · N·m/°','Axle total · N·m/°'].map((n,i)=>'<tr><th>'+n+'</th><td>'+fmt(F[i],i===1?2:1)+'</td><td>'+fmt(R[i],i===1?2:1)+'</td></tr>').join('');
+ $('balance').innerHTML='<div class="row"><span>Front '+fmt(share)+'%</span><small>Roll stiffness</small><span>Rear '+fmt(100-share)+'%</span></div><div class="split"><div style="width:'+share+'%"></div></div>';
+ $('rollOutput').innerHTML=[['Total stiffness',fmt(total)+' N·m/°'],['Roll moment',fmt(moment)+' N·m'],['Roll gradient',fmt(gradient,2)+' °/g'],['Body roll',fmt(angle,2)+'°']].map(([n,v])=>'<div class="row"><span>'+n+'</span><strong>'+v+'</strong></div>').join('');
+}
+$('rates').oninput=rates;
+$('resetRates').onclick=()=>{$('rates').querySelectorAll('input').forEach(el=>el.value=el.defaultValue);rates()};
 function update(){
  const inputs=[...document.querySelectorAll('.inputs input')];
- series=inputs.every(el=>el.validity.valid)?sweep(solver(initial.map((p,i)=>p.map((_,j)=>inputs[2*i+j].valueAsNumber)))):Array(101).fill(null);render();
+ series=inputs.every(el=>el.validity.valid)?sweep(solver(initial.map((p,i)=>p.map((_,j)=>inputs[2*i+j].valueAsNumber)))):Array(101).fill(null);render();rates();
 }
 $('inputs').insertAdjacentHTML('beforeend',names.map((n,i)=>'<span>'+n+'</span>'+initial[i].map((v,j)=>'<input required type="number" step="any" min="0" max="3000" aria-label="'+n+' '+(j?'Z':'X')+' in millimeters" value="'+v+'">').join('')).join(''));
 $('inputs').oninput=update;$('travel').oninput=render;$('zero').onclick=()=>{$('travel').value=0;render()};
