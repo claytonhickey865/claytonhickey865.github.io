@@ -3989,9 +3989,10 @@ const validPages = [
 const labs = new Map([
     ["materiallab", ["materiallab.html", "MaterialLab"]],
     ["materiallab-explore", ["materiallab-explore.html", "MaterialLab Explore"]],
-    ["suspensionlab", ["suspensionlab.html", "SuspensionLab"]],
-    ["suspensionlab-rates", ["suspensionlab.html", "SuspensionLab · Springs & roll"]]
+    ["suspensionlab", ["suspensionlab.html?v=1c5c64b", "SuspensionLab"]],
+    ["suspensionlab-rates", ["suspensionlab.html?v=1c5c64b", "SuspensionLab · Springs & roll"]]
 ]);
+labs.set("suspensionlab-studies", ["suspensionlab.html?v=1c5c64b","SuspensionLab · OptimumG studies"]);
 const siteTitle = document.title;
 const labFrames = new Map();
 function syncLabTheme(frame) {
@@ -4020,7 +4021,8 @@ function displayLab(hash) {
     }
 }
 function positionLab(frame) {
-    const rates = location.hash === "#suspensionlab-rates" && frame.contentDocument?.getElementById("rates");
+    const section = location.hash === "#suspensionlab-studies" ? "tech-tips" : location.hash === "#suspensionlab-rates" ? "rates" : null;
+    const rates = section && frame.contentDocument?.getElementById(section);
     if (rates) rates.scrollIntoView();
     else frame.contentWindow?.scrollTo(0,0);
 }
