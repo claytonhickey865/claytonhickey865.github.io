@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{--paper:#fafaf8;--card:#fff;--ink:#202421;--sub:#606764;--line:#dedfdc;--accent:#126d62;--orange:#b04c17;--soft:#eff4f1;margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
 body.dark{--paper:#151716;--card:#1c201e;--ink:#f2f4f2;--sub:#b0b8b5;--line:#363e3b;--accent:#73d6c4;--orange:#ffab78;--soft:#222e29;color-scheme:dark}
 main,nav{width:min(1260px,94%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:21px 0;font-size:13px}a{color:inherit;text-decoration:none}a:hover,details a{text-decoration:underline}nav a:first-child{margin-right:auto;font-weight:650;font-size:15px}button,input{font:inherit;color:inherit}button,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:7px 10px;min-width:0}button{cursor:pointer;font-size:12px}button:hover{border-color:var(--accent)}main{padding:34px 0 60px}h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,58px);line-height:1.1;letter-spacing:-.055em}h1 span{color:var(--accent)}h2,summary{font-size:15px;font-weight:650;letter-spacing:-.02em}p,small,.muted{color:var(--sub)}p{margin:7px 0 16px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel,details{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}.row{justify-content:space-between}.inputs{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center;gap:9px 7px;margin:16px 0;font-size:13px}.inputs input{width:100%;font-variant-numeric:tabular-nums;padding:7px}.inputs small{text-align:center}input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0 2px;cursor:pointer}output,.stats strong{font-variant-numeric:tabular-nums;color:var(--accent)}output{font-weight:650}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px}.stats strong{display:block;font-weight:550;font-size:clamp(16px,2vw,25px);letter-spacing:-.04em}.stats small{font-size:12px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}svg{width:100%;display:block;overflow:visible}svg text{fill:var(--sub);font:12px system-ui}#diagram text{font:15px system-ui}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}.legend span:before{content:"";display:inline-block;width:14px;border-top:3px solid;margin-right:5px;vertical-align:middle}.green{color:var(--accent)}.orange,#error{color:var(--orange)}#error:empty{display:none}details{margin-top:16px}summary{cursor:pointer}details p{max-width:85ch;margin-bottom:6px}.travel{padding:14px 0 5px;border-top:1px solid var(--line);margin-top:14px}.plots h2{font-size:13px}.plots svg{cursor:crosshair}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}@media(max-width:920px){.layout{grid-template-columns:250px minmax(0,1fr)}.panel{padding:12px}.plots{grid-template-columns:1fr}.inputs{grid-template-columns:1.4fr 1fr 1fr}}@media(max-width:720px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.controls{order:2}nav{gap:10px}main{padding-top:22px}.stats small{font-size:11px}#diagram text{font-size:21px}.legend{gap:9px}nav a:first-child{width:100%}}
-.rates{margin-top:16px}.rateGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.rates table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.rates :is(th,td){padding:8px 3px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.rates th:first-child{text-align:left}.rates thead th{font-weight:600}.rates input[type=number]{text-align:right;width:clamp(60px,9vw,110px);padding:6px}.rates input[readonly]{background:var(--soft);color:var(--sub)}.rates input:invalid{border-color:var(--orange)}.rates label{margin-top:15px}.rates h3{font-size:14px}.split{background:var(--orange);height:8px;border-radius:4px;overflow:hidden;margin:8px 0 15px}.split div{background:var(--accent);height:100%}#rollOutput .row{padding:5px 0}#rateWarning{color:var(--orange)}@media(max-width:840px){.rateGrid{grid-template-columns:1fr}.rates{font-size:13px}}</style><script>
+.rates{margin-top:16px}.rateGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.rates table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.rates :is(th,td){padding:8px 3px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.rates th:first-child{text-align:left}.rates thead th{font-weight:600}.rates input[type=number]{text-align:right;width:clamp(60px,9vw,110px);padding:6px}.rates input[readonly]{background:var(--soft);color:var(--sub)}.rates input:invalid{border-color:var(--orange)}.rates label{margin-top:15px}.rates h3{font-size:14px}.split{background:var(--orange);height:8px;border-radius:4px;overflow:hidden;margin:8px 0 15px}.split div{background:var(--accent);height:100%}#rollOutput .row{padding:5px 0}#rateWarning{color:var(--orange)}@media(max-width:840px){.rateGrid{grid-template-columns:1fr}.rates{font-size:13px}}#tech-tips{margin-top:16px;scroll-margin-top:12px}#tipTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#tipTabs [aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}#tipFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px}#tipFields label{display:grid;align-content:end;gap:5px;font-size:12px;color:var(--sub)}#tipFields input{width:100%;font-size:15px;color:var(--ink)}#tipFields input:invalid{border-color:var(--orange)}#tipResults .row{border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}#tipResults strong{color:var(--accent);font-variant-numeric:tabular-nums}#tipResults figure{margin:18px 0 0}#tipResults figcaption{font-size:13px;font-weight:600}#tipResults .limit{color:var(--orange)}#tipFormula{overflow-wrap:anywhere}</style><script>
 if(window.self===window.top){
  location.replace('index.html'+location.search+'#suspensionlab'+(location.hash==='#rates'?'-rates':''));
 }
 </script></head><body>
 <button hidden id="theme" aria-hidden="true"></button>
-<main><h1>Suspension<span>Lab</span></h1><p>Double-wishbone suspension · Front view · 2D prototype · <a target="_top" href="index.html#suspensionlab-rates" style="color:var(--accent);text-decoration:underline">Springs &amp; roll ↓</a></p>
+<main><h1>Suspension<span>Lab</span></h1><p>Double-wishbone suspension · Front view · 2D prototype · <a target="_top" href="index.html#suspensionlab-rates" style="color:var(--accent);text-decoration:underline">Springs &amp; roll ↓</a> · <a href="#tech-tips" style="color:var(--accent);text-decoration:underline">OptimumG studies ↓</a></p>
 <div class="layout"><section class="panel controls">
 <div class="row"><h2>Hardpoints</h2><button id="reset">Reset example</button></div>
 <p>Enter coordinates in millimeters from the vehicle centerline and static ground.</p>
@@ -43,6 +43,11 @@ if(window.self===window.top){
 <p>Total stiffness T = A₍front₎ + A₍rear₎. Front share = 100 A₍front₎ / T. This is the elastic stiffness split. Tire loads and handling balance require additional modeling.</p>
 <p>Sprung mass M = 2(m₍front₎ + m₍rear₎). For signed CG-to-roll-axis distance h in meters and lateral acceleration a in g, roll moment = M × 9.81 × a × h. Roll gradient = M × 9.81 × h / T in °/g. Estimated body roll = moment / T.</p>
 <p>Assumes equal left and right rates, fixed roll axis and motion ratios, a rigid chassis and steady cornering at small angles. The travel slider only controls the geometry study. The roll axis height at the CG requires both axles, so enter h separately. Check results against vehicle data before use.</p></details></section>
+<section id="tech-tips" class="panel"><div class="row"><h2>OptimumG · Springs &amp; Dampers</h2><button id="tipReset">Reset this example</button></div>
+<p>Independent setup studies. Changing these examples leaves the hardpoints and axle setup above unchanged.</p>
+<div id="tipTabs" role="group" aria-label="Calculation"></div>
+<p id="tipIntro"></p><div class="rateGrid"><div id="tipFields"></div><div id="tipResults" aria-live="polite"></div></div>
+<details><summary>Equations and assumptions</summary><p id="tipSource"></p><p id="tipFormula"></p><p>Based on Matt Giaraffa’s six-part series, with Samuel Brisson on Part 4. Illustrative linear models for preliminary comparison. Confirm inputs, conventions and actual vehicle response before selecting components.</p></details></section>
 <details><summary>Model, assumptions and references</summary>
 <p>The right side is mirrored in symmetric heave. Inner pivots stay fixed. Both arms and the upright have fixed lengths. The solver rotates the lower arm and intersects two circles to locate the upper joint, then solves for the requested wheel-center travel. The wheel starts vertical and rotates with the upright. Negative camber means the top moves inward.</p>
 <p>The contact point stays vertically below the wheel center at a fixed radius. Roll center height is measured above the moving ground plane where the line through the contact point and front-view instant center meets the centerline. Parallel arms use the limiting line parallel to both arms. Track change is twice the lateral wheel-center displacement.</p>
@@ -154,6 +159,89 @@ $('inputs').insertAdjacentHTML('beforeend',names.map((n,i)=>'<span>'+n+'</span>'
 $('inputs').oninput=update;$('travel').oninput=render;$('zero').onclick=()=>{$('travel').value=0;render()};
 $('reset').onclick=()=>{document.querySelectorAll('.inputs input').forEach(el=>el.value=el.defaultValue);$('travel').value=0;update()};
 for(const id of ['camPlot','rcPlot'])$(id).onclick=ev=>{const svg=$(id),x=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;$('travel').value=Math.round((x-48)/2.78)-50;render()};
+
+// Independent setup studies based on OptimumG Springs & Dampers Parts 1–6.
+const PI=Math.PI, sq=x=>x*x, rateFor=(m,f,r)=>sq(2*PI*f*r)*m/1000;
+const wheelK=(k,r)=>1000*k/sq(r), axisK=(l,r,t)=>PI/180*sq(t/1000)*l*r/(l+r);
+const modeHz=(k,I)=>Math.sqrt(180*k/(PI*I))/(2*PI);
+const bilinear=(v,knee,low,high)=>low*Math.min(v,knee)+high*Math.max(0,v-knee);
+const tr=(r,z)=>z===0&&Math.abs(r-1)<1e-10?Infinity:Math.hypot(1,2*z*r)/Math.hypot(1-r*r,2*z*r);
+const nfmt=n=>Number.isFinite(n)?Number(n.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:5}):'—';
+const flds=(...rows)=>rows;
+const pos=.000001;
+const studies=[
+['Ride springs','1–2','Size one spring per corner from the desired ride frequency. Mass is per corner. Enter wheel travel divided by spring travel for each motion ratio.',
+flds(['Front mass · kg',200],['Rear mass · kg',200],['Front target · Hz',2],['Rear target · Hz',2.2],['Front motion ratio',1.25],['Rear motion ratio',1.25],['Wheelbase · m',1.75],['Speed · km/h',100]),
+([m,n,f,g,r,s,l,v])=>({rows:[['Front spring · N/mm',rateFor(m,f,r)],['Rear spring · N/mm',rateFor(n,g,s)],['Front / rear wheel rate · N/mm',nfmt(rateFor(m,f,1))+' / '+nfmt(rateFor(n,g,1))],['Rear frequency difference · %',100*(g/f-1)],['Rear axle bump delay · ms',3600*l/v],['Front spring · lbf/in',rateFor(m,f,r)*5.710147],['Rear spring · lbf/in',rateFor(n,g,s)*5.710147]]}),
+'Kₛ = (2πf)² m MR² in N/m. Divide by 1,000 for N/mm. Frequency split = 100(fᵣ/fᶠ − 1). Delay = wheelbase / speed in SI units. The delay describes the road input only. Part 2 checks 200 kg, 2 Hz and MR 1.25 → 49.35 N/mm.'],
+['Anti-roll bars','2, 4','Use the Part 2 average-track approximation for bar sizing. Enter wheel and tire rates in N/mm. Left and right rates also give the separate axle roll stiffnesses.',
+flds(['Vehicle weight · N',2943],['CG above roll axis · mm',220],['Target gradient · °/g',.5],['Front track · mm',1460],['Rear track · mm',1440],['Left front wheel rate',30],['Right front wheel rate',30],['Left rear wheel rate',35],['Right rear wheel rate',35],['Effective tire rate',200],['Front bar share · %',55,0,100],['Front bar motion ratio',1],['Rear bar motion ratio',1],['Equivalent wheel rate · N/mm',65]),
+([w,h,g,t,u,l,r,a,b,k,p,x,y,q])=>{
+ const F=axisK(1000*l,1000*r,t),R=axisK(1000*a,1000*b,u),M=w*h/1000,D=M/g,C=PI/180*sq((t+u)/2000)/2*1000,T=C*k,A=D*T/(T-D)-C*q;
+ const rows=[['Front springs · N·m/°',F],['Rear springs · N·m/°',R],['Springs-only gradient · °/g',M/(F+R)],['Target total · N·m/°',D],['Tire limit · N·m/°',T]];
+ if(D>=T)return {rows,note:'Target exceeds or equals the tire stiffness limit. No finite positive solution.'};
+ rows.push(['Required additional stiffness · N·m/°',A]);
+ if(A<0)return {rows,note:'The equivalent springs are already too stiff for this target. A passive bar cannot subtract stiffness.'};
+ rows.push(['Front bar · N·m/° twist',A*p/100*x*x],['Rear bar · N·m/° twist',A*(1-p/100)*y*y]);return {rows}
+},
+'Part 2 pp. 2–3, corrected in Part 4 p. 1. Use meters and N/m. Axle S = (π/180)t² Kₗ Kᵣ/(Kₗ+Kᵣ). Gradient magnitude = WH/(Sᶠ+Sʳ). Desired D = WH / target gradient. For mean track t, C = πt²/360, tire stiffness T = C Kₜ and added bar stiffness A = DT/(T−D) − C Kᵥ. Each bar = A × its share × MR². The paper leaves equivalent wheel rate Kᵥ unspecified for unequal axles. The example uses the sum of the two axle mean wheel rates. Adjust it for your model. The split applies to added bars only.'],
+['Third spring','3','Choose an axle. Use measured left and right springs for heave sizing. The bump target independently sizes each corner spring using its share of the axle mass.',
+flds(['Axle sprung mass · kg',300],['Ride target · Hz',2],['Bump target · Hz',1.5],['Left spring · N/mm',30],['Right spring · N/mm',30.2],['Left motion ratio',1.3],['Right motion ratio',1.2],['Third spring motion ratio',1.5],['Left share of sprung mass · %',50,0.001,99.999]),
+([m,f,g,l,r,x,y,z,share])=>{const a=wheelK(l,x),b=wheelK(r,y),k=(rateFor(m,f,1)-(a+b)/1000)*sq(z);return {rows:[['Left bump spring · N/mm',rateFor(m*share/100,g,x)],['Right bump spring · N/mm',rateFor(m*(100-share)/100,g,y)],['Existing heave frequency · Hz',Math.sqrt((a+b)/m)/(2*PI)],['Third spring · N/mm',k]],note:k<0?'Negative requirement. Reduce the corner rates or raise the ride target.':''}},
+'Part 3 p. 2. Single-wheel Kₛ = (2πfₛ)² m_corner MRₛ². Third spring K₃ = [(2πfᵣ)² m_axle − Kₗ/MRₗ² − Kᵣ/MRᵣ²] MR₃². Use N/m throughout before converting. The paper’s example gives 19.46 N/mm.'],
+['Ride damping','3–4','Model a linear corner subject to sinusoidal wheel displacement. The force curve uses the wheel-equivalent speed, equivalent to a direct-acting damper at 1:1.',
+flds(['Sprung mass · kg',300],['Wheel rate · N/mm',90],['Damping ratio ζ',0.7,0],['Input frequency · Hz',2,0],['Wheel amplitude · mm',10,0],['Split speed · mm/s',50],['Test speed · mm/s',100,0],['Measured damping · N·s/m',7200,0]),
+([m,k,z,f,a,b,v,c])=>{
+ const K=k*1000,n=Math.sqrt(K/m)/(2*PI),crit=2*Math.sqrt(K*m),C=z*crit,T=tr(f/n,z),up=x=>C/1000*bilinear(x,b,2/3,1/3),down=x=>-C/1000*bilinear(x,b,1.5,.75);
+ return {rows:[['Natural frequency · Hz',n],['Critical damping · N·s/m',crit],['Measured ζ',c/crit],['Initial slope · N·s/m',C],['Transmissibility',Number.isFinite(T)?T:'Unbounded'],['Body amplitude · mm',a===0?0:Number.isFinite(T)?a*T:'Unbounded'],['Crossover · Hz',Math.SQRT2*n],['Compression · N',up(v)],['Rebound · N',down(v)]],charts:[['Force (N) vs speed (mm/s)',Math.max(2*b,v),up,down],['Transmissibility vs frequency (Hz)',Math.max(n*3,f),x=>tr(x/n,z)]]}
+},
+'Part 3 p. 3 and Part 4 Figs. 7–11. Ccrit = 2√(Km), ζ = C/Ccrit, baseline C₀ = 4πζfₙm. For r = f/fₙ the linear base-excitation model gives TR = √[(1+(2ζr)²)/((1−r²)²+(2ζr)²)]. Output = TR × input. The crossover is √2 fₙ. The continuous compression slopes are ⅔ and ⅓ of C₀. Rebound magnitudes use 3/2 and 3/4 from Fig. 11, giving 2.25 times compression, despite the prose describing twice. This curve is separate from the linear response model.'],
+...['Roll','Pitch'].map((mode,i)=>[mode+' damping',String(i+5),'Enter whole-body '+mode.toLowerCase()+' stiffness and sprung inertia about the same axis. Motion ratio is body angle divided by damper angle.',
+flds([mode+' stiffness · N·m/°',i?2214.813:900],[mode+' inertia · kg·m²',i?410:100],['Damping ratio ζ',.7,0],['Split speed · °/s',10],['Test speed · °/s',20,0],['Angular motion ratio',1],['Acceleration · °/s²',10,-100000],['Frequency override · Hz (0 = calculate)',0,0]),
+([k,I,z,b,v,r,a,override])=>{const n=override||modeHz(k,I),C=sq(PI)*z*n*I/45,T=x=>C*bilinear(x,b,1,.5);return {rows:[[mode+' frequency · Hz',n],['Inertial torque · N·m',I*a*PI/180],['Initial slope · N·m/(°/s)',C],['High-speed slope · N·m/(°/s)',C/2],['Body torque magnitude · N·m',T(v)],['Paper MR conversion · N·m',T(v)/sq(r)]],charts:[[mode+' torque (N·m) vs speed (°/s)',Math.max(2*b,v),T,x=>-T(x)]]}},
+'Part '+(i?'6, Figs. 15–16':'5, Figs. 12–13')+'. T = Iα with α in rad/s². Using Part 6’s rotational frequency relation for either mode, f = √(180K/(πI))/(2π). Initial slope = π²ζfI/45. The slope halves above the split with equal magnitudes in both directions. The separate MR result reproduces the paper’s T/MR² convention. Verify the motion ratio and torque transformation against the actual linkage before hardware selection.'])
+];
+
+function tipPlot([title,max,fn,other]){
+ const curves=[fn,other].filter(Boolean).map(fun=>Array.from({length:161},(_,i)=>fun(i*max/160)));
+ const vals=curves.flat().filter(Number.isFinite),low=Math.min(0,...vals),high=Math.max(1,...vals);
+ const X=i=>62+i*346/160,Y=v=>150-132*(v-low)/(high-low);
+ let s='';
+ for(let j=0;j<=4;j++){
+ const v=low+(high-low)*j/4;
+ s+=line([62,Y(v)],[408,Y(v)])+label(56,Y(v)+4,Number(v.toPrecision(3)),'end')+label(X(40*j),168,Number((max*j/4).toPrecision(3)));
+ }
+ s+=line([62,Y(0)],[408,Y(0)],'sub');
+ curves.forEach((c,i)=>{let d='',move=true;c.forEach((v,j)=>{if(!Number.isFinite(v)){move=true;return}d+=(move?'M':'L')+X(j)+' '+Y(v)+' ';move=false});s+='<path d="'+d+'" fill="none" stroke="var(--'+(i?'orange':'accent')+')" stroke-width="2.5"/>'});
+ return '<figure><figcaption>'+title+'</figcaption><svg viewBox="0 0 430 180" role="img" aria-label="'+title+'">'+s+'</svg></figure>'
+}
+let study=0;
+const drafts=studies.map(s=>s[3].map(r=>String(r[1])));
+function recalcStudy(){
+ const controls=[...$('tipFields').querySelectorAll('input')];
+ drafts[study]=controls.map(el=>el.value);
+ const output=$('tipResults');
+ if(!controls.every(el=>el.validity.valid)){output.textContent='Complete the highlighted fields within their allowed ranges.';return}
+ const {rows,note,charts}=studies[study][4](controls.map(el=>el.valueAsNumber));
+ if(rows.some(r=>typeof r[1]==='number'&&!Number.isFinite(r[1]))){output.textContent='Values exceed the calculation range.';return}
+ output.innerHTML=rows.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+(typeof v==='string'?v:nfmt(v))+'</strong></div>').join('')+(note?'<p class="limit">'+note+'</p>':'')+(charts||[]).map(tipPlot).join('');
+}
+function chooseStudy(i){
+ study=i;
+ const [name,part,hint,fields,calc,formula]=studies[i];
+ $('tipTabs').querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ $('tipIntro').textContent=hint;
+ $('tipSource').textContent='OptimumG · Springs & Dampers · '+(part.length>1?'Parts ':'Part ')+part;
+ $('tipFormula').textContent=formula;
+ $('tipFields').innerHTML=fields.map(([name,def,min=pos,max=1e9],j)=>'<label>'+name+'<input type="number" required step="any" min="'+min+'" max="'+max+'" value="'+drafts[i][j]+'"></label>').join('');
+ recalcStudy();
+}
+$('tipTabs').innerHTML=studies.map(([name],i)=>'<button data-study="'+i+'">'+name+'</button>').join('');
+$('tipTabs').onclick=e=>{if(e.target.dataset.study!==undefined)chooseStudy(Number(e.target.dataset.study))};
+$('tipFields').oninput=recalcStudy;
+$('tipReset').onclick=()=>{drafts[study]=studies[study][3].map(r=>String(r[1]));chooseStudy(study)};
+chooseStudy(0);
+
 function theme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode';try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}}
 let dark=false;try{dark=localStorage.getItem('portfolio-theme')==='dark'}catch{}theme(dark);$('theme').onclick=()=>theme(!document.body.classList.contains('dark'));update();
 </script><script>
