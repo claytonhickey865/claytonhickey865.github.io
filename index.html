@@ -1526,6 +1526,7 @@ footer {
                 <a href="#resume">Résumé</a>
                 <a href="#projects">Projects</a>
                 <a href="materiallab.html">MaterialLab</a>
+                <a href="suspensionlab.html">SuspensionLab</a>
                 <a href="#resources">Resources</a>
                 <a href="#photography">Photography</a>
                 <a href="#instruments">Writing Instruments</a>
@@ -2266,12 +2267,14 @@ const projects = [
 
     {
         "id": "007",
-        "title": "ChassisLab",
+        "title": "SuspensionLab",
         "category": "Vehicle dynamics / Engineering software",
-        "status": "planned",
-        "stage": "Concept development",
+        "status": "active",
+        "stage": "Interactive 2D prototype",
+        "url": "suspensionlab.html",
+        "linkLabel": "Open SuspensionLab ↗",
         "image": "",
-        "description": "A planned open-source, browser-based suspension and vehicle dynamics workbench inspired by Race Car Vehicle Dynamics and OptimumG technical papers.",
+        "description": "Adjust double-wishbone suspension hardpoints and explore camber, roll center height and track change through bump and rebound.",
         "tags": [
             "Suspension Kinematics",
             "Vehicle Dynamics",
@@ -2286,17 +2289,17 @@ const projects = [
         ],
         "architecture": [
             "SUSPENSION HARDPOINTS",
-            "KINEMATICS & VEHICLE MODEL",
+            "2D KINEMATICS",
             "LIVE PLOTS / COMPARISON"
         ],
         "log": [
             {
-                "title": "Concept and scope",
-                "text": "Explored a rudimentary front-view double-wishbone kinematics model and a separate roll-stiffness calculator. The intended application is a standalone, validated workbench; implementation and verification remain ahead."
+                "title": "Front-view prototype",
+                "text": "The first version uses fixed-length links and symmetric wheel travel. Live curves compare custom hardpoints with an example geometry. Further reading includes Race Car Vehicle Dynamics and OptimumG technical papers."
             }
         ],
         "photos": [],
-        "next": "Build a 2D hardpoint solver and benchmark camber and roll-center calculations, then expand to three-dimensional kinematics and vehicle dynamics."
+        "next": "Benchmark the model against measured suspension geometry, then extend it to three-dimensional kinematics and roll stiffness."
     },
 
     {

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuspensionLab | Clayton Hickey</title>
+<style>
+*{box-sizing:border-box}body{--paper:#fafaf8;--card:#fff;--ink:#202421;--sub:#606764;--line:#dedfdc;--accent:#126d62;--orange:#b04c17;--soft:#eff4f1;margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+body.dark{--paper:#151716;--card:#1c201e;--ink:#f2f4f2;--sub:#b0b8b5;--line:#363e3b;--accent:#73d6c4;--orange:#ffab78;--soft:#222e29;color-scheme:dark}
+main,nav{width:min(1260px,94%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:21px 0;font-size:13px}a{color:inherit;text-decoration:none}a:hover,details a{text-decoration:underline}nav a:first-child{margin-right:auto;font-weight:650;font-size:15px}button,input{font:inherit;color:inherit}button,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:7px 10px;min-width:0}button{cursor:pointer;font-size:12px}button:hover{border-color:var(--accent)}main{padding:34px 0 60px}h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,58px);line-height:1.1;letter-spacing:-.055em}h1 span{color:var(--accent)}h2,summary{font-size:15px;font-weight:650;letter-spacing:-.02em}p,small,.muted{color:var(--sub)}p{margin:7px 0 16px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel,details{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}.row{justify-content:space-between}.inputs{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center;gap:9px 7px;margin:16px 0;font-size:13px}.inputs input{width:100%;font-variant-numeric:tabular-nums;padding:7px}.inputs small{text-align:center}input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0 2px;cursor:pointer}output,.stats strong{font-variant-numeric:tabular-nums;color:var(--accent)}output{font-weight:650}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px}.stats strong{display:block;font-weight:550;font-size:clamp(16px,2vw,25px);letter-spacing:-.04em}.stats small{font-size:12px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}svg{width:100%;display:block;overflow:visible}svg text{fill:var(--sub);font:12px system-ui}#diagram text{font:15px system-ui}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}.legend span:before{content:"";display:inline-block;width:14px;border-top:3px solid;margin-right:5px;vertical-align:middle}.green{color:var(--accent)}.orange,#error{color:var(--orange)}#error:empty{display:none}details{margin-top:16px}summary{cursor:pointer}details p{max-width:85ch;margin-bottom:6px}.travel{padding:14px 0 5px;border-top:1px solid var(--line);margin-top:14px}.plots h2{font-size:13px}.plots svg{cursor:crosshair}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}@media(max-width:920px){.layout{grid-template-columns:250px minmax(0,1fr)}.panel{padding:12px}.plots{grid-template-columns:1fr}.inputs{grid-template-columns:1.4fr 1fr 1fr}}@media(max-width:720px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.controls{order:2}nav{gap:10px}main{padding-top:22px}.stats small{font-size:11px}#diagram text{font-size:21px}.legend{gap:9px}nav a:first-child{width:100%}}
+</style></head><body>
+<header><nav><a href="index.html">Clayton Hickey</a><a href="index.html#projects">Projects</a><a href="materiallab.html">MaterialLab</a><a href="index.html#resources">Resources</a><button id="theme">Dark mode</button></nav></header>
+<main><h1>Suspension<span>Lab</span></h1><p>Double-wishbone suspension · Front view · 2D prototype</p>
+<div class="layout"><section class="panel controls">
+<div class="row"><h2>Hardpoints</h2><button id="reset">Reset example</button></div>
+<p>Enter coordinates in millimeters from the vehicle centerline and static ground.</p>
+<div class="inputs" id="inputs"><small>Static position</small><small>X · out</small><small>Z · up</small></div>
+<small>Example geometry only. The wheel center height sets the tire radius.</small>
+<details><summary>How to experiment</summary><p>Move the travel slider into bump and watch the wheel tilt. Then raise the upper inner pivot by 10 mm and compare the camber curve. The dotted curves show the original example.</p></details>
+</section><div>
+<section class="panel">
+<div class="stats"><div><small>Camber</small><strong id="cam">—</strong></div><div><small>Roll center</small><strong id="rc">—</strong></div><div><small>Track change</small><strong id="track">—</strong></div></div>
+<div class="travel"><div class="row"><label for="travel">Wheel travel</label><output id="travelValue" for="travel"></output><button id="zero">Static</button></div>
+<input id="travel" type="range" min="-50" max="50" step="1" value="0"><div class="row"><small>−50 mm · rebound</small><small>+50 mm · bump</small></div></div>
+<p id="error" role="status"></p><svg id="diagram" viewBox="0 0 820 350" role="img" aria-label="Right half of the suspension from centerline to tire"></svg>
+<div class="legend"><span class="green">Wishbones</span><span>Upright</span><span class="orange">Roll center line</span></div>
+</section>
+<div class="plots"><section class="panel"><h2>Camber (°)</h2><svg id="camPlot" viewBox="0 0 340 184" role="img" aria-label="Camber against wheel travel"></svg></section><section class="panel"><h2>Roll center height (mm)</h2><svg id="rcPlot" viewBox="0 0 340 184" role="img" aria-label="Roll center height against wheel travel"></svg></section></div>
+</div></div>
+<details><summary>Model, assumptions and references</summary>
+<p>The right side is mirrored in symmetric heave. Inner pivots stay fixed. Both arms and the upright have fixed lengths. The solver rotates the lower arm and intersects two circles to locate the upper joint, then solves for the requested wheel-center travel. The wheel starts vertical and rotates with the upright. Negative camber means the top moves inward.</p>
+<p>The contact point stays vertically below the wheel center at a fixed radius. Roll center height is measured above the moving ground plane where the line through the contact point and front-view instant center meets the centerline. Parallel arms use the limiting line parallel to both arms. Track change is twice the lateral wheel-center displacement.</p>
+<p>Plots sample every 1 mm. Gaps indicate unresolved positions or undefined roll center heights. This illustrative model omits steering, roll, compliance, tire deformation, clearance checks and 3D effects. It has not been validated for vehicle design.</p>
+<p>Further reading: <a href="index.html#resources">Race Car Vehicle Dynamics</a> by Milliken and Milliken and <a href="https://optimumg.com/technical-papers/">OptimumG technical papers</a>.</p></details></main>
+<script>
+const $=id=>document.getElementById(id);
+const initial=[[310,351],[640,375],[270,160],[665,145],[730,260]];
+const names=['Upper inner','Upper outer','Lower inner','Lower outer','Wheel center'];
+const sub=([x,y],[u,v])=>[x-u,y-v],add=([x,y],[u,v])=>[x+u,y+v],mul=([x,y],s)=>[x*s,y*s],len=p=>Math.hypot(...p),cross=([x,y],[u,v])=>x*v-y*u,perp=([x,y])=>[-y,x];
+function solver([A,B,C,D,E]){
+ const upper=len(sub(B,A)),lower=len(sub(D,C)),upright=len(sub(B,D)),start=Math.atan2(D[1]-C[1],D[0]-C[0]),side=Math.sign(cross(sub(D,A),sub(B,A)));
+ if(!side||upright<1||E[1]<=0||E[0]<=0||B[0]<=A[0]||D[0]<=C[0]||B[1]<=D[1])return ()=>null;
+ function pose(theta){
+ const d=add(C,mul([Math.cos(theta),Math.sin(theta)],lower)),v=sub(d,A),r=len(v);
+ if(r<1e-6)return null;
+ const u=mul(v,1/r),p=(upper*upper-upright*upright+r*r)/(2*r),q=upper*upper-p*p;
+ if(q<0)return null;
+ const b=add(A,add(mul(u,p),mul(perp(u),side*Math.sqrt(q))));
+ const o=sub(B,D),n=sub(b,d),sin=cross(o,n)/(upright*upright),cos=(o[0]*n[0]+o[1]*n[1])/(upright*upright),w=sub(E,D);
+ const e=add(d,add(mul(w,cos),mul(perp(w),sin))),ground=e[1]-E[1],contact=[e[0],ground];
+ const a=sub(b,A),c=sub(d,C),den=cross(a,c),line=add(mul(sub(A,contact),den),mul(a,cross(sub(C,A),c)));
+ const rc=Math.abs(line[0])<1e-7?null:-e[0]*line[1]/line[0];
+ return {A,C,b,d,e,ground,contact,rc,cam:-Math.atan2(sin,cos)*180/Math.PI,track:2*(e[0]-E[0]),radius:E[1]};
+ }
+ return t=>{
+ let theta=start;
+ for(let i=0;i<24;i++){
+ const f=pose(theta);if(!f)return null;
+ const diff=t-f.ground;if(Math.abs(diff)<1e-6)return f;
+ const g=pose(theta+1e-6);if(!g)return null;
+ const slope=(g.ground-f.ground)*1e6;if(Math.abs(slope)<1e-5)return null;
+ theta+=Math.max(-.08,Math.min(.08,diff/slope));if(Math.abs(theta-start)>1.3)return null;
+ }return null;
+ };
+}
+
+const fmt=(v,d=1)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'—';
+const line=([x,y],[a,b],color='line',width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="var(--'+color+')" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+const dot=([x,y],r=5,c='ink')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="var(--card)" stroke-width="2" fill="var(--'+c+')"/>';
+function draw(f){
+ if(!f){$('diagram').innerHTML='';return}
+ const {A,C,b,d,e,ground,contact,rc,cam,radius}=f;
+ const min=Math.min(ground,A[1],C[1],d[1],b[1],ground+Math.max(-radius,rc||0)),max=Math.max(A[1],C[1],b[1],d[1],ground+radius*2,ground+Math.min(2*radius,rc||0));
+ const scale=Math.min(735/(Math.max(b[0],d[0],e[0])+radius*.5),290/(max-min)),xy=([x,y])=>[55+x*scale,315-(y-min)*scale];
+ const [cx,cy]=xy(e),r=scale*radius,g=xy([0,ground])[1];
+ let s=line([55,15],[55,330],'sub',1,'5 5')+label(55,347,'CL')+line([20,g],[800,g],'sub');
+ s+='<rect x="'+(cx-.29*r)+'" y="'+(cy-r)+'" width="'+(.58*r)+'" height="'+(2*r)+'" rx="12" transform="rotate('+cam+' '+cx+' '+cy+')" fill="var(--soft)" stroke="var(--sub)" stroke-width="2"/>';
+ if(Number.isFinite(rc)){
+ const center=xy([0,ground+rc]);s+=line(center,xy(contact),'orange',2,'7 5')+dot(xy(contact),5,'orange');
+ if(center[1]>10&&center[1]<330)s+=dot(center,7,'orange')+label(68,center[1]-9,'RC','start');
+ }
+ s+=line(xy(A),xy(C),'sub',5)+line(xy(A),xy(b),'accent',7)+line(xy(C),xy(d),'accent',7)+line(xy(b),xy(d),'ink',8)+line(xy(e),xy(mul(add(b,d),.5)),'ink',5);
+ for(const a of [A,C,b,d,e])s+=dot(xy(a),6);
+ $('diagram').innerHTML=s;
+}
+const sweep=solve=>Array.from({length:101},(_,i)=>solve(i-50));
+const base=sweep(solver(initial));let series=base;
+function plot(id,key,index){
+ const vals=[...base,...series].map(f=>f?.[key]).filter(Number.isFinite),lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max(.01,(hi-lo)*.1),x=i=>48+2.78*i,y=v=>142-125*(v-lo+pad)/(hi-lo+2*pad);
+ let s='';
+ for(let i=0;i<=4;i++){let v=lo-pad+(hi-lo+2*pad)*i/4;s+=line([48,y(v)],[326,y(v)])+label(42,y(v)+4,Math.abs(v)>9999?v.toExponential(0):fmt(v,key==='cam'?2:1),'end')+label(x(i*25),159,i*25-50)}
+ s+=label(187,181,'Wheel travel (mm)')+line([x(50),17],[x(50),142],'sub',1,'3 3');
+ for(const data of [base,series]){
+ let path='',start=true;data.forEach((f,i)=>{const v=f?.[key];if(!Number.isFinite(v)){start=true;return}path+=(start?'M':'L')+x(i)+' '+y(v)+' ';start=false});
+ s+='<path d="'+path+'" fill="none" stroke="var(--'+(data===base?'sub':'accent')+')" stroke-width="2.3" stroke-dasharray="'+(data===base?'3 4':'none')+'"/>';
+ }
+ s+=line([x(index),17],[x(index),142],'orange',1.4);
+ if(Number.isFinite(series[index]?.[key]))s+=dot([x(index),y(series[index][key])],5,'orange');
+ $(id).innerHTML=s;
+}
+function render(){
+ const t=Number($('travel').value),i=t+50,f=series[i];
+ $('travelValue').textContent=(t>0?'+':'')+t+' mm';
+ $('cam').textContent=f?fmt(f.cam,2)+'°':'—';$('rc').textContent=Number.isFinite(f?.rc)?fmt(f.rc)+' mm':'—';$('track').textContent=f?fmt(f.track)+' mm':'—';
+ $('error').textContent=!f?'No solution here. Check the coordinates or reduce travel.':f.rc===null?'Roll center is undefined for this geometry.':'';
+ draw(f);plot('camPlot','cam',i);plot('rcPlot','rc',i);
+}
+function update(){
+ const inputs=[...document.querySelectorAll('.inputs input')];
+ series=inputs.every(el=>el.validity.valid)?sweep(solver(initial.map((p,i)=>p.map((_,j)=>inputs[2*i+j].valueAsNumber)))):Array(101).fill(null);render();
+}
+$('inputs').insertAdjacentHTML('beforeend',names.map((n,i)=>'<span>'+n+'</span>'+initial[i].map((v,j)=>'<input required type="number" step="any" min="0" max="3000" aria-label="'+n+' '+(j?'Z':'X')+' in millimeters" value="'+v+'">').join('')).join(''));
+$('inputs').oninput=update;$('travel').oninput=render;$('zero').onclick=()=>{$('travel').value=0;render()};
+$('reset').onclick=()=>{document.querySelectorAll('.inputs input').forEach(el=>el.value=el.defaultValue);$('travel').value=0;update()};
+for(const id of ['camPlot','rcPlot'])$(id).onclick=ev=>{const svg=$(id),x=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;$('travel').value=Math.round((x-48)/2.78)-50;render()};
+function theme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode';try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}}
+let dark=false;try{dark=localStorage.getItem('portfolio-theme')==='dark'}catch{}theme(dark);$('theme').onclick=()=>theme(!document.body.classList.contains('dark'));update();
+</script></body></html>
