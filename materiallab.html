@@ -83,17 +83,16 @@ a{color:inherit;text-decoration:none}.portfolio-header{display:flex;justify-cont
 .temp-conflict{color:var(--warn);font-size:10px;display:block;margin-top:4px;white-space:normal}
 </style>
 
-</head>
+<script>
+if(window.self===window.top){
+ location.replace('index.html'+location.search+'#materiallab');
+}
+</script></head>
 <body>
-<header><div class="shell portfolio-header">
-<a href="index.html#home" class="brand">Clayton Hickey</a>
-<div class="portfolio-nav-wrap"><nav aria-label="Main navigation" class="portfolio-nav">
-<a href="index.html#home">Index</a><a href="index.html#resume">Résumé</a><a href="index.html#projects">Projects</a><a href="materiallab.html" class="active" aria-current="page">MaterialLab</a><a href="index.html#resources">Resources</a><a href="index.html#photography">Photography</a><a href="index.html#instruments">Writing Instruments</a><a href="index.html#garage">Garage</a>
-</nav><button class="portfolio-theme" id="theme" aria-label="Toggle light or dark mode" aria-pressed="false">◐</button></div>
-</div></header>
+<button hidden id="theme" aria-hidden="true"></button>
 <main class="shell">
   <div class="hero simple-hero"><div><h1>MaterialLab<span style="color:var(--accent)">.</span></h1><p>Set what matters to your design and compare materials.</p></div></div>
-  <nav class="materiallab-views" aria-label="MaterialLab views"><a href="materiallab.html" aria-current="page">Select</a><a href="materiallab-explore.html">Explore</a></nav>
+  <nav class="materiallab-views" aria-label="MaterialLab views"><a target="_top" href="index.html#materiallab" aria-current="page">Select</a><a target="_top" href="index.html#materiallab-explore">Explore</a></nav>
   <div class="sourcebar">
     <div class="source-state"><span id="sourceStatus" role="status">Loading MaterialRegistry…</span><button class="btn" id="reload" type="button">Refresh</button></div>
   </div>
@@ -472,5 +471,11 @@ function theme(next){document.documentElement.dataset.theme=next;$('theme').text
 syncCategories();resetControls();refresh();loadCatalog();
 
 </script>
-</body>
+<script>
+window.addEventListener("message",event=>{
+ if(event.source!==parent||event.origin!==location.origin)return;
+ const value=event.data?.portfolioTheme;
+ if(value==="light"||value==="dark")theme(value);
+});
+</script></body>
 </html>
